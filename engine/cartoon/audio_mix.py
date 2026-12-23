@@ -218,6 +218,15 @@ bar = 4 * beat
 CHORDS = [[48, 52, 55], [45, 48, 52], [41, 45, 48], [43, 47, 50]]  # C, Am, F, G
 mus = np.zeros(N + 4 * SR)
 nb = int(DUR / bar) + 2
+
+
+def addm(i, x):
+    """add a note to the music bed, clipped at its end (the last bars may run past it)"""
+    n = min(len(x), len(mus) - i)
+    if n > 0:
+        mus[i : i + n] += x[:n]
+
+
 for b in range(nb):
     ch = CHORDS[b % 4]
     t0 = b * bar
@@ -230,16 +239,16 @@ for b in range(nb):
         tb = tt(beat * 1.8)
         bs = np.sin(2 * np.pi * midi(ch[0] - 12) * tb) * np.exp(-tb * 2.2) * np.minimum(1, tb / 0.01) * 0.45
         i = int((t0 + k * beat) * SR)
-        mus[i : i + len(bs)] += bs
+        addm(i, bs)
     # plucked arpeggio, eighth notes
     seq = [ch[0] + 24, ch[1] + 24, ch[2] + 24, ch[1] + 24, ch[2] + 24, ch[0] + 36, ch[2] + 24, ch[1] + 24]
     for k, m in enumerate(seq):
         tq = tt(0.6)
         pl = (np.sin(2 * np.pi * midi(m) * tq) + 0.3 * np.sin(4 * np.pi * midi(m) * tq)) * np.exp(-tq * 7) * np.minimum(1, tq / 0.004) * 0.22
         i = int((t0 + k * beat / 2) * SR)
-        mus[i : i + len(pl)] += pl
+        addm(i, pl)
     i = int(t0 * SR)
-    mus[i : i + len(pad)] += pad
+    addm(i, pad)
 mus = filt(mus[:N], 'low', 4200)
 fadein = np.minimum(1, np.arange(N) / (2.0 * SR))
 fadeout = np.minimum(1, (N - np.arange(N)) / (3.0 * SR))
@@ -258,12 +267,23 @@ def read_wav(p):
 
 nar = read_wav(W / 'narration.wav')
 nar = np.pad(nar, (0, max(0, N - len(nar))))[:N]
-hop = 480
-rms = np.sqrt(np.convolve(nar ** 2, np.ones(hop * 4) / (hop * 4), mode='same'))
-speech = (rms > 0.02).astype(float)
-k = int(0.25 * SR)
-speech = np.convolve(speech, np.ones(k) / k, mode='same')
-duck = 1 - 0.45 * np.clip(speech * 1.5, 0, 1)  # about -5 dB under speech
+# ducking by line spans, not by loudness: loudness ducking let the music swell in every pause between words
+# (heard as a pumping noise after each phrase). Now the music stays 8 dB down through a whole line and through
+# short pauses between lines, and comes back up, with 0.35 s ramps, only in pauses longer than about 1.2 s.
+R = 100  # envelope rate, Hz
+m = int(np.ceil(DUR * R)) + 2
+env = np.zeros(m)
+spans = []
+for l in sorted(T['lines'], key=lambda l: l['start']):
+    s, e = l['start'] - 0.25, l['end'] + 0.35
+    if spans and s - spans[-1][1] < 1.2:
+        spans[-1][1] = max(spans[-1][1], e)
+    else:
+        spans.append([s, e])
+for s, e in spans:
+    env[max(0, int(s * R)):min(m, int(np.ceil(e * R)))] = 1
+env = np.convolve(env, np.ones(35) / 35, mode='same')
+duck = 10 ** (-8 * np.interp(np.arange(N, dtype=np.float32) / SR, np.arange(m) / R, env) / 20)
 
 target = 10 ** (-28 / 20)
 mus *= target / (np.sqrt(np.mean(mus ** 2)) + 1e-9)
@@ -277,4 +297,4 @@ with wave.open(str(W / 'mix.wav'), 'wb') as w:
     w.setsampwidth(2)
     w.setframerate(SR)
     w.writeframes(out.tobytes())
-print(f'mix.wav {N / SR:.2f}s, {len(ev)} sfx, peak before {peak:.2f}, music rms -28 dBFS (ducked under voice)')
+print(f'mix.wav {N / SR:.2f}s, {len(ev)} sfx, peak before {peak:.2f}, music rms -28 dBFS, 8 dB down under each line')
