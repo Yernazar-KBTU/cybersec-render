@@ -1,7 +1,7 @@
 /* kit.tsx: building blocks for lecture scenes.
  Old helpers: Ic (SVG icon), Txt, Notes, Items/mk (concepts in turn + chips), big, Go (icon travels A→B again and again), Line (dashed moving line).
  Reusable parts from the approved module 1 (bottom of this file), use them with new objects:
-   Pic     picture by path: <Pic src="lm01/zombie" x={900} y={560} h={300}/> (pool/l13_3 too). Sizes: data/img_sizes.json,
+   Pic     picture by path: <Pic src="pool/l13_1" x={900} y={560} h={300}/> (pool/l13_3 too). Sizes: data/img_sizes.json,
            run `engine/.venv/bin/python engine/cartoon/img_sizes.py` after cutting new objects.
    Cam     camera move over stage art (not over the TermCard): <Cam f={f} k={[[C('b09.lan'), {x: -380}], [C('b09.scan'), {s: 1.08}]]}>…</Cam>
    List    titled list of EN + RU rows (≤ 5 rows); Paged = several Lists that replace each other on cues.

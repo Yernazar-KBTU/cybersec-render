@@ -1,8 +1,10 @@
 name: render
+run-name: render ${{ inputs.modules }} ${{ inputs.req }}
 on:
   workflow_dispatch:
     inputs:
-      modules: {description: 'module ids separated by spaces, e.g. m01 m02', required: true, type: string}
+      modules: {description: 'part ids separated by spaces, e.g. p01 p02', required: true, type: string}
+      req: {description: 'request id (finds this run)', required: false, type: string, default: ''}
 permissions: {contents: read}
 jobs:
   plan:
@@ -29,7 +31,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: 22, cache: npm, cache-dependency-path: engine/anim/package-lock.json}
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg flac fonts-dejavu-core && pip install --break-system-packages -q numpy scipy pillow
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg flac fonts-dejavu-core && (sudo apt-get install -y -qq fonts-inter || true) && pip install --break-system-packages -q numpy scipy pillow
       - run: npm ci --no-audit --no-fund && npx remotion browser ensure
         working-directory: engine/anim
       - name: picture
@@ -43,3 +45,18 @@ jobs:
           python3 engine/cartoon/finish.py "$M"
       - uses: actions/upload-artifact@v4
         with: {name: 'lecture${{ matrix.m }}', path: 'output/lecture${{ matrix.m }}.mp4', compression-level: 0, retention-days: 14, if-no-files-found: error}
+      - name: check frames of the finished video
+        run: |
+          mkdir -p check
+          python3 - <<'P'
+          import os, subprocess
+          M = os.environ['M']; v = f'output/lecture{M}.mp4'
+          d = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', v], capture_output=True, text=True).stdout)
+          n = int(d * 30); fr = [int(n * k / 10) for k in range(1, 10)] + [n - 15]
+          for f in fr:
+              subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % (f / 30), '-i', v, '-frames:v', '1', '-vf', 'scale=960:-2', f'check/f{f:05d}.png'], check=True)
+          open('check/frames.txt', 'w').write(' '.join(map(str, fr)) + '\n%.1f\n' % d)
+          P
+          python3 engine/cartoon/contact.py check $(head -1 check/frames.txt)
+      - uses: actions/upload-artifact@v4
+        with: {name: 'check${{ matrix.m }}', path: check, retention-days: 14, compression-level: 0}

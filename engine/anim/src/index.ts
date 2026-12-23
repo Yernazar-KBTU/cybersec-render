@@ -1,5 +1,1 @@
-import {registerRoot} from 'remotion';
-import {makeRoot} from './Root';
-import {LEC} from './lectures/lm01';
-
-registerRoot(makeRoot(LEC));
+export {}; // each part has its own entry in src/entries/
