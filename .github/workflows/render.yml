@@ -1,0 +1,45 @@
+name: render
+on:
+  workflow_dispatch:
+    inputs:
+      modules: {description: 'module ids separated by spaces, e.g. m01 m02', required: true, type: string}
+permissions: {contents: read}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {list: '${{ steps.l.outputs.list }}'}
+    steps:
+      - id: l
+        env: {M: '${{ inputs.modules }}'}
+        run: |
+          python3 - <<'P' >> "$GITHUB_OUTPUT"
+          import json, os, re
+          print('list=' + json.dumps([m for m in os.environ['M'].split() if re.fullmatch(r'm\d\d', m)]))
+          P
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix: {m: '${{ fromJson(needs.plan.outputs.list) }}'}
+    env: {M: '${{ matrix.m }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm, cache-dependency-path: engine/anim/package-lock.json}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg flac fonts-dejavu-core && pip install --break-system-packages -q numpy scipy pillow
+      - run: npm ci --no-audit --no-fund && npx remotion browser ensure
+        working-directory: engine/anim
+      - name: picture
+        working-directory: engine/anim
+        run: npx remotion render "src/entries/l$M.tsx" "l$M" "$GITHUB_WORKSPACE/work/lecture$M/video_silent.mp4" --codec=h264 --crf=17 --jpeg-quality=92 --muted --concurrency=100% --log=error --timeout=120000
+      - name: sound and final file
+        run: |
+          flac -d -f -s "work/lecture$M/narration.flac" -o "work/lecture$M/narration.wav"
+          mkdir -p output
+          python3 engine/cartoon/audio_mix.py "work/lecture$M"
+          python3 engine/cartoon/finish.py "$M"
+      - uses: actions/upload-artifact@v4
+        with: {name: 'lecture${{ matrix.m }}', path: 'output/lecture${{ matrix.m }}.mp4', compression-level: 0, retention-days: 14, if-no-files-found: error}
