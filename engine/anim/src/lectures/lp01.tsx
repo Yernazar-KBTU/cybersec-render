@@ -578,12 +578,12 @@ const patch: SceneDef = {
         {f >= ky + 8 && <Pic src={L('ex_tenant')} x={tnx} y={850 + step} h={300} bottom flip op={fadeIn(f, ky + 8, 8)} />}
         {f >= it + 2 && kt < 1 && <Pic src={L('key_gold')} x={kx} y={ky2} h={30} rot={-360 * kt} />}
         <Chip f={f} a={it + 6} x={1080} y={495} w={290} en="Internal threat" ru="угроза изнутри" />
-        {f >= xt && <Pic src={L('burglar')} x={1430} y={850} h={270} bottom flip sc={pop(f, xt)} />}
-        <Chip f={f} a={xt + 6} x={1415} y={495} w={290} en="External threat" ru="внешняя угроза" />
+        {f >= xt && <Pic src={L('burglar')} x={1418} y={850} h={258} bottom flip sc={pop(f, xt)} />}
+        <Chip f={f} a={xt + 6} x={1410} y={495} w={290} en="External threat" ru="внешняя угроза" />
         {f >= dg && (
           <>
             <Bar x={1080} y={425} v={0.9 * soft(f, dg, 90)} w={190} h={26} col={COL.red} />
-            <Bar x={1415} y={425} v={0.55 * soft(f, dg, 90)} w={190} h={26} col="#FF9F43" />
+            <Bar x={1410} y={425} v={0.55 * soft(f, dg, 90)} w={190} h={26} col="#FF9F43" />
             <Cap x={1248} y={382} en="damage" ru="ущерб" size={26} sc={pop(f, dg + 4)} />
           </>
         )}
@@ -968,8 +968,8 @@ const vishing: SceneDef = {
         {f >= sc + 22 && <Ic n="bug" x={1236} y={690} s={74} sc={pop(f, sc + 22)} />}
         <StampX f={f} at={sc + 34} x={1236} y={690} size={104} />
         <TC f={f} a={vi} out={sm - 6} term="Vishing" def="Voice phishing: criminals use voice calls to get information." hl={['voice calls']} ru="обман голосом, по телефону" />
-        <TC f={f} a={sm} out={de - 6} term="SMiShing" def="Fake text messages lead you to a malicious website or phone number." hl={['Fake text messages']} ru="поддельные SMS со ссылкой или номером" />
-        <TC f={f} a={de} term="Attachments" def="Never assume attachments are safe, even from a trusted contact. Always scan them before opening." hl={['Always scan']} ru="вложения сначала проверяй антивирусом" />
+        <TC f={f} a={sm} out={de + 9} term="SMiShing" def="Fake text messages lead you to a malicious website or phone number." hl={['Fake text messages']} ru="поддельные SMS со ссылкой или номером" />
+        <TC f={f} a={de + 15} term="Attachments" def="Never assume attachments are safe, even from a trusted contact. Always scan them before opening." hl={['Always scan']} ru="вложения сначала проверяй антивирусом" />
       </>
     );
   },
@@ -1060,13 +1060,14 @@ const office: SceneDef = {
               <Pic src={L('dumpster_dive')} x={1750 + off} y={850} h={300} bottom rot={f >= tr + 22 ? osc(f, 0.35, f < tr + 60 ? 3 : 1) : 0} />
               {f >= tr + 30 && <Paper x={inv[0] + off} y={inv[1] + (pT[0] >= 1 ? osc(f, 1.6, 4) : 0)} en="invoice" ru="счёт" rot={-8 + 20 * (1 - pT[0])} sc={0.6 + 0.4 * pT[0]} />}
               {f >= tr + 38 && <Paper x={pwd[0] + off} y={pwd[1] + (pT[1] >= 1 ? osc(f, 1.6, 4, 1) : 0)} en="password" ru="пароль" rot={7 - 20 * (1 - pT[1])} sc={0.6 + 0.4 * pT[1]} />}
+              {f >= dr + 26 && f < dr + 96 && <Pic src={K('hacker')} x={lerp(3040, 2690, hk) + off} y={850 - Math.abs(Math.sin(hk * Math.PI * 5)) * 6} h={300} bottom op={fadeIn(f, dr + 26, 8) * (1 - prog(f, dr + 78, 16))} />}
               <Pic src={L('badge_door')} x={2650 + off} y={850} h={420} bottom />
               <Svg>
                 <circle cx={2793.6 + off} cy={588} r={11} fill={green ? '#5BE36B' : '#8C96AE'} stroke={NAVY} strokeWidth={3} style={{filter: green ? 'drop-shadow(0 0 8px #5BE36B)' : undefined}} />
               </Svg>
               <Burst f={f} at={dr + 22} x={2793.6 + off} y={588} r={30} color="#5BE36B" n={6} />
               {f >= dr + 10 && <Pic src={K('olga')} x={2380 + off} y={850} h={290} bottom op={fadeIn(f, dr + 10, 8)} />}
-              {f >= dr + 26 && f < dr + 90 && <Pic src={K('hacker')} x={lerp(3040, 2700, hk) + off} y={850 - Math.abs(Math.sin(hk * Math.PI * 5)) * 6} h={300} bottom sc={1 - 0.1 * prog(f, dr + 66, 16)} op={fadeIn(f, dr + 26, 8) * (1 - prog(f, dr + 70, 14))} />}
+              
             </div>
           </div>
         )}
@@ -1268,7 +1269,7 @@ const trojan: SceneDef = {
             {f >= ma + 20 && <Cap x={820} y={748} en="no copies" ru="не размножается" size={28} sc={pop(f, ma + 20)} />}
           </Grp>
         )}
-        <Thought f={f} a={gu} out={ye + 4} x={1468} y={405} w={184} h={140} tx={1640} ty={505}>
+        <Thought f={f} a={gu} out={ye + 4} x={1468} y={405} w={184} h={140} tx={1600} ty={470}>
           <Pic src={L('horse_toy')} x={1468} y={405} h={106} sc={pop(f, gu + 6)} />
         </Thought>
         {f >= ruV[0] && (
