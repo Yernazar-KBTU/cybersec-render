@@ -14,7 +14,7 @@ jobs:
         run: |
           python3 - <<'P' >> "$GITHUB_OUTPUT"
           import json, os, re
-          print('list=' + json.dumps([m for m in os.environ['M'].split() if re.fullmatch(r'm\d\d', m)]))
+          print('list=' + json.dumps([m for m in os.environ['M'].split() if re.fullmatch(r'p\d\d', m)]))
           P
   render:
     needs: plan

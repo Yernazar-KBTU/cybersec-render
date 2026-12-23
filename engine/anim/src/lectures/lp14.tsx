@@ -1,5 +1,5 @@
 import React from 'react';
-import tl from '../data/lm02_timeline.json';
+import tl from '../data/lp14_timeline.json';
 import {LectureDef, SceneDef, B, S} from '../scenes/common';
 import {Arrow, BigText, Burst, Check, FONT, Hearts, NoSign, StampX, TermCard} from '../lib/ui';
 import {C, COL, NAVY, LE, scene, clamp01, fadeIn, lerp, osc, pop, prog, rnd, soft} from '../lib/anim';
@@ -1116,6 +1116,6 @@ const recap: SceneDef = {
 };
 
 export const LEC: LectureDef = {
-  id: 'lm02', num: 2, title: 'Securing Networks', titleRu: 'Защита сетей', tl, dir: 'lm02', man: {},
+  id: 'lp14', num: 14, title: 'Securing Networks', titleRu: 'Защита сетей', tl, dir: 'lm02', man: {},
   scenes: [hook, why, vector, data, leaks, surface, exploit, risk, manage, hats, history, actors, crime, ioc, gov, recap],
 };

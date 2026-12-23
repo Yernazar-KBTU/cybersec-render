@@ -91,7 +91,7 @@ function TitleCard({f}: {f: number}) {
   const out = 1 - prog(f, b, 12);
   return (
     <div style={{position: 'absolute', left: 960, top: 70, transform: `translate(-50%, ${(1 - p) * -60}px)`, opacity: clamp01(p * 2) * out, textAlign: 'center', fontFamily: FONT, whiteSpace: 'nowrap'}}>
-      <div style={{display: 'inline-block', background: NAVY, color: '#fff', borderRadius: 18, padding: '8px 22px', fontWeight: 800, fontSize: 30, letterSpacing: 1}}>MODULE {META.num}</div>
+      <div style={{display: 'inline-block', background: NAVY, color: '#fff', borderRadius: 18, padding: '8px 22px', fontWeight: 800, fontSize: 30, letterSpacing: 1}}>PART {META.num} OF 14</div>
       <div style={{fontSize: 64, fontWeight: 900, color: NAVY, marginTop: 14, letterSpacing: -1}}>{META.title}</div>
       <div style={{fontSize: 30, fontWeight: 500, color: '#66728C', marginTop: 6}}>{META.titleRu}</div>
     </div>
@@ -101,13 +101,13 @@ function TitleCard({f}: {f: number}) {
 function EndCard({f}: {f: number}) {
   const tl = getTL();
   const a = Math.round(tl.lines[tl.lines.length - 1].start * 30) + 12;
-  if (f < a) return null;
+  if (f < a || META.num !== 14) return null; // only the last part of the main video says goodbye
   const p = pop(f, a, 140, 14);
   return (
     <div style={{position: 'absolute', left: 960, top: 400, transform: `translate(-50%, -50%) scale(${0.8 + 0.2 * p})`, opacity: clamp01(p * 2), textAlign: 'center', fontFamily: FONT, whiteSpace: 'nowrap'}}>
       <div style={{fontSize: 92, fontWeight: 900, color: COL.yellow, WebkitTextStroke: `6px ${NAVY}`, paintOrder: 'stroke fill', letterSpacing: -1}}>Good luck on the exam!</div>
       <div style={{fontSize: 40, fontWeight: 600, color: NAVY, marginTop: 10}}>Удачи на экзамене!</div>
-      <div style={{fontSize: 28, fontWeight: 700, color: '#66728C', marginTop: 26}}>Cybersecurity Essentials · Module {META.num} of 27</div>
+      <div style={{fontSize: 28, fontWeight: 700, color: '#66728C', marginTop: 26}}>Cybersecurity Essentials · The main things</div>
     </div>
   );
 }

@@ -1,4 +1,0 @@
-import {registerRoot} from 'remotion';
-import {makeRoot} from '../Root';
-import {LEC} from '../lectures/lm04';
-registerRoot(makeRoot(LEC));
