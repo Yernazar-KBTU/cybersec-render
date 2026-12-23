@@ -1,0 +1,35 @@
+name: join
+run-name: join ${{ inputs.req }}
+on:
+  workflow_dispatch:
+    inputs:
+      req: {description: 'request id (finds this run)', required: true, type: string}
+permissions: {contents: read, actions: read}
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: newest rendered video of every part
+        env: {GH_TOKEN: '${{ github.token }}', REPO: '${{ github.repository }}'}
+        run: |
+          mkdir -p output
+          for n in $(python3 -c "import json;print(' '.join(x['id'] for x in json.load(open('work/join/chapters.json'))))"); do
+            id=$(gh api "repos/$REPO/actions/artifacts?name=lecture$n&per_page=100" --jq '[.artifacts[]|select(.expired|not)]|sort_by(.created_at)|last|.id // empty')
+            [ -n "$id" ] || { echo "no rendered video for $n"; exit 1; }
+            gh api "repos/$REPO/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$n.zip"
+            unzip -oq "$RUNNER_TEMP/$n.zip" -d output && rm "$RUNNER_TEMP/$n.zip"
+            echo "$n: artifact $id"
+          done
+      - run: python3 tools/join.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 'main-${{ inputs.req }}'
+          path: |
+            output/Cybersecurity_Main.mp4
+            output/Таймкоды.txt
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
