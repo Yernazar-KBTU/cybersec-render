@@ -1569,7 +1569,8 @@ const honeypot: SceneDef = {
               {f >= ha && f < ha + 30 && <Svg>{[0, 1, 2].map((k) => <Spark key={k} x={850 + k * 18} y={700 - k * 30} r={10 * pulse(f, ha + k * 6, 1, 12)} />)}</Svg>}
             </>
           )}
-          <Zone f={f} at={ne + 12} x={945} y={705} w={580} h={290} en="Honeynet" ru="сеть приманок" col={COL.yellow} />
+          <Zone f={f} at={ne + 12} x={945} y={705} w={580} h={290} col={COL.yellow} />
+          <Chip f={f} a={ne + 14} x={790} y={566} w={210} en="Honeynet" ru="сеть приманок" bg="#FFF1B8" />
           {/* the bear */}
           {f >= be && <Pic src={L('hacker_bear')} x={bearX} y={850 + tip} h={280} bottom rot={lean + (sweat ? osc(f, 0.8, 2) : 0)} op={fadeIn(f, be, 8)} />}
           {sweat && <Svg>{[0, 1].map((k) => { const q = (((f - jk) / 24 + k / 2) % 1 + 1) % 1; return <ellipse key={k} cx={bearX + 50 + k * 22} cy={600 + 30 * q} rx={5} ry={8} fill="#8FD3FF" stroke={NAVY} strokeWidth={2} opacity={1 - q} />; })}</Svg>}
@@ -1889,8 +1890,8 @@ const central: SceneDef = {
           const tt = q < 0.5 ? q * 2 : 2 - q * 2;
           return <Packet key={i} x={lerp(x, 960, tt)} y={lerp(y + 50, 640, tt)} s={0.85} />;
         })}
-        <Chip f={f} a={pr + 4} x={700} y={790} w={230} en="RADIUS" ru="UDP 1812/1813" />
-        <Chip f={f} a={pr + 10} x={1220} y={790} w={230} en="TACACS+" ru="TCP 49" />
+        <Chip f={f} a={pr + 4} x={688} y={790} w={230} en="RADIUS" ru="UDP 1812/1813" />
+        <Chip f={f} a={pr + 10} x={1232} y={790} w={230} en="TACACS+" ru="TCP 49" />
         <TCs f={f} cards={[
           {a: ea, term: 'Local AAA', def: 'Each device checks users against its own local list — fine for small networks.', ru: 'свой список в каждом устройстве', hl: ['its own local list']},
           {a: sv, term: 'Server-based AAA', def: 'One central AAA server for all devices: more scalable and manageable — preferred. Can use Active Directory or LDAP.', ru: 'один общий сервер — удобнее', hl: ['One central AAA server']},
@@ -1969,9 +1970,9 @@ const models: SceneDef = {
             </Svg>
           </>
         )}
-        {f >= cl && f < cl + 26 && <IdCard x={lerp(870, lockP[0] - 50, blueT * (1 - blueBack))} y={lerp(520, lockP[1] - 40, blueT * (1 - blueBack))} w={90} h={56} stripe={COL.blue} />}
+        {f >= cl && f < cl + 26 && <IdCard x={lerp(870, lockP[0] - 60, blueT * (1 - blueBack))} y={lerp(520, lockP[1] - 50, blueT * (1 - blueBack))} w={120} h={75} stripe={COL.blue} />}
         <StampX f={f} at={cl + 12} out={cl + 22} x={lockP[0]} y={lockP[1] - 50} size={50} />
-        {f >= cl + 26 && <IdCard x={lerp(1090, lockP[0] + 50, redT)} y={lerp(520, lockP[1] - 40, redT)} w={90} h={56} stripe={COL.red} op={outF(f, ma + 10, 8)} />}
+        {f >= cl + 26 && <IdCard x={lerp(1090, lockP[0] + 60, redT)} y={lerp(520, lockP[1] - 50, redT)} w={120} h={75} stripe={COL.red} op={outF(f, ma + 10, 8)} />}
         {unlocked && <Grp op={outF(f, ma + 10, 8)}><Check f={f} at={cl + 38} x={lockP[0] + 70} y={lockP[1] - 70} size={44} /></Grp>}
         <Gauge f={f} x={980} y={420} v={maV} r={50} en="strictness" ru="строгость" sc={pop(f, st + 2, 180, 12)} />
         {/* the student's MAC-address guess */}
@@ -2096,15 +2097,15 @@ const rules: SceneDef = {
         </Grp>
         {/* ---------- phase D: six tiles */}
         {f >= s9[0] && [0, 1, 2, 3, 4, 5].map((i) => {
-          const x = [590, 960, 1330][i % 3], y = [450, 665][Math.floor(i / 3)];
+          const x = [585, 960, 1335][i % 3], y = [450, 665][Math.floor(i / 3)];
           const p = pop(f, s9[i], 180, 12);
           if (p <= 0.001) return null;
           const t = [['DAC', 'владелец'], ['MAC', 'метка'], ['Role-based', 'роль'], ['Attribute-based', 'признаки'], ['Rule-based', 'правило'], ['Time-based', 'время']][i];
           const b = hop(f, ys + i * 2, 12, 14);
           return (
             <Grp key={i} sc={p} ox={x} oy={y} dy={b}>
-              <Box x={x} y={y} w={360} h={180} />
-              <div style={{position: 'absolute', left: x - 166, top: y - 52, width: 104, height: 104, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+              <Box x={x} y={y} w={336} h={180} />
+              <div style={{position: 'absolute', left: x - 158, top: y - 52, width: 100, height: 104, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
                 {i === 0 && <Img src={staticFile(PO('l12_3') + '.png')} style={{height: 84}} />}
                 {i === 1 && <Img src={staticFile(L('secret_folder') + '.png')} style={{width: 100}} />}
                 {i === 2 && <Img src={staticFile(L('nurse') + '.png')} style={{height: 98}} />}
@@ -2112,7 +2113,7 @@ const rules: SceneDef = {
                 {i === 4 && <Img src={staticFile(PO('l02_3') + '.png')} style={{height: 82}} />}
                 {i === 5 && <Img src={staticFile(PO('l13_1') + '.png')} style={{height: 88}} />}
               </div>
-              <div style={{position: 'absolute', left: x - 52, top: y - 46, width: 226, fontFamily: FONT, textAlign: 'left'}}>
+              <div style={{position: 'absolute', left: x - 48, top: y - 46, width: 214, fontFamily: FONT, textAlign: 'left'}}>
                 <div style={{fontSize: i === 3 ? 27 : 32, fontWeight: 800, color: NAVY, lineHeight: 1.1, whiteSpace: 'nowrap'}}>{t[0]}</div>
                 <div style={{fontSize: 24, fontWeight: 600, color: GR, lineHeight: 1.25}}>{t[1]}</div>
               </div>
