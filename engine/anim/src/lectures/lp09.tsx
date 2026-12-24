@@ -782,7 +782,7 @@ const doors: SceneDef = {
     const onIn = f >= hang + 12 && f < out;
     const onOut = f >= out + 16;
     // clipboard 11 bounces off, clipboard 12 goes to another interface
-    const c11 = f >= one && f < one + 40 ? mv(f, [[one, 470, 770], [one, 660, 680, 14, 50], [one + 16, 560, 740, 14, 30]]) : null;
+    const c11 = f >= one && f < one + 40 ? mv(f, [[one, 470, 774], [one, 668, 680, 14, 50], [one + 16, 536, 776, 14, 30]]) : null;
     const c12 = f >= one + 34 ? mv(f, [[one + 34, 1188, 420], [one + 34, 1188, 494, 12]]) : null;
     const lanes: [number, number, number, number, boolean][] = [
       // x0, x1, y, emission offset, paused at the clipboard?
@@ -2249,6 +2249,8 @@ const recap: SceneDef = {
         {f >= nx + 10 && <Pic src={L('padlock_closed')} x={700} y={600 + drop(f, nx + 10, 80, 12)} h={190} op={fadeIn(f, nx + 10, 4)} />}
         {f >= cl && <Pic src={L('internet_cloud')} x={1150} y={400 + osc(f, 3, 3)} h={250} sc={pop(f, cl) * (1 + 0.08 * pulse(f, cl + 38, 1, 14))} />}
         {f >= nx + 16 && <Pic src={K('shop')} x={1150} y={830 - 380 * shopUp} h={290 * (1 - 0.6 * shopUp)} bottom sc={pop(f, nx + 16)} op={1 - prog(f, cl + 32, 8)} />}
+        {f >= cl + 62 && <Clip x={1400} y={470 + drop(f, cl + 62, 90, 12)} n="?" sc={1.9} g={pulse(f, cl + 80, 2, 16)} />}
+        <Chip f={f} a={cl + 74} x={1400} y={614} en="own rules" ru="свои правила" />
         {f >= cl + 36 && (
           <Svg op={outF(f, cl + 60, 12)}>
             {[[-80, 0], [0, -30], [80, 0]].map(([dx, dy], i) => <circle key={i} cx={1150 + dx * (1 + prog(f, cl + 36, 20))} cy={440 + dy} r={26 * (1 - prog(f, cl + 36, 24))} fill="#fff" stroke={NAVY} strokeWidth={3} />)}
@@ -2262,7 +2264,7 @@ const recap: SceneDef = {
     return B({
       pose: ps(f, [[0, 'explain'], [r[0] + 4, 'point'], [r[1] - 2, 'explain'], [r[1] + 4, 'point'], [r[2] - 2, 'explain'], [r[2] + 4, 'point'], [r[3] - 2, 'explain'], [r[3] + 4, 'point'], [s12, 'idle'], [nx, 'wave'], [cl, 'point']]),
       emo: em(f, [[0, 'neutral'], [s12, 'happy'], [cl, 'neutral']]),
-      gaze: gz(f, [[0, [690, 400]], [r[1], [1250, 400]], [r[2], [690, 700]], [r[3], [1250, 700]], [s12, STU_EYE()], [nx, [700, 560]], [cl, [1150, 400]]]),
+      gaze: gz(f, [[0, [690, 400]], [r[1], [1250, 400]], [r[2], [690, 700]], [r[3], [1250, 700]], [s12, STU_EYE()], [nx, [700, 560]], [cl, [1150, 400]], [cl + 62, [1400, 480]]]),
     });
   },
   stu: (f) => {
