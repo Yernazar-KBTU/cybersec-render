@@ -821,7 +821,7 @@ const killchain: SceneDef = {
     return (
       <>
         <div style={{position: 'absolute', left: 390, top: 250, width: 1160, height: 600, borderRadius: 30, overflow: 'hidden', background: 'linear-gradient(180deg, #F6FAFF 0%, #DDEBFA 100%)'}}>
-          <div style={{position: 'absolute', left: 0, top: 0, width: 1160, height: 600, WebkitMaskImage: `linear-gradient(90deg, transparent 0px, #000 ${90 * (1 - zt)}px, #000 ${1160 - 90 * (1 - zt)}px, transparent 1160px)`, maskImage: `linear-gradient(90deg, transparent 0px, #000 ${90 * (1 - zt)}px, #000 ${1160 - 90 * (1 - zt)}px, transparent 1160px)`}}>
+          <div style={{position: 'absolute', left: 0, top: 0, width: 1160, height: 600, WebkitMaskImage: `linear-gradient(90deg, transparent 0px, #000 ${170 * (1 - zt)}px, #000 ${1160 - 70 * (1 - zt)}px, transparent 1160px)`, maskImage: `linear-gradient(90deg, transparent 0px, #000 ${170 * (1 - zt)}px, #000 ${1160 - 70 * (1 - zt)}px, transparent 1160px)`}}>
           <div style={{position: 'absolute', left: -cam, top, width: 2520, height: 600, transform: `scale(${z})`, transformOrigin: '0 0'}}>
             <WSvg>
               <rect x={-40} y={560} width={2600} height={60} fill="#D7E6C8" />
@@ -1883,15 +1883,15 @@ function Pic9({f, q}: {f: number; q: RQ}) {
           <clipPath id="p14rc_l"><rect x={-110} y={-80} width={110} height={160} /></clipPath>
           <clipPath id="p14rc_r"><rect x={0} y={-80} width={110} height={160} /></clipPath>
         </defs>
-        <Link x={130} y={112} w={104} h={70} sw={18} />
-        <Conn x={200} y={112} w={60} h={22} />
-        <g transform={`translate(${270 - 10 * cut} ${112 + 16 * cut * cut}) rotate(${-14 * cut})`}><g clipPath="url(#p14rc_l)"><Link x={0} y={0} w={104} h={70} sw={18} col={cc} /></g></g>
-        <g transform={`translate(${270 + 10 * cut} ${112 + 16 * cut * cut}) rotate(${14 * cut})`}><g clipPath="url(#p14rc_r)"><Link x={0} y={0} w={104} h={70} sw={18} col={cc} /></g></g>
-        <Conn x={340} y={112} w={60} h={22} />
-        <Link x={410} y={112} w={104} h={70} sw={18} />
-        {f >= q.r9 + 10 && f < q.r9 + 28 && <Spark x={270} y={112} s={34 * Math.sin(Math.PI * prog(f, q.r9 + 10, 18))} col="#FFE08A" />}
+        <Link x={130} y={98} w={104} h={70} sw={18} />
+        <Conn x={200} y={98} w={60} h={22} />
+        <g transform={`translate(${270 - 10 * cut} ${98 + 10 * cut * cut}) rotate(${-14 * cut})`}><g clipPath="url(#p14rc_l)"><Link x={0} y={0} w={104} h={70} sw={18} col={cc} /></g></g>
+        <g transform={`translate(${270 + 10 * cut} ${98 + 10 * cut * cut}) rotate(${14 * cut})`}><g clipPath="url(#p14rc_r)"><Link x={0} y={0} w={104} h={70} sw={18} col={cc} /></g></g>
+        <Conn x={340} y={98} w={60} h={22} />
+        <Link x={410} y={98} w={104} h={70} sw={18} />
+        {f >= q.r9 + 10 && f < q.r9 + 28 && <Spark x={270} y={98} s={34 * Math.sin(Math.PI * prog(f, q.r9 + 10, 18))} col="#FFE08A" />}
       </Sv>
-      {f >= q.r9b && <P src={L('fire_truck')} x={270} y={286} h={118} bottom sc={pop(f, q.r9b, 190, 12)} filter={glowF(COL.red, flick)} />}
+      {f >= q.r9b && <P src={L('fire_truck')} x={270} y={288} h={106} bottom sc={pop(f, q.r9b, 190, 12)} filter={glowF(COL.red, flick)} />}
     </>
   );
 }
