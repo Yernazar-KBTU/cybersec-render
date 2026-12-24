@@ -1769,9 +1769,9 @@ const assets: SceneDef = {
               })}
             {f >= end && <Pc src={L('shredder')} x={STN[4]} y={760} h={200} bottom sc={pop(f, end, 170, 12)} rot={f >= end + 40 && f < end + 70 ? osc(f, 0.15, 2) : 0} />}
             <Chip f={f} a={buy + 2} out={tag} x={STN[0]} y={440} w={260} en="Procurement" ru="купили" size={27} />
-            <Chip f={f} a={tag + 2} out={use} x={STN[1]} y={440} w={260} en="Deployment" ru="выдали в работу" size={27} />
-            <Chip f={f} a={use + 2} out={fix} x={STN[2]} y={440} w={260} en="Utilization" ru="работает" size={27} />
-            <Chip f={f} a={fix + 2} out={end - 2} x={STN[3]} y={440} w={260} en="Maintenance" ru="ремонт" size={27} />
+            <Chip f={f} a={tag + 4} out={use} x={STN[1]} y={440} w={260} en="Deployment" ru="выдали в работу" size={27} />
+            <Chip f={f} a={use + 4} out={fix} x={STN[2]} y={440} w={260} en="Utilization" ru="работает" size={27} />
+            <Chip f={f} a={fix + 4} out={end - 2} x={STN[3]} y={440} w={260} en="Maintenance" ru="ремонт" size={27} />
             <Chip f={f} a={end + 46} x={1430} y={500} w={240} en="Disposal" ru="стёрли и списали" size={27} />
             <Thought f={f} a={ask + 2} out={cfg} x={1430} y={360} w={230} h={140} tx={1655} ty={470} ring={pulse(f, tr + 10, 2, 12)}>
               <Pc src={PO('l04_5')} x={1400} y={372} h={76} />
