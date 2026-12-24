@@ -1310,7 +1310,13 @@ const onion: SceneDef = {
             </>
           )}
         </Grp>
-        {/* the Snort rule */}
+        {/* the Snort rule: an empty card waits while the student asks */}
+        {f >= as + 8 && f < hd + 6 && (
+          <Grp op={fadeIn(f, as + 8, 8) * outF(f, hd, 6)}>
+            <div style={{position: 'absolute', left: 430, top: 335, width: 1060, height: 230, border: `5px dashed ${GR}`, borderRadius: 22, boxSizing: 'border-box', background: 'rgba(255,255,255,0.5)'}} />
+            <BigText f={f} at={as + 14} x={960} y={450} text="?" size={130} color={COL.coral} rot={osc(f, 1, 6)} />
+          </Grp>
+        )}
         {f >= as && <Pic src={L('snort_pig')} x={lerp(1100, 960, pig2)} y={850 + (pig2 > 0 && pig2 < 1 ? -Math.abs(Math.sin(f / 3)) * 6 : 0)} h={140} bottom op={fadeIn(f, as + 12, 8)} rot={f >= op2 ? Math.sin(f / 4) * 3 : 0} />}
         {f >= hd && (
           <div style={{position: 'absolute', left: 430, top: 335, width: 1060, height: 230, transform: `scale(${card})`, background: '#fff', border: `4px solid ${NAVY}`, borderRadius: 22, boxSizing: 'border-box', boxShadow: '0 8px 0 rgba(33,41,63,0.10)', overflow: 'hidden'}}>
@@ -1392,7 +1398,7 @@ const van: SceneDef = {
     const bugK = Math.max(pulse(f, ol, 2, 12), pulse(f, cn + 34, 2, 8));
     // part 3: the log and ping
     const lw = pop(f, ln, 170, 13);
-    const pT = prog(f, ic + 4, 34, (x) => x);
+    const pT = f < ic + 4 ? 0 : Math.min(1, ((f - ic - 4) % 52) / 34);
     // part 4: iframe
     const brw = pop(f, ifr + 6, 170, 13);
     const frm = f < ifr + 16 ? 0.15 : lerp(0.15, 1, pulse(f, ifr + 16, 2, 14)) + (f >= ifr + 44 ? 0.5 : 0);
@@ -1503,7 +1509,7 @@ const van: SceneDef = {
               </AppWin>
             )}
             {/* ping with a file inside */}
-            {f >= ic + 4 && pT < 1 && (
+            {f >= ic + 4 && f < ifr - 8 && pT < 1 && (
               <Env x={lerp(1170, 640, pT)} y={590} w={150} h={64} sc={1 - 0.4 * clamp01((pT - 0.85) / 0.15)}>
                 <div style={{display: 'flex', alignItems: 'center', gap: 8}}>
                   <DnsTag t="ping" />
@@ -1733,7 +1739,8 @@ const tor: SceneDef = {
             {f >= dk + 12 && <Ic n="car" x={920} y={412} s={66} sc={pop(f, dk + 12)} />}
             {f >= dk + 16 && <Ic n="book" x={1120} y={412} s={62} sc={pop(f, dk + 16)} />}
             {[520, 720, 920, 1120].map((x, i) => (sx > x ? <Check key={i} f={f} at={dk + 10 + Math.round(((x - 450) / 750) * 40)} x={x + 66} y={350} size={40} /> : null))}
-            {f >= dk + 10 && sw < 1 && <Ic n="search" x={sx} y={548} s={130} rot={-12 + osc(f, 0.8, 5)} />}
+            {f >= dk + 10 && f < dk + 86 && <Ic n="search" x={sx + 22 * prog(f, dk + 52, 10) + shake(f, dk + 62, 14, 7)} y={548 + 92 * prog(f, dk + 52, 10)} s={130} rot={-12 + osc(f, 0.8, 5)} op={outF(f, dk + 76, 8)} />}
+            {f >= dk + 62 && f < dk + 88 && <StampX f={f} at={dk + 62} x={1215} y={640} size={90} out={dk + 78} />}
             {f >= dk + 6 && <Pic src={L('dark_door')} x={1420} y={850} h={280} bottom sc={pop(f, dk + 6)} style={{filter: doorG > 0 ? glowF(COL.purple, doorG) : 'brightness(0.6) saturate(0.7)'}} />}
             {f >= hd + 4 && (
               <>
@@ -1773,7 +1780,7 @@ const ROWS = [320, 455, 590, 725];
 const IPS = ['192.168.10.10', '192.168.10.11', '192.168.10.12', '192.168.10.13'];
 const DESK_H = 280, DESK_W = wOf(L('mail_secretary'), DESK_H);
 const LETTER_AT: P2 = [1000, 742];
-const NAT_PATH = {a: [695, 455] as P2, b: [880, 650] as P2, c: [1080, 640] as P2, d: [1360, 440] as P2, s: [1132, 603] as P2};
+const NAT_PATH = {a: [695, 455] as P2, b: [880, 560] as P2, c: [1080, 560] as P2, d: [1360, 440] as P2, s: [1132, 603] as P2};
 const nat: SceneDef = {
   id: 'nat',
   tint: ['#EAF6F8', '#CBE7EC'],
@@ -2083,14 +2090,14 @@ const alarm: SceneDef = {
           {f >= no && f < no + 16 && <StampX f={f} at={no} x={TOKEN[3][0]} y={TOKEN[3][1]} size={60} out={no + 8} />}
         </Grp>
         {/* the headers */}
-        <Chip f={f} a={po + 4} out={hdrOut} x={466} y={455} en="Positive" ru="звенел" size={26} g={pulse(f, po + 4, 2, 10)} />
-        <Chip f={f} a={po + 24} out={hdrOut} x={466} y={720} en="Negative" ru="молчал" size={26} />
+        <Chip f={f} a={po + 4} out={hdrOut} x={476} y={452} en="Positive" ru="звенел" size={26} g={pulse(f, po + 4, 2, 10)} />
+        <Chip f={f} a={po + 24} out={hdrOut} x={476} y={700} en="Negative" ru="молчал" size={26} />
         <Chip f={f} a={tr + 4} out={hdrOut} x={789} y={290} en="True" ru="прав" size={26} g={pulse(f, tr + 4, 2, 10)} />
         <Chip f={f} a={tr + 16} out={hdrOut} x={1263} y={290} en="False" ru="ошибся" size={26} />
         {/* the network example */}
         {f >= ne + 12 && (
           <>
-            <div style={{position: 'absolute', left: 1120, top: 315, width: 360, height: 110, transform: `translateY(${-60 * (1 - soft(f, ne + 12, 160))}px)`, opacity: fadeIn(f, ne + 12, 6), background: '#FFF7E0', border: `4px solid ${NAVY}`, borderRadius: 14, boxSizing: 'border-box', boxShadow: '0 6px 0 rgba(33,41,63,0.10)', display: 'flex', alignItems: 'center', gap: 12, padding: '0 16px'}}>
+            <div style={{position: 'absolute', left: 1100, top: 315, width: 420, height: 110, transform: `translateY(${-60 * (1 - soft(f, ne + 12, 160))}px)`, opacity: fadeIn(f, ne + 12, 6), background: '#FFF7E0', border: `4px solid ${NAVY}`, borderRadius: 14, boxSizing: 'border-box', boxShadow: '0 6px 0 rgba(33,41,63,0.10)', display: 'flex', alignItems: 'center', gap: 12, padding: '0 16px'}}>
               <svg width={40} height={44} viewBox="0 0 40 44" style={{flex: 'none'}}><path d="M 20 4 Q 34 6 33 24 L 37 33 L 3 33 L 7 24 Q 6 6 20 4 Z" fill={COL.yellow} stroke={NAVY} strokeWidth={3.5} strokeLinejoin="round" /><circle cx={20} cy={38} r={4} fill={NAVY} /></svg>
               <div>
                 <div style={txS(26)}>Olga's PC: strange DNS</div>
@@ -2102,12 +2109,12 @@ const alarm: SceneDef = {
             </Mon>
             {f >= ne + 22 && <Ic n="bug" x={1305} y={582} s={50} sc={pop(f, ne + 22)} />}
             <Svg>
-              <path d={qPath([1290, 432], [1290, 500], [1250, 562], prog(f, ne + 24, 10))} fill="none" stroke={NAVY} strokeWidth={5} strokeDasharray="10 8" />
+              <path d={qPath([1310, 432], [1310, 500], [1250, 562], prog(f, ne + 24, 10))} fill="none" stroke={NAVY} strokeWidth={5} strokeDasharray="10 8" />
             </Svg>
             {f >= t2 && (
-              <div style={{position: 'absolute', left: 1300 - 125, top: 370 - 32, width: 250, height: 64, transform: `rotate(-8deg) scale(${1.8 - 0.8 * pop(f, t2, 260, 12)})`, opacity: clamp01((f - t2) / 3), border: `5px solid ${COL.green}`, borderRadius: 12, boxSizing: 'border-box', background: 'rgba(255,255,255,0.86)', textAlign: 'center', ...txS(30, COL.green, 900), lineHeight: '54px'}}>True Positive</div>
+              <div style={{position: 'absolute', left: 1450 - 100, top: 650 - 27, width: 200, height: 54, transform: `rotate(-8deg) scale(${1.35 - 0.35 * pop(f, t2, 260, 12)})`, opacity: clamp01((f - t2) / 3), border: `4px solid ${COL.green}`, borderRadius: 12, boxSizing: 'border-box', background: 'rgba(255,255,255,0.86)', textAlign: 'center', ...txS(26, COL.green, 900), lineHeight: '46px'}}>True Positive</div>
             )}
-            {f >= t2 + 4 && f < t2 + 20 && <Burst f={f} at={t2 + 4} x={1300} y={370} r={60} color={COL.green} />}
+            {f >= t2 + 4 && f < t2 + 20 && <Burst f={f} at={t2 + 4} x={1450} y={650} r={50} color={COL.green} />}
           </>
         )}
         <TC f={f} a={sk} out={tp - 6} term="Evaluating alerts" def="Every alert gets one of four classifications: is it true or false?" hl={['four classifications']} ru="настоящая тревога или нет" />
@@ -2124,7 +2131,7 @@ const alarm: SceneDef = {
     return B({
       pose: ps(f, [[0, 'explain'], [sk, 'point'], [fi, 'point'], [to, 'point'], [ca, 'explain'], [bu, 'point'], [s08, 'idle'], [no, 'explain'], [po, 'point'], [tr, 'point'], [ne, 'point'], [t2, 'cheer']]),
       emo: em(f, [[0, 'neutral'], [rg, 'surprised'], [sk, 'neutral'], [to, 'happy'], [ca, 'neutral'], [bu, 'worried'], [s08, 'neutral'], [t2, 'happy']]),
-      gaze: gz(f, [[rg, [960, 470]], [fi, [690, 465]], [to, [1165, 465]], [ca, [690, 728]], [bu, [1165, 728]], [s08, STU_EYE()], [no, [1412, 790]], [po, [466, 590]], [tr, [1026, 290]], [ne, [1300, 370]], [t2, [1300, 370]]]),
+      gaze: gz(f, [[rg, [960, 470]], [fi, [690, 465]], [to, [1165, 465]], [ca, [690, 728]], [bu, [1165, 728]], [s08, STU_EYE()], [no, [1412, 790]], [po, [466, 590]], [tr, [1026, 290]], [ne, [1310, 370]], [t2, [1450, 650]]]),
     });
   },
   stu: (f) => {
@@ -2132,7 +2139,7 @@ const alarm: SceneDef = {
     return S({
       pose: ps(f, [[0, 'idle'], [tp, 'thumb'], [to, 'idle'], [ca, 'idle'], [bu, 'panic'], [gs, 'hand'], [po, 'think'], [tr, 'thumb'], [t2, 'thumb']]),
       emo: em(f, [[0, 'neutral'], [rg, 'surprised'], [sk, 'neutral'], [to, 'happy'], [ca, 'neutral'], [bu, 'worried'], [gs, 'think'], [tr, 'happy']]),
-      gaze: gz(f, [[0, [960, 470]], [tp, [690, 465]], [to, [1165, 465]], [ca, [690, 728]], [bu, [1165, 728]], [gs, BOT_EYE()], [po, [466, 590]], [tr, [1026, 290]], [t2, [1300, 370]]]),
+      gaze: gz(f, [[0, [960, 470]], [tp, [690, 465]], [to, [1165, 465]], [ca, [690, 728]], [bu, [1165, 728]], [gs, BOT_EYE()], [po, [466, 590]], [tr, [1026, 290]], [t2, [1450, 650]]]),
       jump: hop(f, to + 8, 14, 18),
     });
   },
@@ -2171,6 +2178,7 @@ const tuning: SceneDef = {
     });
     // dominoes
     const rise = (i: number) => soft(f, dm + 6 + 5 * i, 160);
+    const goalR = soft(f, as + 16, 150);
     const rewind = prog(f, pr, 14);
     const fallAng = (i: number) => {
       if (f < de) return 0;
@@ -2221,10 +2229,11 @@ const tuning: SceneDef = {
             <BigText f={f} at={hu + 58} x={1196} y={440} text="!" size={60} color={COL.red} rot={osc(f, 1, 6)} />
           </Grp>
         )}
-        {/* part 2: a row of dominoes */}
-        {f >= dm && (
+        {/* part 2: a row of dominoes (the hacker and the goal wait while the student asks) */}
+        {f >= as + 10 && (
           <>
-            <Pic src={K('hacker')} x={450 + 14 * push} y={850} h={200} bottom op={fadeIn(f, dm, 8)} rot={6 * push} />
+            <BigText f={f} at={as + 24} x={885} y={540} text="?" size={110} color={COL.coral} out={dm} rot={osc(f, 1, 6)} />
+            <Pic src={K('hacker')} x={450 + 14 * push} y={850} h={200} bottom op={fadeIn(f, as + 10, 8)} rot={6 * push} />
             <Svg>
               {TILES.map((x, i) => {
                 const r = rise(i);
@@ -2237,8 +2246,8 @@ const tuning: SceneDef = {
                   </g>
                 );
               })}
-              {rise(6) > 0.01 && (
-                <g transform={`translate(0 ${210 * (1 - rise(6))}) rotate(${ang(6)} 1355 850)`} opacity={clamp01(rise(6) * 3)} style={{filter: glowF(COL.yellow, 0.6)}}>
+              {goalR > 0.01 && (
+                <g transform={`translate(0 ${210 * (1 - goalR)}) rotate(${ang(6)} 1355 850)`} opacity={clamp01(goalR * 3)} style={{filter: glowF(COL.yellow, 0.6)}}>
                   <rect x={1285} y={640} width={70} height={210} rx={10} fill={COL.yellow} stroke={NAVY} strokeWidth={4} />
                   <ellipse cx={1320} cy={712} rx={20} ry={7} fill="#9FB2D6" stroke={NAVY} strokeWidth={3} />
                   <path d="M 1300 712 L 1300 752 Q 1320 762 1340 752 L 1340 712" fill="#9FB2D6" stroke={NAVY} strokeWidth={3} />
