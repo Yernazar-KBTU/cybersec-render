@@ -1332,7 +1332,7 @@ const links: SceneDef = {
     return (
       <>
         <TCs f={f} cards={[
-          {a: hd, term: 'Hard link', def: 'Another file name for the same place in the file system.', ru: 'второе имя того же файла', hl: ['same place']},
+          {a: hd, term: 'Hard link', def: 'Another name for the same place in the file system.', ru: 'второе имя того же файла', hl: ['same place']},
           {a: sy, term: 'Symbolic link (symlink)', def: 'Points to the original file by its path. Made with ln -s.', ru: 'указатель на файл', hl: ['by its path']},
         ]} />
         <Divider f={f} a={st + 4} />
@@ -1567,8 +1567,8 @@ const packages: SceneDef = {
     const cub = (t: number, a: number, b: number, c: number, d: number) => (1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t * t * c + t ** 3 * d;
     const rsc = 0.35 + 0.65 * prog(f, fs, 14); // the robot grows as it comes out of the door
     if (f < fe) {
-      rx = cub(rt, 636, 860, 1180, PS.x);
-      ry = cub(rt, 770, 640, 250, 350);
+      rx = cub(rt, 636, 900, 1180, PS.x);
+      ry = cub(rt, 770, 740, 250, 350);
     } else {
       rx = PS.x;
       ry = 350 + osc(f, 1.2, 5) - 90 * prog(f, al + 44, 18);
@@ -1660,7 +1660,7 @@ const procs: SceneDef = {
       <>
         <TCs f={f} cards={[
           {a: pr, term: 'Process', def: 'A running instance of a program. ps lists processes, top shows them live, kill stops one.', ru: 'запущенная программа', hl: ['running instance']},
-          {a: fk, term: 'fork', def: 'A process creates a copy of itself (parent and child) — e.g. a web server serving many requests.', ru: 'процесс копирует себя', hl: ['creates a copy of itself']},
+          {a: fk, term: 'fork', def: 'A process creates a copy of itself (parent and child), e.g. a web server.', ru: 'процесс копирует себя', hl: ['creates a copy of itself']},
         ]} />
         {ph1 > 0 && (
           <Grp op={ph1}>
