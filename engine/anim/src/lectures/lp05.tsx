@@ -337,9 +337,10 @@ const linux: SceneDef = {
     const srvOp = f < sh + 10 ? 0 : (f < code ? 1 : lerp(1, 0.4, prog(f, code, 12))) * outF(f, core, 12);
     // penguin brick: above the server, then flies to the centre of the floor and clones
     const pt = prog(f, core + 6, 26);
-    const px = lerp(1150, 960, pt), py = lerp(410, 790, pt) - 70 * Math.sin(Math.PI * pt);
+    const bigK = pt * (1 - prog(f, sets, 14));
+    const px = lerp(1150, 960, pt), py = lerp(410, 790, pt) - 70 * Math.sin(Math.PI * pt) - 44 * bigK;
     const pOp = f < code ? 1 : f < core ? lerp(1, 0.4, prog(f, code, 12)) : lerp(0.4, 1, prog(f, core, 10));
-    const pSc = pop(f, sh + 20);
+    const pSc = pop(f, sh + 20) * (1 + 0.85 * bigK);
     const cl = 400 * prog(f, sets, 16);
     const pg = pulse(f, dis, 2, 18);
     // phase 3: glass box (open source)
@@ -443,7 +444,7 @@ const linux: SceneDef = {
           <Pic src={L('brick_heap')} x={960} y={340} h={100} sc={pop(f, sets) * (1 - prog(f, sets + 14, 36))} />
         )}
         {rain}
-        <Chip f={f} a={core + 34} out={sets - 6} x={1192} y={790} en="Linux kernel" ru="ядро системы" />
+        <Chip f={f} a={core + 34} out={sets - 6} x={1262} y={790} en="Linux kernel" ru="ядро системы" />
         {BUILD.map((b, k) => {
           const a0 = sets + 18 + 8 * k;
           const rv = f < a0 ? 0 : Math.ceil(clamp01((f - a0) / 20) * 4) / 4;
@@ -649,7 +650,7 @@ const shell: SceneDef = {
       <>
         <TCs f={f} cards={[
           {a: sl, term: 'Shell (CLI)', def: 'The user talks to the operating system by typing commands; a terminal window gives access to it.', ru: 'командная строка: пишешь команду — система отвечает', hl: ['typing commands', 'terminal window']},
-          {a: mn, term: 'man', def: 'Shows the manual of a command, e.g. man ls. Each command is a program for one task.', ru: 'инструкция к команде', hl: ['manual', 'one task']},
+          {a: mn, term: 'man', def: 'Shows the manual of a command, e.g. man ls.', ru: 'инструкция к команде', hl: ['manual']},
         ]} />
         <Pic src={K('max')} x={522} y={850 + (typing ? -Math.abs(Math.sin(f / 2.2)) * 4 : 0)} h={300} bottom op={fadeIn(f, st + 2, 10)} />
         {/* desk, keyboard, monitor stand */}
@@ -689,13 +690,13 @@ const shell: SceneDef = {
         {mOn && (
           <>
             <Svg op={fadeIn(f, tl, 8)}>
-              <line x1={1388} y1={420} x2={1430} y2={420} stroke={NAVY} strokeWidth={8} strokeLinecap="round" />
-              {cableK >= 0 && f < tl + 70 && <circle cx={lerp(1430, 1390, cableK)} cy={420} r={6} fill={COL.yellow} stroke={NAVY} strokeWidth={2} />}
+              <line x1={1388} y1={420} x2={1416} y2={420} stroke={NAVY} strokeWidth={8} strokeLinecap="round" />
+              {cableK >= 0 && f < tl + 70 && <circle cx={lerp(1416, 1390, cableK)} cy={420} r={6} fill={COL.yellow} stroke={NAVY} strokeWidth={2} />}
             </Svg>
-            <div style={{position: 'absolute', left: 1480, top: 420, transform: `translate(-50%,-50%) scale(${pop(f, tl)})`, width: 100, height: 104, background: '#DCE3F0', border: `4px solid ${NAVY}`, borderRadius: 18, boxSizing: 'border-box', boxShadow: '0 6px 0 rgba(33,41,63,0.12)'}}>
-              <div style={{position: 'absolute', left: 14, bottom: 8, width: 64, height: 34, background: NAVY, borderRadius: 8, color: '#fff', fontFamily: MONO, fontWeight: 800, fontSize: 26, textAlign: 'center', lineHeight: '34px', transform: `scaleY(${plateFlip})`}}>{plate}</div>
+            <div style={{position: 'absolute', left: 1478, top: 420, transform: `translate(-50%,-50%) scale(${pop(f, tl)})`, width: 124, height: 130, background: '#DCE3F0', border: `4px solid ${NAVY}`, borderRadius: 18, boxSizing: 'border-box', boxShadow: '0 6px 0 rgba(33,41,63,0.12)'}}>
+              <div style={{position: 'absolute', left: 15, bottom: 10, width: 80, height: 42, background: NAVY, borderRadius: 8, color: '#fff', fontFamily: MONO, fontWeight: 800, fontSize: 32, textAlign: 'center', lineHeight: '42px', transform: `scaleY(${plateFlip})`}}>{plate}</div>
             </div>
-            <Gear x={1480} y={398} r={17} rot={f * 6} col={COL.yellow} sc={pop(f, tl)} />
+            <Gear x={1478} y={390} r={22} rot={f * 6} col={COL.yellow} sc={pop(f, tl)} />
           </>
         )}
         {/* man: the manual pops out of the terminal */}
@@ -724,6 +725,7 @@ const shell: SceneDef = {
 };
 
 /* =================================================================== 4 PIPE: the conveyor */
+const HX = 556; // dough hopper above machine A
 const MA = geo(L('machine_out'), 610, 850, 236);
 const MB = geo(L('machine_sieve'), 1240, 850, 240);
 const CHUTE: P2 = [MA.X(0.93), MA.Y(0.70)];
@@ -757,6 +759,7 @@ const pipe: SceneDef = {
     const zoom = prog(f, bl, 20);
     const camS = lerp(1.1, 1, zoom);
     const rest = zoom;
+    const hopOp = fadeIn(f, st + 3, 10) * outF(f, pp - 14, 10);
     const run = f >= bl;
     const beltFlash = f >= pp && f < pp + 12 ? 1 - (f - pp) / 12 : 0;
     const chainG = pulse(f, wow, 1, 22);
@@ -802,6 +805,23 @@ const pipe: SceneDef = {
         <TC f={f} a={pp} term="Pipe ( | )" def="Chains commands: the output of one command becomes the input of the next." ru="результат одной команды идёт в следующую" hl={['output of one', 'input of the next']} />
         <Clip>
           <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transform: `scale(${camS})`, transformOrigin: '610px 730px'}}>
+            {/* dough hopper: a glass funnel feeds the first machine */}
+            {hopOp > 0 && (
+              <Svg op={hopOp}>
+                <rect x={HX - 20} y={408} width={40} height={198} rx={6} fill="rgba(214,232,255,0.85)" stroke={NAVY} strokeWidth={5} />
+                <rect x={HX - 32} y={594} width={64} height={20} rx={6} fill="#9AA6C2" stroke={NAVY} strokeWidth={5} />
+                <path d={`M ${HX - 96} 318 L ${HX + 96} 318 L ${HX + 24} 414 L ${HX - 24} 414 Z`} fill="rgba(214,232,255,0.9)" stroke={NAVY} strokeWidth={5} strokeLinejoin="round" />
+                <rect x={HX - 108} y={300} width={216} height={22} rx={10} fill="#F4B63F" stroke={NAVY} strokeWidth={5} />
+                <path d={`M ${HX - 72} 342 L ${HX - 46} 342 L ${HX - 10} 396`} stroke="#fff" strokeWidth={6} strokeLinecap="round" fill="none" opacity={0.8} />
+                {Array.from({length: 12}, (_, k) => {
+                  const s0 = st + 14 + 20 * k, t = (f - s0) / 36;
+                  if (t < 0 || t > 1) return null;
+                  const y = lerp(284, 598, 0.5 * t + 0.5 * t * t);
+                  const x = HX + 54 * Math.sin(k * 2.3 + 1) * (1 - clamp01((y - 310) / 100));
+                  return <circle key={k} cx={x} cy={y} r={17 * (1 - clamp01((t - 0.9) / 0.1))} fill="#F3D7A6" stroke={NAVY} strokeWidth={4} opacity={fadeIn(f, s0, 3)} />;
+                })}
+              </Svg>
+            )}
             {/* belt */}
             {rest > 0 && (
               <Svg op={rest} style={{filter: glowF(COL.yellow, chainG)}}>
@@ -950,7 +970,7 @@ const server: SceneDef = {
       if (f < cl + 30) p = arcPt(prog(f, cl + 8, 22), 768, 470, 942, 452, 30);
       else if (f < sv + 12) p = [942, 452 + osc(f, 1.1, 6)];
       else p = arcPt(prog(f, sv + 12, 14), 942, 452, SV_D1[0], SV_D1[1] + 8, 40);
-      req = <Env x={p[0]} y={p[1]} op={Math.min(fadeIn(f, cl + 8, 6), outF(f, sv + 24, 3))} />;
+      req = <Env x={p[0]} y={p[1]} s={1.6} op={Math.min(fadeIn(f, cl + 8, 6), outF(f, sv + 24, 3))} />;
     }
     const wait = f >= cl + 30 && f < sv + 12;
     const rep = f >= sv + 30 && f < sv + 53 ? arcPt(prog(f, sv + 30, 22), SV_D1[0] - 20, SV_D1[1] + 14, 742, 560, -46) : null;
@@ -982,7 +1002,7 @@ const server: SceneDef = {
           </div>
           {page && <Pic src={K('shop')} x={590} y={608} h={150} bottom sc={pop(f, sv + 52)} />}
         </div>
-        {wait && <BigText f={f} at={cl + 30} x={942} y={404 + osc(f, 1.1, 6)} text="?" size={48} color={COL.blue} out={sv + 10} />}
+        {wait && <BigText f={f} at={cl + 30} x={942} y={366 + osc(f, 1.1, 6)} text="?" size={60} color={COL.blue} out={sv + 10} />}
         {/* the server with numbered doors */}
         {f >= sv - 6 && (
           <div style={{position: 'absolute', left: 0, top: sy, width: 1920, height: 1080}}>
@@ -994,8 +1014,8 @@ const server: SceneDef = {
           </div>
         )}
         {req}
-        {rep && <Env x={rep[0]} y={rep[1]} col={COL.green} />}
-        {req2 && <Env x={req2[0]} y={req2[1]} op={outF(f, p80 + 25, 3)} />}
+        {rep && <Env x={rep[0]} y={rep[1]} s={1.6} col={COL.green} />}
+        {req2 && <Env x={req2[0]} y={req2[1]} s={1.6} op={outF(f, p80 + 25, 3)} />}
         <Burst f={f} at={p80 + 26} x={SV_D1[0]} y={SV_D1[1]} r={44} color={COL.yellow} n={7} />
         <Chip f={f} a={cl + 2} x={590} y={692} en="Client" ru="клиент: просит" />
         <Chip f={f} a={sv + 4} x={SV.x} y={360} en="Server" ru="сервер: отвечает" />
@@ -1164,7 +1184,7 @@ const FINAL = ['rwx', 'r-x', '---'];
 const LSL = '-rwxr-x---  max  shop  orders.txt';
 const CELL = 17.4;
 const LS_X0 = 970 - (LSL.length * CELL) / 2;
-const PM = geo(K('max'), 494, 850, 270);
+const PM = geo(K('max'), 484, 850, 270);
 const perms: SceneDef = {
   id: 'perms',
   tint: ['#FFF3EC', '#F9DCCB'],
@@ -1312,7 +1332,7 @@ const links: SceneDef = {
     return (
       <>
         <TCs f={f} cards={[
-          {a: hd, term: 'Hard link', def: 'Another file name linked to the same place in the file system. Made with ln.', ru: 'второе имя того же файла', hl: ['same place']},
+          {a: hd, term: 'Hard link', def: 'Another file name for the same place in the file system.', ru: 'второе имя того же файла', hl: ['same place']},
           {a: sy, term: 'Symbolic link (symlink)', def: 'Points to the original file by its path. Made with ln -s.', ru: 'указатель на файл', hl: ['by its path']},
         ]} />
         <Divider f={f} a={st + 4} />
@@ -1541,17 +1561,18 @@ const packages: SceneDef = {
     const st = scene('packages').startF, pk = C('b30.pkg'), al = C('b30.all'), ap = C('b30.apt'), up = C('b31.upd');
     const whY = fall(f, pk);
     const doorUp = prog(f, pk + 12, 16);
-    const rt = prog(f, al, 26);
+    const fs = pk + 26, fe = Math.max(fs + 50, al - 2);
+    const rt = prog(f, fs, fe - fs);
     let rx = 0, ry = 0;
-    if (f < al + 26) {
+    if (f < fe) {
       rx = (1 - rt) * (1 - rt) * WH.x + 2 * rt * (1 - rt) * 980 + rt * rt * PS.x;
-      ry = (1 - rt) * (1 - rt) * 760 + 2 * rt * (1 - rt) * 230 + rt * rt * 362;
+      ry = (1 - rt) * (1 - rt) * 760 + 2 * rt * (1 - rt) * 230 + rt * rt * 350;
     } else {
       rx = PS.x;
-      ry = 362 + osc(f, 1.2, 5) - 90 * prog(f, al + 58, 18);
+      ry = 350 + osc(f, 1.2, 5) - 90 * prog(f, al + 44, 18);
     }
-    const robOp = f < al ? 0 : Math.min(fadeIn(f, al, 6), outF(f, al + 64, 12));
-    const parcelOn = f < al + 30 + 5 * 3 + 6;
+    const robOp = f < fs ? 0 : Math.min(fadeIn(f, fs, 6), outF(f, al + 50, 12));
+    const parcelOn = f < al + 30;
     const greenG = Math.max(pulse(f, up, 2, 16), 0);
     return (
       <>
@@ -1567,22 +1588,22 @@ const packages: SceneDef = {
         {/* the server with four empty units */}
         <Pic src={PO('l14_1')} x={PS.x} y={850} h={330} bottom op={fadeIn(f, st + 2, 10)} style={{filter: glowF(COL.green, greenG)}} />
         {UNITS_Y.map((fy, k) => {
-          const a = al + 30 + 5 * k + 12;
+          const a = al + 8 + 5 * k + 12;
           const lit = f >= a ? Math.max(0.25, 1 - (f - a) / 30) : 0;
           return lit > 0 ? <div key={k} style={{position: 'absolute', left: PS.X(0.07), top: PS.Y(fy) - PS.h * 0.085, width: PS.w * 0.65, height: PS.h * 0.17, borderRadius: 10, background: `rgba(115,199,92,${0.35 * lit})`, boxShadow: `0 0 ${16 * lit}px rgba(115,199,92,${lit})`}} /> : null;
         })}
         {/* the delivery robot with one parcel = the program and all its parts */}
         {robOp > 0 && (
           <Grp op={robOp}>
-            {parcelOn && <Pic src={L('parcel')} x={rx} y={ry + 90} h={84} />}
-            <Pic src={PO('l13_2')} x={rx} y={ry} h={110} rot={f < al + 26 ? 8 * Math.sin(rt * Math.PI) : 0} />
+            {parcelOn && <Pic src={L('parcel')} x={rx} y={ry + 112} h={96} />}
+            <Pic src={PO('l13_2')} x={rx} y={ry} h={150} rot={f < fe ? 8 * Math.sin(rt * Math.PI) : 0} />
           </Grp>
         )}
         {[0, 1, 2, 3].map((k) => {
-          const a = al + 30 + 5 * k;
+          const a = al + 8 + 5 * k;
           if (f < a) return null;
           const t = prog(f, a, 12);
-          const [x, y] = arcPt(t, PS.x, 448, PS.X(0.58), PS.Y(UNITS_Y[k]), 30);
+          const [x, y] = arcPt(t, PS.x, 462, PS.X(0.58), PS.Y(UNITS_Y[k]), 30);
           const sc = lerp(1, 0.8, t) * (f >= a + 12 ? 1 + 0.15 * pulse(f, a + 12, 1, 10) : 1);
           if (k === 0) return <Gear key={k} x={x} y={y} r={16} rot={f * 5} col="#B8C2D6" sc={sc} />;
           if (k === 1) return <Doc key={k} x={x} y={y} w={34} h={42} sc={sc} />;
@@ -1691,19 +1712,19 @@ const procs: SceneDef = {
         {f >= fk + 8 && FORKX.map((cx, i) => {
           const x = lerp(960, cx, split);
           if (i !== 1 && split <= 0) return null;
-          return <Pic key={i} src={L('baker')} x={x} y={850} h={240} bottom sc={i === 1 ? pop(f, fk + 8) : 1} op={i === 1 ? 1 : clamp01(split * 3)} style={{transform: `scaleX(${i === 1 ? 1 : lerp(0.8, 1, split)})`}} />;
+          return <Pic key={i} src={L('baker')} x={x} y={850} h={300} bottom sc={i === 1 ? pop(f, fk + 8) : 1} op={i === 1 ? 1 : clamp01(split * 3)} style={{transform: `scaleX(${i === 1 ? 1 : lerp(0.8, 1, split)})`}} />;
         })}
         <Chip f={f} a={fk + 22} x={960} y={330} en="fork — copy of a process" ru="копия процесса" />
         {FORKX.map((cx, i) => {
           const a = mny + 4 * i;
           if (f < a) return null;
           const t = prog(f, a, 14);
-          const tx = cx + 64;
+          const tx = cx + 82;
           const dOn = f >= a + 16;
           return (
             <React.Fragment key={i}>
-              {t < 1 && <Env x={tx} y={lerp(400, 706, t)} op={outF(f, a + 13, 3)} />}
-              {dOn && <Pic src={K('donut')} x={tx} y={700 - 90 * prog(f, a + 16, 20)} h={44} op={outF(f, a + 30, 8)} />}
+              {t < 1 && <Env x={tx} y={lerp(400, 670, t)} s={1.3} op={outF(f, a + 13, 3)} />}
+              {dOn && <Pic src={K('donut')} x={tx} y={664 - 90 * prog(f, a + 16, 20)} h={50} op={outF(f, a + 30, 8)} />}
             </React.Fragment>
           );
         })}
@@ -1889,17 +1910,17 @@ const recap: SceneDef = {
           );
         })}
         {/* lead-out: all the devices of the company, and a magnifier that looks for holes */}
-        {f >= nx + 10 && (
+        {f >= nx + 16 && (
           <>
-            <Svg op={fadeIn(f, nx + 10, 12)}>
-              {([[620, 430], [1300, 430], [600, 720], [1320, 720], [960, 790]] as P2[]).map(([x, y], k) => <line key={k} x1={960} y1={560} x2={x} y2={y} stroke="#9AA6C2" strokeWidth={5} strokeDasharray="12 10" strokeDashoffset={-f} />)}
+            <Svg op={fadeIn(f, nx + 16, 12)}>
+              {([[640, 430], [1280, 432], [640, 700], [1290, 700], [960, 760]] as P2[]).map(([x, y], k) => <line key={k} x1={960} y1={510} x2={x} y2={y} stroke="#9AA6C2" strokeWidth={5} strokeDasharray="12 10" strokeDashoffset={-f} />)}
             </Svg>
-            <Laptop x={620} y={420} w={130} h={84} sc={pop(f, nx + 10)} />
-            <Ic n="phone" x={1300} y={426} s={110} sc={pop(f, nx + 14)} />
-            <Pic src={PO('l10_5')} x={600} y={720} h={100} sc={pop(f, nx + 18)} />
-            <Pic src={PO('l14_1')} x={1320} y={720} h={120} sc={pop(f, nx + 22)} />
-            <Pic src={K('factory')} x={960} y={850} h={120} bottom sc={pop(f, nx + 26)} />
-            <Ic n="search" x={960 + 30 * Math.cos((f - nx) / 14)} y={560 + 30 * Math.sin((f - nx) / 14)} s={120} sc={pop(f, nx + 32)} />
+            <Laptop x={640} y={430} w={190} h={122} sc={pop(f, nx + 16)} />
+            <Ic n="phone" x={1280} y={432} s={160} sc={pop(f, nx + 20)} />
+            <Pic src={PO('l10_5')} x={640} y={700} h={150} sc={pop(f, nx + 24)} />
+            <Pic src={PO('l14_1')} x={1290} y={700} h={190} sc={pop(f, nx + 28)} />
+            <Pic src={K('factory')} x={960} y={850} h={190} bottom sc={pop(f, nx + 32)} />
+            <Ic n="search" x={960 + 30 * Math.cos((f - nx) / 14)} y={510 + 24 * Math.sin((f - nx) / 14)} s={170} sc={pop(f, nx + 38)} />
           </>
         )}
         {ring.length > 0 && null}
