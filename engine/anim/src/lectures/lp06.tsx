@@ -439,7 +439,7 @@ const borderless: SceneDef = {
         <Chip f={f} a={by + 4} x={1360} y={448} w={280} en="BYOD" ru="свои устройства" dot={COL.coral} />
         <Chip f={f} a={hm + 24} x={1180} y={728} w={90} en="VPN" />
         <TC f={f} a={ep} out={it - 6} term="Endpoint" def="Hosts on the network that can access or be accessed by other hosts." hl={['access or be accessed']} ru="конечная точка: любое устройство, которое общается по сети" />
-        <TC f={f} a={it} out={by - 6} term="IoT" def="Internet of Things: cameras, controllers, light bulbs, appliances — all are endpoints too." hl={['all are endpoints']} ru="интернет вещей: умные вещи в сети" />
+        <TC f={f} a={it} out={by - 6} term="IoT" def="Internet of Things: cameras, bulbs, appliances — all are endpoints too." hl={['all are endpoints']} ru="интернет вещей: умные вещи в сети" />
         <TC f={f} a={by} out={bl - 6} term="BYOD" def="Bring Your Own Device: employees use their own devices to access company systems." hl={['their own devices']} ru="сотрудники приносят свои устройства" />
         <TC f={f} a={bl} out={ins - 6} term="Borderless network" def="Many endpoints connect remotely over VPN: the network perimeter is always expanding." hl={['remotely over VPN', 'always expanding']} ru="сеть без границ: граница везде" />
         <TC f={f} a={ins} out={bo - 6} term="Attacks from inside" def="An infiltrated internal host becomes a starting point toward critical servers." hl={['starting point']} ru="заражённый компьютер — трамплин к серверам" />
@@ -530,7 +530,8 @@ const detect: SceneDef = {
     const q = C('b08.q'), pol = C('b08.police'), pst = C('b09.posters'), sig = C('b09.sig'), sk = C('b10.sketch'), heu = C('b10.heur'), wa = C('b11.watch'), beh = C('b11.behav'), lk = C('b11.lock'), cg = C('b11.caught');
     const tc0 = Math.max(q, scene('detect').startF + 64);
     const bh = 220, bx = 600, by = 430, MH = 185;
-    const bDy = f < pst + 12 ? fall2(f, pst, 12, 90) : hop(f, pst + 12, 10, 12);
+    const bd = Math.min(pst, pol + 26);
+    const bDy = f < bd + 12 ? fall2(f, bd, 12, 90) : hop(f, bd + 12, 10, 12);
     const mrX = lerp(720, 600, prog(f, sig, 30, (x) => x)), mrDy = stepY(f, sig, 30);
     const caught1 = prog(f, sig + 40, 10);
     const mmA = sk + 15;
@@ -567,7 +568,7 @@ const detect: SceneDef = {
             <Cp x={700} y={700} en="Real-time protection" ru="проверка прямо во время работы" op={fadeIn(f, q + 20, 10)} />
           </Grp>
         )}
-        {f >= pst && <Im src={BRD} x={bx} y={by + bDy} h={bh} op={fadeIn(f, pst, 4)} />}
+        {f >= bd && <Im src={BRD} x={bx} y={by + bDy} h={bh} op={fadeIn(f, bd, 4)} />}
         {f >= pst && (
           <Svg>
             {[0, 1, 2].map((i) => {
@@ -610,7 +611,7 @@ const detect: SceneDef = {
         <Chip f={f} a={sig} x={600} y={262} w={330} en="Signature-based" ru="фото известных" dot={COL.red} g={pulse(f, sig + 30, 2, 14)} gc={COL.red} />
         <Chip f={f} a={heu} x={965} y={262} w={320} en="Heuristics-based" ru="общие черты" dot={COL.yellow} />
         <Chip f={f} a={beh} x={1330} y={262} w={300} en="Behavior-based" ru="поведение" dot={COL.teal} g={pulse(f, cg, 2, 14)} gc={COL.teal} />
-        <TC f={f} a={tc0} out={sig - 6} term="Antimalware" def="Installed on a host to detect and mitigate malware; often in real time, as data is used." hl={['detect and mitigate', 'real time']} ru="антивирус: находит и обезвреживает вредные программы, часто прямо во время работы" />
+        <TC f={f} a={tc0} out={sig - 6} term="Antimalware" def="Installed on a host to detect and mitigate malware, often in real time." hl={['detect and mitigate', 'real time']} ru="антивирус: находит и обезвреживает вредные программы, часто прямо во время работы" />
         <TC f={f} a={sig} out={heu - 6} term="Signature-based" def="Recognizes various characteristics of known malware files." hl={['characteristics of known']} ru="узнаёт известные вредные файлы по приметам" />
         <TC f={f} a={heu} out={beh - 6} term="Heuristics-based" def="Recognizes general features shared by various types of malware." hl={['general features']} ru="ищет общие черты разных вредных программ" />
         <TC f={f} a={beh} term="Behavior-based" def="Employs analysis of suspicious behavior." hl={['suspicious behavior']} ru="следит за подозрительным поведением" />
@@ -691,6 +692,8 @@ const evade: SceneDef = {
     const lit = f >= me && f < me + 40 ? Math.floor((f - me) / 5) : -1;
     const mgX = lerp(1030, 1270, prog(f, gn + 4, 40));
     const pfH = Math.min(100, 128 / ar(CHAM));
+    const pk = prog(f, gh - 26, 24);
+    const cDx = 270 * (1 - pk), cSc = 1.25 - 0.25 * pk;
     return (
       <>
         {/* phase A: the board + the student's photos */}
@@ -719,7 +722,8 @@ const evade: SceneDef = {
         {sOp > 0 && <Im src={L('mon_masked')} x={sx} y={850 + stepY(f, zr, 104, 7)} bottom h={150} op={sOp} filter="brightness(0)" />}
         <Bubble f={f} at={zr + 6} out={zr + 100} x={sx + 10} y={690 + stepY(f, zr, 104, 7)} text="?" size={46} tail="down-left" />
         {/* phase B: polymorphic | fileless */}
-        {f >= ch && <Svg><line x1={960} y1={330} x2={960} y2={lerp(330, 840, prog(f, ch, 10))} stroke={NAVY} strokeOpacity={0.4} strokeWidth={5} strokeDasharray="14 12" /></Svg>}
+        {f >= gh - 26 && <Svg><line x1={960} y1={330} x2={960} y2={lerp(330, 840, prog(f, gh - 26, 14))} stroke={NAVY} strokeOpacity={0.4} strokeWidth={5} strokeDasharray="14 12" /></Svg>}
+        <Grp ox={690} oy={560} sc={cSc} dx={cDx}>
         {f >= ch + 8 && (
           <Grp dx={pfShake} op={fadeIn(f, ch + 8, 6)}>
             <Svg>
@@ -741,6 +745,7 @@ const evade: SceneDef = {
         )}
         {f >= chA && <Im src={CHAM} x={chX} y={610 + stepY(f, chA, 22, 4)} bottom h={120} op={fadeIn(f, chA, 6)} filter={`hue-rotate(${hue}deg) saturate(1.2)`} />}
         <BigText f={f} at={nm + 2} x={663} y={522} text="≠" size={90} color={COL.red} />
+        </Grp>
         {/* fileless: a ghost in memory */}
         {f >= gh && <Svg op={fadeIn(f, gh, 8)}>
           <g transform={`translate(1470 712) scale(${pop(f, gh + 6)})`}>
@@ -753,7 +758,7 @@ const evade: SceneDef = {
         {f >= pw && <Svg><PSWin x={1420} y={470} n={nLines} sc={pop(f, pw)} /></Svg>}
         <Nt x={1400} y={610} en="Python · Bash · VBA" ru="и скрипты бывают вредными" op={fadeIn(f, pw + 30, 8)} sc={pop(f, pw + 30)} />
         {f >= gn + 4 && <Svg op={Math.min(fadeIn(f, gn + 4, 8), outF(f, gn + 50, 10))}><Mag x={mgX} y={690} r={38} rot={-8} /></Svg>}
-        <Chip f={f} a={ch} x={680} y={300} w={400} en="Polymorphic malware" ru="меняет облик" dot={COL.green} />
+        <Chip f={f} a={ch} x={680 + cDx} y={300} w={400} en="Polymorphic malware" ru="меняет облик" dot={COL.green} />
         <Chip f={f} a={gh} x={1270} y={300} w={350} en="Fileless malware" ru="без файла" dot={COL.purple} />
         <TC f={f} a={zr} out={ch - 6} term="Zero-day threats" def="Signatures are not effective against new, or zero-day, threats." hl={['not effective']} ru="новых угроз на доске ещё нет" />
         <TC f={f} a={ch} out={gh - 6} term="Polymorphic malware" def="Changes frequently — just enough to evade signature-based detection." hl={['evade signature-based detection']} ru="меняет облик, и фото уже не совпадает" />
@@ -766,7 +771,7 @@ const evade: SceneDef = {
     return B({
       pose: ps(f, [[0, 'idle'], [zr, 'think'], [zr + 60, 'explain'], [ch, 'point'], [nm, 'explain'], [gh, 'point'], [pw, 'explain'], [pw + 30, 'point'], [gn, 'explain']]),
       emo: em(f, [[0, 'neutral'], [s2, 'happy'], [zr, 'think'], [ch, 'neutral'], [gn, 'worried']]),
-      gaze: gz(f, [[0, STU_EYE()], [zr, [1100, 720]], [zr + 60, [760, 720]], [ch, [810, 540]], [nm, [600, 520]], [gh, [1120, 460]], [pw, [1420, 470]], [gn, [1150, 700]]]),
+      gaze: gz(f, [[0, STU_EYE()], [zr, [1100, 720]], [zr + 60, [760, 720]], [ch, [960, 540]], [nm, [900, 520]], [gh, [1120, 460]], [pw, [1420, 470]], [gn, [1150, 700]]]),
     });
   },
   stu: (f) => {
@@ -774,7 +779,7 @@ const evade: SceneDef = {
     return S({
       pose: ps(f, [[0, 'idle'], [gs, 'thumb'], [zr, 'idle'], [nm, 'think'], [gh, 'idle'], [gn, 'shrug']]),
       emo: em(f, [[0, 'neutral'], [gs, 'happy'], [zr, 'surprised'], [nm, 'think'], [gh, 'surprised'], [gn, 'worried']]),
-      gaze: gz(f, [[0, [960, 470]], [gs, BOT_EYE()], [zr, [1100, 760]], [nm, [810, 540]], [gh, [1120, 470]], [gn, [1150, 700]]]),
+      gaze: gz(f, [[0, [960, 470]], [gs, BOT_EYE()], [zr, [1100, 760]], [nm, [900, 540]], [gh, [1120, 470]], [gn, [1150, 700]]]),
       jump: hop(f, gs, 14, 22),
     });
   },
@@ -799,7 +804,7 @@ const sandbox: SceneDef = {
     const pa = bx + 6;
     const pt = prog(f, pa, 18);
     const [px, py] = f < pa ? [1000, 850] : arcPt(pt, 1000, 850, wcx, wcy + 0.32 * wh + 45 * 0, 170);
-    const ph = lerp(160, Math.min(90, wh * 0.55), pt);
+    const ph = lerp(240, Math.min(90, wh * 0.55), pt);
     const pRot = f < pa ? 3 * Math.sin(f * 0.45) * (f >= cu && f < no ? 1.8 : 1) : 2 * Math.sin(f * 0.5) * (f < wa ? 1 : 0);
     const tick = f >= cu && f < no ? 1 + 0.06 * Math.abs(Math.sin((f - cu) * 0.5)) : 1;
     const gbDy = fall2(f, bx, 14, 100);
@@ -875,10 +880,10 @@ const sandbox: SceneDef = {
           <Check f={f} at={po + 22} x={790} y={292} size={60} />
         </Cam0>
         {/* outside the camera: the gag and the callback */}
-        {f >= no && f < bx + 4 && <Grp op={outF(f, bx - 4, 8)}><NoSign f={f} at={no} x={1000} y={788} size={150} /></Grp>}
-        {ransom > 0 && <Im src={K('ransom_screen')} x={600} y={780} h={110} op={ransom} sx={pop(f, no + 4)} sy={pop(f, no + 4)} filter={glowF(COL.red, pulse(f, no + 10, 2, 10))} />}
+        {f >= no && f < bx + 4 && <Grp op={outF(f, bx - 4, 8)}><NoSign f={f} at={no} x={1000} y={742} size={200} /></Grp>}
+        {ransom > 0 && <Im src={K('ransom_screen')} x={610} y={745} h={190} op={ransom} sx={pop(f, no + 4)} sy={pop(f, no + 4)} filter={glowF(COL.red, pulse(f, no + 10, 2, 10))} />}
         <TC f={f} a={sb} out={po - 6} term="Sandboxing" def="Suspicious files are executed and analyzed in a safe, isolated environment." hl={['executed and analyzed', 'safe, isolated environment']} ru="подозрительный файл запускают в изолированной безопасной среде" />
-        <TC f={f} a={po} term="New signature" def="Observed malware behavior is used to create defenses, such as new signatures." hl={['create defenses']} ru="увиденное превращают в защиту: новое фото на доску" />
+        <TC f={f} a={po} term="New signature" def="Observed behavior creates defenses, such as new signatures." hl={['creates defenses']} ru="увиденное превращают в защиту: новое фото на доску" />
       </>
     );
   },
@@ -1046,9 +1051,9 @@ const host: SceneDef = {
           <Svg>{logs}{bolts}</Svg>
           <Check f={f} at={hu + 34} x={1250} y={442} size={60} />
         </div>
-        <TC f={f} a={hf} out={nt - 6} term="Host-based firewall" def="Runs on a device to restrict incoming and outgoing traffic for that device (Windows Defender Firewall, iptables)." hl={['incoming and outgoing', 'for that device']} ru="межсетевой экран на самом компьютере: решает, что пускать внутрь и наружу" />
+        <TC f={f} a={hf} out={nt - 6} term="Host-based firewall" def="Runs on the device to restrict its incoming and outgoing traffic (Windows Defender Firewall, iptables)." hl={['incoming and outgoing', 'Windows Defender Firewall, iptables']} ru="межсетевой экран на самом компьютере: решает, что пускать внутрь и наружу" />
         <TC f={f} a={nt} out={hp - 6} term="HIDS" def="Host-based IDS: an agent on the host monitors system calls and file access; combines antimalware and firewall." hl={['agent', 'system calls and file access']} ru="IDS на компьютере: следит за файлами и настройками, бьёт тревогу" />
-        <TC f={f} a={hp} out={ed - 6} term="HIPS" def="Monitors for known attacks and anomalies; can drop the packets or reset the connection." hl={['drop the packets']} ru="как HIDS, но ещё и блокирует" />
+        <TC f={f} a={hp} out={ed - 6} term="HIPS" def="Detects attacks and anomalies; can drop packets or reset connections." hl={['drop packets']} ru="как HIDS, но ещё и блокирует" />
         <TC f={f} a={ed} term="EDR" def="Endpoint Detection and Response: continuously collects endpoint data, analyzes it and responds." hl={['continuously', 'responds']} ru="всё время собирает данные, анализирует, реагирует и ищет угрозу внутри" />
       </>
     );
@@ -1215,9 +1220,9 @@ const harden: SceneDef = {
             <PList f={f} a={pl + 34} x={1220} y={455} w={520} title="Patch management techniques" rows={[['Agent-based', 'агент на каждом компьютере'], ['Agentless scanning', 'сервер сканирует сеть'], ['Passive network monitoring', 'узнаём версии по трафику']]} />
           </>
         )}
-        <TC f={f} a={rm} out={rc - 6} term="Hardening the OS" def="Remove any unnecessary programs and services; install security patches and updates in time." hl={['unnecessary programs and services']} ru="убираем лишнее, вовремя ставим заплатки" />
-        <TC f={f} a={rc} out={sp - 6} term="Patch" def="Code updates that prevent a new virus, worm or other malware from a successful attack." hl={['successful attack']} ru="исправление от производителя" />
-        <TC f={f} a={sp} out={pl - 6} term="Service pack" def="Patches and upgrades are often combined into a service pack." hl={['combined']} ru="заплатки и улучшения одним пакетом" />
+        <TC f={f} a={jk} out={rc - 6} term="Hardening the OS" def="Remove unnecessary programs and services; install security patches in time." hl={['unnecessary programs and services']} ru="убираем лишнее, вовремя ставим заплатки" />
+        <TC f={f} a={rc} out={sp + 16} term="Patch" def="Code updates that prevent new malware from a successful attack." hl={['successful attack']} ru="исправление от производителя" />
+        <TC f={f} a={sp + 22} out={pl - 6} term="Service pack" def="Patches and upgrades combined into a service pack." hl={['combined']} ru="заплатки и улучшения одним пакетом" />
         <TC f={f} a={pl} term="Patch management" def="Acquire, distribute, install and verify patches: test first, follow a documented plan." hl={['verify', 'documented plan']} ru="заплатки всем — по плану и с проверкой" />
       </>
     );
@@ -1436,7 +1441,7 @@ const boot: SceneDef = {
             </Svg>
           </>
         )}
-        <TC f={f} a={sb} out={mb - 6} term="Secure Boot" def="Ensures that a device boots using trusted software: the firmware checks the signature of each boot piece." hl={['boots using trusted software', 'signature']} ru="стартует только ПО с подписью производителя" />
+        <TC f={f} a={sb} out={mb - 6} term="Secure Boot" def="Ensures a device boots using trusted software: firmware checks each boot piece's signature." hl={['boots using trusted software', 'signature']} ru="стартует только ПО с подписью производителя" />
         <TC f={f} a={mb} out={ef - 6} term="Measured Boot" def="Stronger than Secure Boot: measures each component into a log in the TPM chip, spots untrusted apps, lets antimalware load earlier." hl={['Stronger', 'antimalware load earlier']} ru="пишет каждый шаг в журнал, замечает чужаков, антивирус стартует раньше" />
         <TC f={f} a={ef} term="EFS" def="Windows Encrypting File System: encrypts files, folders or an entire hard drive." hl={['Encrypting File System']} ru="шифрует файлы, папки или весь диск" />
       </>
@@ -1609,7 +1614,7 @@ const surface: SceneDef = {
         )}
         <TC f={f} a={as} out={sa - 6} term="Attack surface" def="The total sum of the vulnerabilities in a system that is accessible to an attacker." hl={['vulnerabilities', 'accessible to an attacker']} ru="все слабые места, до которых может дотянуться атакующий" />
         <TC f={f} a={sa} out={bl - 6} term="SANS: three attack surfaces" def="Network (wired, wireless, IoT protocols) · Software (web, cloud, host apps) · Human (social engineering, insiders, user error)." hl={['Network', 'Software', 'Human']} ru="сеть · программы · люди" />
-        <TC f={f} a={bl} out={al - 6} term="Block list" def="A list of prohibited applications that are not permitted to run." hl={['prohibited applications']} ru="список запрещённых программ" />
+        <TC f={f} a={bl} out={al - 6} term="Block list" def="Prohibited applications that are not permitted to run." hl={['Prohibited applications']} ru="список запрещённых программ" />
         <TC f={f} a={al} term="Allow list" def="Specifies which programs are allowed to run, according to the security baseline." hl={['are allowed to run']} ru="запускаются только разрешённые" />
       </>
     );
@@ -1755,7 +1760,7 @@ const baseline: SceneDef = {
         {sirenOp > 0 && <Im src={PO('l12_9')} x={930} y={300} h={100} op={sirenOp} sx={pop(f, an + 4)} sy={pop(f, an + 4)} filter={glowF(COL.red, 0.5 + 0.5 * Math.abs(Math.sin((f - an) / 8)))} />}
         <Nt x={1180} y={420} en="statistical · behavioral · rule-based" ru="ищут по статистике, поведению и правилам" op={vis(f, an + 16, sm + 10, 10)} sc={pop(f, an + 16)} />
         <Cp x={1210} y={630} en="measured over a long time" ru="записывают долго и обновляют" op={vis(f, cr + 30, sv, 10)} />
-        <TC f={f} a={bl} out={pf - 6} term="Baseline" def="Network and device profiling gives a statistical baseline: a reference point for normal performance." hl={['statistical baseline']} ru="запись нормы: с ней сравнивают, что происходит сейчас" />
+        <TC f={f} a={bl} out={pf - 6} term="Baseline" def="A statistical reference point for normal performance." hl={['statistical reference point']} ru="запись нормы: с ней сравнивают, что происходит сейчас" />
         <TC f={f} a={pf} out={sv - 6} term="Network profile" def="The normal behavior of the network, measured over an extended period and kept current." hl={['normal behavior of the network', 'extended period']} ru="норма сети, собранная за долгое время" />
         <TC f={f} a={sv} out={an - 6} term="Server profile" def="A security baseline for a given server: accepted network, user and application parameters." hl={['security baseline']} ru="норма одного сервера" />
         <TC f={f} a={an} term="Anomaly detection" def="Unexplained deviations from the baseline may indicate a compromise." hl={['Unexplained deviations']} ru="отклонение от нормы — сигнал тревоги" />
@@ -1823,6 +1828,7 @@ const cvss: SceneDef = {
         {/* Макс with the list of holes */}
         {maxOp > 0 && (
           <>
+            <Grp sc={1.4} ox={960} oy={850}>
             <Im src={K('max')} x={960} y={850} bottom h={230} op={maxOp} />
             <Svg op={maxOp}>
               <rect x={1040} y={600} width={80} height={250 * scroll} rx={6} fill="#FFFBEA" stroke={NAVY} strokeWidth={3.5} />
@@ -1832,7 +1838,8 @@ const cvss: SceneDef = {
                 return y < 600 + 250 * scroll - 8 ? <g key={i} opacity={0.5 + 0.5 * pulse(f, q + 14 + 4 * i, 1, 10)}><circle cx={1058} cy={y} r={6} fill={COL.red} stroke={NAVY} strokeWidth={2} /><rect x={1070} y={y - 3} width={36} height={6} rx={3} fill="#C2CCDC" /></g> : null;
               })}
             </Svg>
-            <BigText f={f} at={q + 20} out={sc} x={1190} y={560} text="500" size={64} color={COL.red} />
+            </Grp>
+            <BigText f={f} at={q + 20} out={sc} x={1330} y={520} text="500" size={88} color={COL.red} />
           </>
         )}
         {/* the 0–10 warning scale */}
@@ -1876,8 +1883,8 @@ const cvss: SceneDef = {
         {/* Environmental: factory vs shed */}
         {f >= en + 4 && <Im src={K('factory')} x={600} y={670} bottom h={210} sx={fac} sy={fac} filter={rainOnFactory && moveShed < 0.5 ? 'brightness(0.85) saturate(0.8)' : undefined} />}
         {f >= en + 8 && <Im src={L('shed')} x={1230} y={670} bottom h={150} sx={shd} sy={shd} filter={moveShed > 0.5 ? 'brightness(0.9)' : undefined} />}
-        <TC f={f} a={cv} out={ru - 6} term="CVSS" def="Common Vulnerability Scoring System: an open, vendor-neutral standard that scores a vulnerability from 0 to 10." hl={['vendor-neutral', 'from 0 to 10']} ru="общая шкала: балл дыры от нуля до десяти" />
-        <TC f={f} a={ru} out={ba - 6} term="CVSS ratings" def="None 0 · Low 0.1–3.9 · Medium 4.0–6.9 · High 7.0–8.9 · Critical 9.0–10.0 — anything above 3.9 should be addressed." hl={['above 3.9 should be addressed']} ru="выше 3.9 — чинить; чем выше, тем срочнее" />
+        <TC f={f} a={cv} out={ru - 6} term="CVSS" def="Common Vulnerability Scoring System: an open standard that scores from 0 to 10." hl={['open standard', 'from 0 to 10']} ru="общая шкала: балл дыры от нуля до десяти" />
+        <TC f={f} a={ru} out={ba - 6} term="CVSS ratings" def="None 0 · Low 0.1–3.9 · Medium 4.0–6.9 · High 7.0–8.9 · Critical 9.0–10.0 — above 3.9 should be addressed." hl={['above 3.9 should be addressed']} ru="выше 3.9 — чинить; чем выше, тем срочнее" />
         <TC f={f} a={ba} out={te - 6} term="Base metric group" def="Characteristics of a vulnerability that are constant over time and across contexts." hl={['constant over time']} ru="сама дыра: сила шторма" />
         <TC f={f} a={te} out={en - 6} term="Temporal metric group" def="Characteristics that change over time: severity drops as patches and signatures appear." hl={['change over time']} ru="меняется со временем" />
         <TC f={f} a={en} term="Environmental metric group" def="Aspects rooted in a specific organization's environment." hl={["specific organization's environment"]} ru="насколько это важно для твоей компании" />
