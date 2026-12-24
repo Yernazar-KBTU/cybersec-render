@@ -294,6 +294,7 @@ const kitchen: SceneDef = {
     const rest = C('b02.rest'), kc = C('b02.kitchen'), kn = C('b02.kernel'), km = C('b03.kmode'), us = C('b03.user'), od = C('b03.order');
     const gs = C('s01.guess'), no = C('b04.no'), fl = C('b04.fall'), fi = C('b04.fire'), ev = C('b04.evil'), st = C('b05.stoves'), hal = C('b05.hal');
     const D = Math.max(rest + 4, K0 + 10);
+    const knifeA = wd('b02', 'ножи'), memA = wd('b02', 'память');
     const ex = prog(f, D, 18);
     const room = fadeIn(f, D + 6, 12);
     const lay = prog(f, st, 16);
@@ -398,7 +399,7 @@ const kitchen: SceneDef = {
             <Svg op={(1 - lay) * fadeIn(f, D + 12, 8)} style={{filter: flt}}>
               <rect x={1203} y={386} width={150} height={14} rx={5} fill="#5D6A85" stroke={NAVY} strokeWidth={4} />
               {KNIFE.map(([x, y], i) => (f < knA(i) ? <Knife key={i} x={x} y={y} /> : null))}
-              {f >= kc && f < kc + 16 && KNIFE.map(([x, y], i) => <Spark key={'g' + i} x={x - 3} y={y + 8} r={12 * Math.sin(((f - kc - i * 3) / 10) * Math.PI)} op={f - kc - i * 3 >= 0 && f - kc - i * 3 <= 10 ? 1 : 0} />)}
+              {f >= knifeA && f < knifeA + 16 && KNIFE.map(([x, y], i) => <Spark key={'g' + i} x={x - 3} y={y + 8} r={12 * Math.sin(((f - knifeA - i * 3) / 10) * Math.PI)} op={f - knifeA - i * 3 >= 0 && f - knifeA - i * 3 <= 10 ? 1 : 0} />)}
             </Svg>
           )}
           {/* guests in the hall */}
@@ -461,7 +462,7 @@ const kitchen: SceneDef = {
           {chefIn > 0 && (
             <Im src={L('chef')} x={chX} y={850 + chefDrop + (lay > 0 && lay < 1 ? hop(f, st, 16, 40) : 0)} h={chH} flip={chFlip} rot={tap} filter={flt} op={fadeIn(f, kn, 4)} />
           )}
-          <Chip f={f} a={Math.max(kc + 6, D + 24)} out={km} x={1290} y={520} en="Memory & devices" ru="память и устройства" />
+          <Chip f={f} a={Math.max(memA, D + 24)} out={km} x={1290} y={520} en="Memory & devices" ru="память и устройства" />
           {/* the cook trips with a burning pan; fire spreads */}
           {f >= fi && fireOp > 0 && <Im src={L('cook_fire')} x={RX} y={850} h={120} sc={pop(f, fi, 200, 12)} op={fireOp} filter={dead ? GREY : undefined} />}
           <Burst f={f} at={fi + 4} x={1500} y={760} r={110} color={COL.red} n={10} />
@@ -491,7 +492,7 @@ const kitchen: SceneDef = {
               })}
             </Svg>
           )}
-          <Chip f={f} a={malA} out={st} x={1440} y={560} en="Malware" ru="вредная программа" gc={COL.red} g={pulse(f, malA + 6, 1, 16)} />
+          <Chip f={f} a={malA} out={st} x={1405} y={560} en="Malware" ru="вредная программа" gc={COL.red} g={pulse(f, malA + 6, 1, 16)} />
           {/* veil: the whole restaurant stops */}
           {veil > 0 && <Svg><rect x={RM.x0} y={RM.y0} width={RM.x1 - RM.x0} height={RM.y1 - RM.y0 + 12} rx={14} fill={NAVY} opacity={veil} /></Svg>}
           {/* ---------- part 2: stoves and the translator (HAL) */}
@@ -770,7 +771,8 @@ const registry: SceneDef = {
     const chain = 1 - prog(f, hk, 10);
     const hiveOut = ck;
     const flyIcon: [string, number, number][] = [['chip', 420, 2], ['sw', 520, 0], ['user', 620, 1]];
-    const iconA = (i: number) => al + 18 + i * 8;
+    const wA = [wd('b08', 'устройства'), wd('b08', 'программы'), wd('b08', 'пользователи')];
+    const iconA = (i: number) => wA[i] + 16;
     const glowD = (d: number) => {
       let g = 0;
       flyIcon.forEach(([, , dd], i) => { if (dd === d) g = Math.max(g, pulse(f, iconA(i) + 12, 1, 12)); });
@@ -813,11 +815,11 @@ const registry: SceneDef = {
         )}
         {/* devices, programs, users fly into their drawers */}
         {flyIcon.map(([n, y, d], i) => {
-          if (f < al + i * 5) return null;
+          if (f < wA[i]) return null;
           const t = prog(f, iconA(i), 12);
           if (t >= 1) return null;
           const [x2, y2] = [CAB.x, DRW[d]];
-          return <Ic key={n} n={n} x={lerp(900, x2, t)} y={lerp(y, y2, t) - 40 * Math.sin(Math.PI * t)} s={80} sc={pop(f, al + i * 5) * (1 - 0.6 * t)} op={1 - 0.5 * t} />;
+          return <Ic key={n} n={n} x={lerp(900, x2, t)} y={lerp(y, y2, t) - 40 * Math.sin(Math.PI * t)} s={80} sc={pop(f, wA[i]) * (1 - 0.6 * t)} op={1 - 0.5 * t} />;
         })}
         {/* hive -> key -> subkey -> value */}
         <Grp op={chain} sc={1 - 0.1 * (1 - chain)} ox={1100} oy={600}>
@@ -962,6 +964,7 @@ const ROWY = [355, 525, 715];
 const CHX = 745;
 const OLK = 480, GIFTX = 650, GRX = 845, MAXK = 680;
 const OLHAND: P2 = [560, 690];
+const OLCHIP: P2 = [525, 505];
 /** one office door: frame, doorway with warm light, a leaf that swings toward the hinge; lock = padlock 0..1 */
 function Door({x, f, open, lock = 0, shakeA = -99, plaque, plA}: {x: number; f: number; open: number; lock?: number; shakeA?: number; plaque: string; plA: number}) {
   const x0 = x - DW / 2, y0 = 850 - DH;
@@ -1111,8 +1114,9 @@ const keys: SceneDef = {
           return <KeyPic mk x={bx} y={by + (t === 0 ? osc(f, 2, 2) : 0)} w={lerp(190, 74, t)} sc={pop(f, rg + 8, 200, 12) * (1 - 0.7 * gone)} filter={glowF(COL.yellow, Math.max(f < rg + 30 ? pulse(f, rg + 10, 1, 20) : 0, sameG))} />;
         })()}
         {f >= fx + 22 && <KeyPic x={lerp(MAXK - 20, OLHAND[0], toOl)} y={lerp(700, OLHAND[1], toOl) - 50 * Math.sin(Math.PI * toOl)} w={64} />}
-        <Chip f={f} a={rg + 10} out={fx + 18} x={CHX} y={ROWY[0]} en="Administrator" ru="ключ от всех дверей" />
-        <Chip f={f} a={fx + 20} x={CHX} y={ROWY[0]} en="Standard user" ru="свой кабинет" g={pulse(f, fx + 26, 1, 16)} />
+        <Chip f={f} a={rg + 10} out={ol} x={CHX} y={ROWY[0]} en="Administrator" ru="ключ от всех дверей" />
+        <Chip f={f} a={ol + 16} out={fx + 18} x={OLCHIP[0]} y={OLCHIP[1]} en="Administrator" ru="ключ от всех дверей" />
+        <Chip f={f} a={fx + 20} x={OLCHIP[0]} y={OLCHIP[1]} en="Standard user" ru="свой кабинет" g={pulse(f, fx + 26, 1, 16)} />
         {/* flying copies */}
         {flights.map((q, i) => {
           if (!q) return null;
@@ -1672,10 +1676,10 @@ const tasks: SceneDef = {
 };
 
 /* =================================================================== 9 TOOLS: forty computers: PowerShell script vs plain CLI; WMI = remote control; SMB = shared folder; Windows Update at night */
-const GRIDC: P2 = [1240, 560], GRID2: P2 = [1324, 542], GS2 = 0.62;
+const GRIDC: P2 = [1240, 560], GRID2: P2 = [1340, 520], GS2 = 0.85;
 const gridPos = (i: number): P2 => [GRIDC[0] + ((i % 8) - 3.5) * 58, GRIDC[1] + (Math.floor(i / 8) - 2) * 56];
 const PSW = {x: 700, y: 450, w: 440, h: 210}, CMW = {x: 700, y: 700, w: 330, h: 120};
-const REM: P2 = [720, 420], SRV = 700, FOLDER: P2 = [880, 760], CLOCK: P2 = [700, 540];
+const REM: P2 = [740, 435], SRV = 700, FOLDER: P2 = [940, 770], CLOCK: P2 = [700, 540];
 const WMI_I = 10, SMB_I = 32;
 /** tiny monitor of the grid; scr = screen colour; mark: 0 none, 1 tick, 2 gear, 3 update arrow; bar = progress 0..1 */
 const MiniMon: React.FC<{x: number; y: number; sc: number; scr: string; mark?: number; bar?: number; glow?: number}> = ({x, y, sc, scr, mark = 0, bar = -1, glow = 0}) =>
@@ -1757,11 +1761,11 @@ const tools: SceneDef = {
         </Console>
         {/* WMI: a remote control reaches one far computer */}
         <Grp op={1 - p2Out}>
-          {f >= wm + 6 && <Im src={L('remote_control')} x={REM[0]} y={REM[1]} h={200} mid rot={35} sc={pop(f, wm + 6, 190, 12)} />}
-          {f >= wm + 14 && f < up && (
+          {f >= wm + 11 && <Im src={L('remote_control')} x={REM[0]} y={REM[1]} h={250} mid rot={35} sc={pop(f, wm + 11, 190, 12)} op={1 - prog(f, sm, 8)} />}
+          {f >= wm + 14 && f < sm && (
             <Svg>
               {(() => {
-                const tip: P2 = [REM[0] + 56, REM[1] - 80];
+                const tip: P2 = [REM[0] + 72, REM[1] - 100];
                 const [tx0, ty0] = gridPos(WMI_I);
                 const tgt: P2 = [GRID2[0] + (tx0 - GRIDC[0]) * GS2, GRID2[1] + (ty0 - GRIDC[1]) * GS2];
                 const ang = (Math.atan2(tgt[1] - tip[1], tgt[0] - tip[0]) * 180) / Math.PI;
@@ -1774,10 +1778,10 @@ const tools: SceneDef = {
             </Svg>
           )}
           {/* SMB: the server shares a folder */}
-          {f >= sm && <Im src={PO('l14_1')} x={SRV} y={850 + (1 - soft(f, sm)) * 80} h={230} op={clamp01(soft(f, sm) * 1.6)} />}
+          {f >= sm && <Im src={PO('l14_1')} x={SRV} y={850 + (1 - soft(f, sm)) * 80} h={280} op={clamp01(soft(f, sm) * 1.6)} />}
           {f >= sm + 6 && (
             <Svg>
-              <g transform={`translate(${FOLDER[0]} ${FOLDER[1]}) scale(${pop(f, sm + 6)})`}>
+              <g transform={`translate(${FOLDER[0]} ${FOLDER[1]}) scale(${1.3 * pop(f, sm + 6)})`}>
                 <path d="M -60 -38 h 44 l 8 -8 h 68 v 90 h -120 Z" fill="#7FB2FF" stroke={NAVY} strokeWidth={4} strokeLinejoin="round" />
                 <path d="M -60 -26 H 60" stroke={NAVY} strokeWidth={3.5} />
                 <path d="M -18 6 h 36 M -18 20 h 26" stroke="#fff" strokeWidth={5} strokeLinecap="round" />
@@ -1789,10 +1793,10 @@ const tools: SceneDef = {
             if (t < 0 || t > 1) return null;
             const [tx0, ty0] = gridPos(SMB_I);
             const tgt: P2 = [GRID2[0] + (tx0 - GRIDC[0]) * GS2, GRID2[1] + (ty0 - GRIDC[1]) * GS2];
-            const [x, y] = qPt(t, [945, 755], [1090, 840], tgt);
+            const [x, y] = qPt(t, [FOLDER[0] + 40, FOLDER[1] - 20], [1090, 800], tgt);
             return <Ic key={i} n="doc" x={x} y={y} s={45} sc={1 - 0.4 * t} />;
           })}
-          <Chip f={f} a={sm + 10} x={960} y={640} en="Windows Server" ru="Windows для серверов" />
+          <Chip f={f} a={sm + 10} x={SRV} y={492} en="Windows Server" ru="Windows для серверов" />
         </Grp>
         {/* Windows Update at the set hour */}
         {f >= up + 4 && (
