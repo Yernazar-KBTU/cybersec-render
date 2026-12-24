@@ -323,7 +323,7 @@ const cloud: SceneDef = {
           <BigText f={f} at={gs} out={gr} x={1470} y={300} text="?" size={76} color={COL.blue} rot={osc(f, 0.9, 8)} />
           <Chip f={f} a={dc + 4} x={890} y={575} en="Servers" ru="серверы" />
         </div>
-        <TC f={f} a={gr + 4} out={tcOut} term="Cloud computing" def="Access computing, storage, software and servers through the internet." ru="облако: чужие серверы и программы, которые арендуют через интернет" hl={['computing, storage, software and servers']} />
+        <TC f={f} a={gr - 4} out={tcOut} term="Cloud computing" def="Computing, storage, software and servers through the internet." ru="облако: чужие серверы и программы, которые арендуют через интернет" hl={['Computing, storage, software and servers']} />
       </>
     );
   },
@@ -758,16 +758,16 @@ const deploy: SceneDef = {
       <>
         <TC f={f} a={car} out={bus - 2} term="Private cloud" def="Hosted on a private platform: more control over data, but more expensive." ru="своё облако: контроль твой, но дорого" hl={['more control', 'more expensive']} />
         <TC f={f} a={bus} out={mix - 2} term="Public cloud" def="Hosted by a service provider: costs less, but less control over data." ru="облако провайдера: дёшево, но руль чужой" hl={['costs less', 'less control']} />
-        <TC f={f} a={mix} out={van - 2} term="Hybrid cloud" def="Combines the private and the public cloud." ru="смесь своего и общего облака" hl={['Combines']} />
-        <TC f={f} a={van} term="Community cloud" def="Several organizations of one industry (healthcare, energy) share one platform." ru="одно облако на несколько организаций одной отрасли" hl={['Several organizations']} />
+        <TC f={f} a={mix} out={van + 22} term="Hybrid cloud" def="Combines the private and the public cloud." ru="смесь своего и общего облака" hl={['Combines']} />
+        <TC f={f} a={van + 24} term="Community cloud" def="Several organizations of one industry (healthcare, energy) share one platform." ru="одно облако на несколько организаций одной отрасли" hl={['Several organizations']} />
         {/* the road */}
         {road > 0 && (
           <Svg>
-            <rect x={400} y={800} width={1140 * road} height={66} fill="#8E98AE" />
-            <line x1={400} y1={800} x2={400 + 1140 * road} y2={800} stroke={NAVY} strokeWidth={5} />
-            <line x1={400} y1={868} x2={400 + 1140 * road} y2={868} stroke={NAVY} strokeWidth={6} />
-            <rect x={400} y={871} width={1140 * road} height={8} fill="#C9D2E2" />
-            <line x1={414} y1={834} x2={Math.max(414, 386 + 1140 * road)} y2={834} stroke="#fff" strokeWidth={6} strokeDasharray="44 36" strokeDashoffset={f * 5} strokeLinecap="round" />
+            <rect x={422} y={800} width={1118 * road} height={66} fill="#8E98AE" />
+            <line x1={422} y1={800} x2={422 + 1118 * road} y2={800} stroke={NAVY} strokeWidth={5} />
+            <line x1={422} y1={868} x2={422 + 1118 * road} y2={868} stroke={NAVY} strokeWidth={6} />
+            <rect x={422} y={871} width={1118 * road} height={8} fill="#C9D2E2" />
+            <line x1={436} y1={834} x2={Math.max(436, 408 + 1118 * road)} y2={834} stroke="#fff" strokeWidth={6} strokeDasharray="44 36" strokeDashoffset={f * 5} strokeLinecap="round" />
           </Svg>
         )}
         {/* private: own car — the wheel is yours, but many coins */}
@@ -878,7 +878,7 @@ const share: SceneDef = {
     const dataG = pulse(f, dt + 4, 2, 16);
     return (
       <>
-        <TC f={f} a={csp} out={sr - 2} term="CSP — Cloud Service Provider" def="Cloud computing involves cloud clients and Cloud Service Providers." ru="CSP — облачный провайдер, хозяин облака" hl={['cloud clients', 'Cloud Service Providers']} />
+        <TC f={f} a={own} out={sr - 2} term="CSP — Cloud Service Provider" def="Cloud computing involves cloud clients and Cloud Service Providers." ru="CSP — облачный провайдер, хозяин облака" hl={['cloud clients', 'Cloud Service Providers']} />
         <TC f={f} a={sr} term="Shared responsibility" def="The CSP is responsible for the cloud services; the client for the rest." ru="общая ответственность: провайдер — за свои сервисы, клиент — за остальное" hl={['CSP is responsible', 'the client for the rest']} />
         <Grp sc={gsc} ox={435} oy={850}>
           {/* the house: the landlord's part glows blue, the tenant's door orange */}
@@ -1026,10 +1026,10 @@ const threats: SceneDef = {
     const slotG = f >= api ? (f >= land ? 1 : 0.5 + 0.5 * Math.sin((f - api) / 4)) : 0;
     return (
       <>
-        <TC f={f} a={mi} out={ky - 2} term="Cloud misconfiguration" def="A cloud resource is set up incorrectly, which makes it vulnerable to attacks." ru="неверная настройка: например, хранилище открыто всем" hl={['set up incorrectly']} />
-        <TC f={f} a={cc} out={api - 2} term="Compromised account credentials" def="A hijacked account with high privileges can control all cloud resources." ru="украли пароль главного аккаунта — у хакера всё облако" hl={['high privileges', 'all cloud resources']} />
-        <TC f={f} a={api} out={hit + 10} term="Insecure UI or API" def="The interfaces customers use with the cloud are the most exposed points to the internet." ru="окошко для команд облаку — его атакуют первым" hl={['most exposed points to the internet']} />
-        <TC f={f} a={hit + 12} term="Other cloud threats" def="Data breaches, insider threats, poor cloud security architecture." ru="утечки данных, свои сотрудники, непонятая общая ответственность" hl={['Data breaches', 'insider threats']} />
+        <TC f={f} a={opn + 20} out={ky - 2} term="Cloud misconfiguration" def="A cloud resource is set up incorrectly, which makes it vulnerable to attacks." ru="неверная настройка: например, хранилище открыто всем" hl={['set up incorrectly']} />
+        <TC f={f} a={ky + 30} out={api - 2} term="Compromised account credentials" def="A hijacked account with high privileges can control all cloud resources." ru="украли пароль главного аккаунта — у хакера всё облако" hl={['high privileges', 'all cloud resources']} />
+        <TC f={f} a={api} out={hit + 18} term="Insecure UI or API" def="The interfaces customers use with the cloud are the most exposed points to the internet." ru="окошко для команд облаку — его атакуют первым" hl={['most exposed points to the internet']} />
+        <TC f={f} a={hit + 20} term="Other cloud threats" def="Data breaches, insider threats, poor cloud security architecture." ru="утечки данных, свои сотрудники, непонятая общая ответственность" hl={['Data breaches', 'insider threats']} />
         {redK > 0 && <AbsoluteFill style={{background: COL.red, opacity: redK}} />}
         <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transform: `scale(${zoom})`, transformOrigin: '960px 440px'}}>
           {/* warm light from the open storage */}
@@ -1192,7 +1192,7 @@ const sprawl: SceneDef = {
     const move = prog(f, fx + 34, 18);
     return (
       <>
-        <TC f={f} a={sp} out={fx - 2} term="VM sprawl" def="Many VM instances not properly managed: left running, they become outdated and vulnerable." ru="расползание: забытые машины работают без обновлений" hl={['not properly managed', 'outdated and vulnerable']} />
+        <TC f={f} a={ho} out={fx - 2} term="VM sprawl" def="Many VM instances not properly managed: left running, they become outdated and vulnerable." ru="расползание: забытые машины работают без обновлений" hl={['not properly managed', 'outdated and vulnerable']} />
         <TC f={f} a={fx} term="Against VM sprawl" def="Log, monitor and audit the cloud resources; protect the VMs you need." ru="веди учёт: лишние удали, нужные защищай" hl={['Log, monitor and audit']} />
         {dusk > 0 && <AbsoluteFill style={{background: NAVY, opacity: dusk}} />}
         <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transform: `scale(${zoom})`, transformOrigin: '1400px 740px'}}>
