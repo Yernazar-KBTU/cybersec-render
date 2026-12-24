@@ -1082,7 +1082,8 @@ const secure: SceneDef = {
         {/* the swap board */}
         {f >= po && SWAP.map((r, i) => {
           const a = [po, scp, sn, ht][i];
-          const y = 330 + i * 114;
+          const nRows = 1 + prog(f, scp, 12) + prog(f, sn, 12) + prog(f, ht, 12);
+          const y = 566 + (i - (nRows - 1) / 2) * 114;
           const ar2 = prog(f, a + 6, 8);
           const gg = i === 1 ? pulse(f, ins, 2, 14) : 0;
           return (
@@ -1660,6 +1661,7 @@ const aaa: SceneDef = {
     const olGlow = pulse(f, tr + 14, 1, 14);
     return (
       <>
+        <Cam0 f={f} k={[[bg - 16, 1]]} s0={1.3} ox={400} oy={850} d={16}>
         <Pic src={L('reception_desk')} x={580} y={850} h={220} bottom sc={pop(f, wh, 170, 12)} />
         <Pic src={K('olga')} x={835} y={850} h={240} bottom sc={pop(f, wh + 4, 170, 12)} style={{filter: glowF(COL.yellow, olGlow)}} />
         <SBub f={f} a={wh + 8} out={dc} x={600} y={520} w={330} h={100} lines={['Who are you? ID!']} ru="кто вы? документ!" tx={556} ty={630} />
@@ -1674,6 +1676,7 @@ const aaa: SceneDef = {
             <rect x={28} y={23} width={16} height={5} rx={2} fill={NAVY} opacity={0.6} />
           </svg>
         )}
+        </Cam0>
         {/* three doors */}
         <Above y={852}>
           {doors.map((g, i) => {
@@ -1847,7 +1850,7 @@ const mfa: SceneDef = {
 };
 
 /* =================================================================== 12 CENTRAL: one server instead of many notebooks */
-const DEV: [string, number, number][] = [['router', 520, 610], ['sw', 760, 480], ['router', 1160, 480], ['sw', 1400, 610]];
+const DEV: [string, number, number][] = [['router', 548, 620], ['sw', 712, 470], ['router', 1208, 470], ['sw', 1372, 620]];
 const central: SceneDef = {
   id: 'central',
   tint: ['#F5F1FA', '#E2D6F0'],
@@ -1859,35 +1862,35 @@ const central: SceneDef = {
         <Svg>
           {DEV.map(([, x, y], i) => {
             const p = prog(f, sv + 18 + i * 3, 12);
-            return p > 0 && <line key={i} x1={x} y1={y + 40} x2={lerp(x, 960, p)} y2={lerp(y + 40, 620, p)} stroke={NAVY} strokeWidth={4} strokeDasharray="12 10" opacity={0.5} />;
+            return p > 0 && <line key={i} x1={x} y1={y + 50} x2={lerp(x, 960, p)} y2={lerp(y + 50, 640, p)} stroke={NAVY} strokeWidth={4} strokeDasharray="12 10" opacity={0.5} />;
           })}
-          {f >= ez + 6 && <line x1={960} y1={430} x2={960} y2={430 + 160 * prog(f, ez + 6, 8)} stroke={NAVY} strokeWidth={4} strokeDasharray="12 10" opacity={0.5} />}
+          {f >= ez + 6 && <line x1={960} y1={450} x2={960} y2={450 + 90 * prog(f, ez + 6, 8)} stroke={NAVY} strokeWidth={4} strokeDasharray="12 10" opacity={0.5} />}
         </Svg>
-        {DEV.map(([n, x, y], i) => f >= ea + i * 4 && <Grp key={i} sc={pop(f, ea + i * 4, 180, 12)} ox={x} oy={y}><Ic n={n} x={x} y={y + osc(f, 2.4, 2, i)} s={150} /></Grp>)}
+        {DEV.map(([n, x, y], i) => f >= ea + i * 4 && <Grp key={i} sc={pop(f, ea + i * 4, 180, 12)} ox={x} oy={y}><Ic n={n} x={x} y={y + osc(f, 2.4, 2, i)} s={210} /></Grp>)}
         {/* notebooks: own list in each device, then they fly into the server */}
         {DEV.map(([, x, y], i) => {
           const a = ea + 6 + i * 4;
           if (f < a) return null;
           const fly = prog(f, sv + i * 5, 14);
           if (fly >= 1) return null;
-          const [px, py] = arcPt(fly, x, y - 118, 960, 700, 80);
+          const [px, py] = arcPt(fly, x, y - 172, 960, 700, 90);
           const flip = f >= ea + 20 && f < ea + 34 ? prog(f, ea + 20 + i * 2, 10) : 0;
-          return <NoteBk key={i} x={px} y={py} w={60} h={76} sc={pop(f, a, 200, 12) * (1 - 0.6 * fly)} rot={fly * 200} flip={flip} />;
+          return <NoteBk key={i} x={px} y={py} w={84} h={106} sc={pop(f, a, 200, 12) * (1 - 0.6 * fly)} rot={fly * 200} flip={flip} />;
         })}
-        {f >= sv + 14 && <Pic src={PO('l13_3')} x={960} y={850} h={250} bottom sc={srvP} style={{filter: glowF(COL.purple, pulse(f, sv + 30, 2, 14))}} />}
+        {f >= sv + 14 && <Pic src={PO('l13_3')} x={960} y={850} h={330} bottom sc={srvP} style={{filter: glowF(COL.purple, pulse(f, sv + 30, 2, 14))}} />}
         {f >= ez && (
           <>
-            <Grp sc={pop(f, ez, 190, 12)} ox={960} oy={375}><Ic n="router" x={960} y={375} s={130} /></Grp>
-            <Check f={f} at={ez + 12} x={1065} y={375} size={50} />
+            <Grp sc={pop(f, ez, 190, 12)} ox={960} oy={372}><Ic n="router" x={960} y={372} s={180} /></Grp>
+            <Check f={f} at={ez + 12} x={1090} y={372} size={56} />
           </>
         )}
         {f >= pr && DEV.map(([, x, y], i) => {
           const q = (((f - pr) / 30 + i * 0.25) % 1 + 1) % 1;
           const tt = q < 0.5 ? q * 2 : 2 - q * 2;
-          return <Packet key={i} x={lerp(x, 960, tt)} y={lerp(y + 40, 620, tt)} s={0.6} />;
+          return <Packet key={i} x={lerp(x, 960, tt)} y={lerp(y + 50, 640, tt)} s={0.85} />;
         })}
-        <Chip f={f} a={pr + 4} x={690} y={748} w={220} en="RADIUS" ru="UDP 1812/1813" />
-        <Chip f={f} a={pr + 10} x={1230} y={748} w={220} en="TACACS+" ru="TCP 49" />
+        <Chip f={f} a={pr + 4} x={700} y={790} w={230} en="RADIUS" ru="UDP 1812/1813" />
+        <Chip f={f} a={pr + 10} x={1220} y={790} w={230} en="TACACS+" ru="TCP 49" />
         <TCs f={f} cards={[
           {a: ea, term: 'Local AAA', def: 'Each device checks users against its own local list — fine for small networks.', ru: 'свой список в каждом устройстве', hl: ['its own local list']},
           {a: sv, term: 'Server-based AAA', def: 'One central AAA server for all devices: more scalable and manageable — preferred. Can use Active Directory or LDAP.', ru: 'один общий сервер — удобнее', hl: ['One central AAA server']},
@@ -1901,7 +1904,7 @@ const central: SceneDef = {
     return B({
       pose: ps(f, [[0, 'explain'], [ea + 6, 'point'], [sv, 'point'], [ez, 'cheer'], [pr, 'explain']]),
       emo: em(f, [[0, 'neutral'], [ez, 'happy'], [pr, 'neutral']]),
-      gaze: gz(f, [[0, [960, 550]], [ea + 6, [520, 490]], [sv, [960, 740]], [ez, [960, 380]], [pr, [960, 700]]]),
+      gaze: gz(f, [[0, [960, 550]], [ea + 6, [548, 470]], [sv, [960, 700]], [ez, [960, 380]], [pr, [960, 700]]]),
     });
   },
   stu: (f) => {
@@ -1916,7 +1919,7 @@ const central: SceneDef = {
 };
 
 /* =================================================================== 13 MODELS: who decides? A hospital */
-const FOLD = {x: 980, by: 780, h: 120};
+const FOLD = {x: 980, by: 780, h: 175};
 const models: SceneDef = {
   id: 'models',
   tint: ['#F2F8FD', '#D7E8F7'],
@@ -1955,9 +1958,9 @@ const models: SceneDef = {
         {f >= se && (
           <>
             <Svg op={fadeIn(f, se, 8)}>
-              <rect x={880} y={780} width={200} height={16} rx={5} fill="#C98B55" stroke={NAVY} strokeWidth={4} />
-              <rect x={896} y={796} width={14} height={54} fill="#A86F40" stroke={NAVY} strokeWidth={3.5} />
-              <rect x={1050} y={796} width={14} height={54} fill="#A86F40" stroke={NAVY} strokeWidth={3.5} />
+              <rect x={850} y={780} width={260} height={18} rx={5} fill="#C98B55" stroke={NAVY} strokeWidth={4} />
+              <rect x={870} y={798} width={16} height={52} fill="#A86F40" stroke={NAVY} strokeWidth={3.5} />
+              <rect x={1074} y={798} width={16} height={52} fill="#A86F40" stroke={NAVY} strokeWidth={3.5} />
             </Svg>
             <Pic src={L('secret_folder')} x={FOLD.x} y={FOLD.by - (unlocked ? 6 * prog(f, cl + 38, 8) : 0)} h={FOLD.h} bottom sc={pop(f, se + 4, 180, 12)} />
             <Svg>
@@ -2093,30 +2096,30 @@ const rules: SceneDef = {
         </Grp>
         {/* ---------- phase D: six tiles */}
         {f >= s9[0] && [0, 1, 2, 3, 4, 5].map((i) => {
-          const x = [640, 960, 1280][i % 3], y = [450, 620][Math.floor(i / 3)];
+          const x = [590, 960, 1330][i % 3], y = [450, 665][Math.floor(i / 3)];
           const p = pop(f, s9[i], 180, 12);
           if (p <= 0.001) return null;
           const t = [['DAC', 'владелец'], ['MAC', 'метка'], ['Role-based', 'роль'], ['Attribute-based', 'признаки'], ['Rule-based', 'правило'], ['Time-based', 'время']][i];
           const b = hop(f, ys + i * 2, 12, 14);
           return (
             <Grp key={i} sc={p} ox={x} oy={y} dy={b}>
-              <Box x={x} y={y} w={300} h={130} />
-              <div style={{position: 'absolute', left: x - 140, top: y - 40, width: 80, height: 80, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-                {i === 0 && <Img src={staticFile(PO('l12_3') + '.png')} style={{height: 64}} />}
-                {i === 1 && <Img src={staticFile(L('secret_folder') + '.png')} style={{width: 76}} />}
-                {i === 2 && <Img src={staticFile(L('nurse') + '.png')} style={{height: 74}} />}
-                {i === 3 && <svg width={70} height={70} viewBox="0 0 70 70">{[0, 1, 2].map((k) => <rect key={k} x={6} y={6 + k * 22} width={58} height={16} rx={7} fill={[COL.yellow, COL.teal, COL.coral][k]} stroke={NAVY} strokeWidth={3} />)}</svg>}
-                {i === 4 && <Img src={staticFile(PO('l02_3') + '.png')} style={{height: 62}} />}
-                {i === 5 && <Img src={staticFile(PO('l13_1') + '.png')} style={{height: 66}} />}
+              <Box x={x} y={y} w={360} h={180} />
+              <div style={{position: 'absolute', left: x - 166, top: y - 52, width: 104, height: 104, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+                {i === 0 && <Img src={staticFile(PO('l12_3') + '.png')} style={{height: 84}} />}
+                {i === 1 && <Img src={staticFile(L('secret_folder') + '.png')} style={{width: 100}} />}
+                {i === 2 && <Img src={staticFile(L('nurse') + '.png')} style={{height: 98}} />}
+                {i === 3 && <svg width={90} height={90} viewBox="0 0 70 70">{[0, 1, 2].map((k) => <rect key={k} x={6} y={6 + k * 22} width={58} height={16} rx={7} fill={[COL.yellow, COL.teal, COL.coral][k]} stroke={NAVY} strokeWidth={3} />)}</svg>}
+                {i === 4 && <Img src={staticFile(PO('l02_3') + '.png')} style={{height: 82}} />}
+                {i === 5 && <Img src={staticFile(PO('l13_1') + '.png')} style={{height: 88}} />}
               </div>
-              <div style={{position: 'absolute', left: x - 55, top: y - 34, width: 190, fontFamily: FONT, textAlign: 'left'}}>
-                <div style={{fontSize: i === 3 ? 24 : 27, fontWeight: 800, color: NAVY, lineHeight: 1.1, whiteSpace: 'nowrap'}}>{t[0]}</div>
-                <div style={{fontSize: 21, fontWeight: 600, color: GR, lineHeight: 1.25}}>{t[1]}</div>
+              <div style={{position: 'absolute', left: x - 52, top: y - 46, width: 226, fontFamily: FONT, textAlign: 'left'}}>
+                <div style={{fontSize: i === 3 ? 27 : 32, fontWeight: 800, color: NAVY, lineHeight: 1.1, whiteSpace: 'nowrap'}}>{t[0]}</div>
+                <div style={{fontSize: 24, fontWeight: 600, color: GR, lineHeight: 1.25}}>{t[1]}</div>
               </div>
             </Grp>
           );
         })}
-        <Check f={f} at={ys + 6} x={960} y={330} size={60} />
+        <Check f={f} at={ys + 6} x={960} y={318} size={60} />
         <TCs f={f} cards={[
           {a: at0, term: 'ABAC — Attribute-based access control', def: 'Access based on attributes of the user, the resource and the environment, such as time of day.', ru: 'решают признаки: кто, что, при каких условиях', hl: ['attributes']},
           {a: ru, term: 'Rule-based access control', def: 'Security staff set rules that users cannot change — e.g. no access to the payroll file on weekends.', ru: 'правила админа для всех', hl: ['rules']},
@@ -2289,7 +2292,7 @@ const escalation: SceneDef = {
 };
 
 /* =================================================================== 16 ZERO TRUST: a reader on every door */
-const ZT = {cp: 472, doors: [784, 1111, 1438], spots: [621, 948, 1275], dh: 210, wh: 160};
+const ZT = {cp: 488, doors: [784, 1111, 1438], spots: [628, 948, 1275], dh: 210, wh: 160};
 const zerotrust: SceneDef = {
   id: 'zerotrust',
   tint: ['#EEF6F1', '#D2E7DA'],
@@ -2338,7 +2341,7 @@ const zerotrust: SceneDef = {
         <Svg>
           <rect x={385} y={520} width={1170} height={330} rx={18} fill="#E2F1E8" stroke="rgba(33,41,63,0.12)" strokeWidth={4} opacity={fadeIn(f, ol, 10)} />
         </Svg>
-        {f >= ol && <Pic src={PO('l14_3')} x={ZT.cp} y={850} h={150} bottom sc={pop(f, ol, 170, 12)} style={{filter: glowF(COL.green, f >= fr && f < zt ? 0.5 + 0.3 * Math.sin(f / 5) : 0)}} />}
+        {f >= ol && <Pic src={PO('l14_3')} x={ZT.cp} y={850} h={128} bottom sc={pop(f, ol, 170, 12)} style={{filter: glowF(COL.green, f >= fr && f < zt ? 0.5 + 0.3 * Math.sin(f / 5) : 0)}} />}
         {f >= ol + 4 && doors.map((g, i) => <Pic key={i} src={L('reader_door')} x={ZT.doors[i]} y={850} h={ZT.dh} bottom sc={pop(f, ol + 4 + i * 4, 170, 12)} />)}
         {doors.map((g, i) => <DoorOpen key={'o' + i} g={g} open={openOf(i)} />)}
         {f >= ol + 4 && (
@@ -2591,15 +2594,15 @@ const recap: SceneDef = {
             <Svg>
               <line x1={1100} y1={300} x2={1100} y2={300 + 540 * prog(f, nx + 6, 16)} stroke={NAVY} strokeWidth={6} strokeDasharray="18 14" opacity={0.55} />
             </Svg>
-            <Pic src={PO('l02_2')} x={640} y={840} h={220} bottom sc={pop(f, nx + 4, 170, 12)} />
-            <Grp sc={pop(f, nx + 10, 180, 12)} ox={1100} oy={560}><Ic n="router" x={1100} y={560} s={160} /></Grp>
+            <Pic src={PO('l02_2')} x={700} y={840} h={330} bottom sc={pop(f, nx + 4, 170, 12)} />
+            <Grp sc={pop(f, nx + 10, 180, 12)} ox={1100} oy={560}><Ic n="router" x={1100} y={560} s={240} /></Grp>
             {f >= acl && [0, 1, 2, 3].map((k) => {
               const a = acl + k * 8;
               if (f < a) return null;
-              const x = lerp(1540, 1222 + k * 56, prog(f, a, 18));
-              return <Packet key={k} x={x} y={560 + osc(f, 1.2, 3, k)} s={0.9} bad={k === 2} />;
+              const x = lerp(1535, 1266 + k * 66, prog(f, a, 18));
+              return <Packet key={k} x={x} y={560 + osc(f, 1.2, 3, k)} s={1.2} bad={k === 2} />;
             })}
-            <BigText f={f} at={acl + 20} x={1300} y={420} text="?" size={70} />
+            <BigText f={f} at={acl + 20} x={1340} y={400} text="?" size={80} />
           </>
         )}
         <TC f={f} a={r[0]} out={nx} term="Remember" ru="запомни главное" small />
