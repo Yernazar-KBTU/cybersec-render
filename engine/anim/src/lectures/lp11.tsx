@@ -99,7 +99,7 @@ function TC({f, a, out, term, def, ru, hl = [], small, still}: {f: number; a: nu
       <div style={{background: 'rgba(255,255,255,0.95)', border: `4px solid ${NAVY}`, borderRadius: 24, padding: small ? '9px 30px 10px' : '11px 34px 12px', boxShadow: '0 8px 0 rgba(33,41,63,0.10)', fontFamily: FONT, color: NAVY, textAlign: 'center', maxWidth: 1360}}>
         <div style={{fontSize: small ? 38 : 46, fontWeight: 800, lineHeight: 1.08, letterSpacing: -0.5}}>{term}</div>
         {def && (
-          <div style={{fontSize: 29, fontWeight: 500, lineHeight: 1.25, marginTop: 5}}>
+          <div style={{fontSize: def.length >= 89 && def.length <= 102 ? 26 : 29, fontWeight: 500, lineHeight: 1.25, marginTop: 5}}>
             <HText text={def} hl={H} f={f} />
           </div>
         )}
@@ -455,7 +455,7 @@ const cipher: SceneDef = {
         {f >= bk + 42 && <Sheet f={f} x={cx2} y={cy2} typed={1} sc={lerp(0.25, 1, cOut)} />}
         <BigText f={f} at={fa + 30} x={1050} y={600} text="?" size={90} color={COL.coral} out={bk} rot={osc(f, 1, 8)} />
         {f >= fa + 34 && f < fa + 60 && <Svg><path d={`M 985 ${640 + (f - fa - 34) * 3} q 7 12 0 18 q -7 -6 0 -18 Z`} fill="#8EC5FF" stroke={NAVY} strokeWidth={2.5} opacity={1 - (f - fa - 34) / 26} /></Svg>}
-        <Chip f={f} a={pl + 6} out={ci} x={C1.b0} y={425} en="Plaintext" ru="обычный текст" w={300} />
+        <Chip f={f} a={pl + 6} out={ky + 12} x={C1.b0} y={425} en="Plaintext" ru="обычный текст" w={300} />
         <Chip f={f} a={ci + 4} out={fa} x={C1.b0} y={425} en="Ciphertext" ru="тарабарщина" w={300} col="#7B4FD9" />
         <Chip f={f} a={bk + 50} x={1130} y={410} en="Plaintext" ru="обычный текст" w={300} />
         <Check f={f} at={bk + 58} x={1300} y={470} size={60} />
@@ -573,9 +573,9 @@ const symmetric: SceneDef = {
             {f >= vp && <Key k="gold" x={(C2.px0 + C2.px1) / 2} y={C2.py + 30} h={40} sc={pop(f, vp, 260, 11) * (1 + 0.25 * pulse(f, vp + 4, 1, 8))} />}
             {f >= vp && <Chip f={f} a={vp + 4} x={(C2.px0 + C2.px1) / 2} y={C2.py - 60} en="VPN" ru="защищённый туннель" size={27} />}
             {f >= ae && <AesShield x={950} y={440 - 60 * (1 - prog(f, ae, 10)) + hop(f, ae + 10, 10, 12)} sc={pop(f, ae)} shine={prog(f, ae + 16, 14)} />}
-            {f >= ae && <Notes f={f} a={ae + 4} x={1320} y={440} w={440} items={[['AES', 'главный шифр · ключ 128–256 бит'], ['DES, 3DES', 'старые — не использовать'], ['Block / Stream cipher', 'шифр блоками / по одному биту']]} />}
           </div>
         )}
+        {f >= ae && f < pre + 10 && <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, opacity: outF(f, pre, 8)}}><Notes f={f} a={ae + 4} x={1320} y={440} w={440} items={[['AES', 'главный шифр · ключ 128–256 бит'], ['DES, 3DES', 'старые — не использовать'], ['Block / Stream cipher', 'шифр блоками / по одному биту']]} /></div>}
         {/* part 3: the key must travel */}
         <Clip y={846}>
           {f >= ask + 10 && <Pic src={K('hacker')} x={C2.hx} y={836 + 220 * (1 - hk) + jump} h={210} bottom />}
@@ -614,7 +614,7 @@ const symmetric: SceneDef = {
 };
 
 /* =================================================================== 3 PAIR: the shop's key pair; what one key locks, only the other opens */
-const C3 = {cx: 455, bx: 780, bh: 150, hx: 1075, sx: 1420, sh: 240, ring: [1420, 440] as P2};
+const C3 = {cx: 520, bx: 780, bh: 150, hx: 1075, sx: 1420, sh: 240, ring: [1420, 440] as P2};
 const SHW: P2 = [1305 + 0.37 * 231, 610 + 0.68 * 240]; // shop window
 /** one mini demo row: key A locks the padlock, key B opens it */
 function Demo({f, x, y, a, b, k1, k2, s = 40}: {f: number; x: number; y: number; a: number; b: number; k1: KK; k2: KK; s?: number}) {
@@ -625,10 +625,10 @@ function Demo({f, x, y, a, b, k1, k2, s = 40}: {f: number; x: number; y: number;
   const in2 = prog(f, b, 10) * (1 - prog(f, b + 20, 8));
   return (
     <>
-      {f >= a - 4 && <Key k={k1} x={lerp(x - 92, x - 34, in1)} y={y + 4} h={26} tip sc={pop(f, a - 4)} />}
+      {f >= a - 4 && <Key k={k1} x={lerp(x - 2.3 * s, x - 0.85 * s, in1)} y={y + 0.1 * s} h={0.65 * s} tip sc={pop(f, a - 4)} />}
       <Lock x={x} y={y} s={s} shut={shut} slot={slot} ring={f >= a + 12 && f < a + 26 ? (f - a - 12) / 14 : 0} />
-      {f >= b - 4 && <Key k={k2} x={lerp(x + 92, x + 34, in2)} y={y + 4} h={26} tip flip sc={pop(f, b - 4)} />}
-      <Check f={f} at={b + 16} x={x + 50} y={y - 26} size={30} />
+      {f >= b - 4 && <Key k={k2} x={lerp(x + 2.3 * s, x + 0.85 * s, in2)} y={y + 0.1 * s} h={0.65 * s} tip flip sc={pop(f, b - 4)} />}
+      <Check f={f} at={b + 16} x={x + 1.25 * s} y={y - 0.65 * s} size={0.75 * s} />
     </>
   );
 }
@@ -645,15 +645,15 @@ const pair: SceneDef = {
     const flash = pulse(f, tr + 4, 2, 10) + pulse(f, rd + 24, 1, 10);
     // customer's card into the box, later out to the shop
     const c1 = prog(f, by + 20, 12);
-    const [ccx, ccy] = arcPt(c1, 590, 690, C3.bx, 760, 60);
+    const [ccx, ccy] = arcPt(c1, 655, 690, C3.bx, 760, 60);
     const c2 = prog(f, rd + 42, 20);
-    const [ccx2, ccy2] = arcPt(c2, C3.bx, 760, SHW[0], SHW[1], 120);
+    const [ccx2, ccy2] = arcPt(c2, C3.bx, 760, SHW[0], SHW[1], 250);
     // ring and keys
     const ringOp = f >= pk ? outF(f, pv + 20, 10) : 0;
     const gDrop = prog(f, pk + 6, 10), rDrop = prog(f, pk + 12, 10);
     const sw = (ph: number) => 8 * Math.sin(f / 9 + ph) * clamp01((f - pk) / 20);
     const g1 = prog(f, pb + 8, 18), g2 = prog(f, pb + 12, 18);
-    const cHand: P2 = [568, 692];
+    const cHand: P2 = [633, 692];
     const hx = C3.hx - 50 * prog(f, hk, 12);
     const hHand: P2 = [hx - 24, 744];
     const [gax, gay] = arcPt(g1, 1350, 495, cHand[0], cHand[1], 150);
@@ -670,7 +670,7 @@ const pair: SceneDef = {
     const bump = f >= tr && f < tr + 14 ? shake(f, tr, 14, 8) : 0;
     // red key: shop window -> keyhole -> turn -> back
     const r1 = prog(f, rd + 6, 18), r1b = prog(f, rd + 40, 14);
-    const [rkx, rky] = r1b > 0 ? arcPt(r1b, kh[0], kh[1], SHW[0], SHW[1], 60) : arcPt(r1, SHW[0], SHW[1], kh[0], kh[1], 60);
+    const [rkx, rky] = r1b > 0 ? arcPt(r1b, kh[0], kh[1], SHW[0], SHW[1], 210) : arcPt(r1, SHW[0], SHW[1], kh[0], kh[1], 210);
     const rkr = 90 * prog(f, rd + 26, 6) * (1 - prog(f, rd + 36, 4));
     const winGlow = f >= pv + 16 ? 0.35 + 0.35 * Math.sin(f / 8) ** 2 : 0;
     // banner -> F1 flip
@@ -692,7 +692,7 @@ const pair: SceneDef = {
         {/* no shared key */}
         {f >= nv && (
           <Grp op={outF(f, pk, 8)}>
-            <Svg><path d={`M 560 560 L ${lerp(560, 1290, prog(f, nv, 12))} 560`} stroke={GR} strokeWidth={4} strokeDasharray="12 10" /></Svg>
+            <Svg><path d={`M 620 560 L ${lerp(620, 1290, prog(f, nv, 12))} 560`} stroke={GR} strokeWidth={4} strokeDasharray="12 10" /></Svg>
             <Key k="gold" x={930 + shake(f, nv + 14, 12, 6)} y={520} h={50} sc={pop(f, nv + 6)} />
             <StampX f={f} at={nv + 14} x={930} y={520} size={80} />
           </Grp>
@@ -732,11 +732,11 @@ const pair: SceneDef = {
         {/* mini demo for the student's guess */}
         {f >= no && (
           <Grp op={outF(f, as, 8)}>
-            <Demo f={f} x={880} y={556} a={no + 2} b={1e9} k1="green" k2="red" s={38} />
-            <Check f={f} at={no + 16} x={950} y={530} size={34} />
-            {f >= on && <Key k="green" x={lerp(1240, 1166, prog(f, on, 10))} y={560} h={26} tip flip sc={pop(f, on)} />}
-            {f >= on && <Lock x={1130} y={556} s={38} shut={1} slot={SLOT.red} sc={pop(f, on)} rot={shake(f, on + 10, 12, 4)} />}
-            <NoSign f={f} at={on + 12} x={1196} y={526} size={36} />
+            <Demo f={f} x={870} y={530} a={no + 2} b={1e9} k1="green" k2="red" s={58} />
+            <Check f={f} at={no + 16} x={942} y={492} size={44} />
+            {f >= on && <Key k="green" x={lerp(1273, 1189, prog(f, on, 10))} y={536} h={38} tip flip sc={pop(f, on)} />}
+            {f >= on && <Lock x={1140} y={530} s={58} shut={1} slot={SLOT.red} sc={pop(f, on)} rot={shake(f, on + 10, 12, 4)} />}
+            <NoSign f={f} at={on + 12} x={1212} y={488} size={52} />
           </Grp>
         )}
         <TC f={f} a={pb} out={as} term="Public key · Private key" def="A key pair: the public key is given to everyone, the private key stays only with its owner." hl={['pair', 'given to everyone', 'only with its owner']} ru="открытый — для всех, личный — только у хозяина" />
@@ -749,7 +749,7 @@ const pair: SceneDef = {
     return B({
       pose: ps(f, [[0, 'explain'], [pk, 'point'], [ru, 'explain'], [lg, 'point'], [tr, 'idle'], [f1, 'point'], [cf, 'cheer'], [gs, 'idle'], [no, 'explain'], [as, 'point']]),
       emo: em(f, [[0, 'neutral'], [tr, 'happy'], [f1, 'neutral'], [cf, 'happy'], [gs, 'think'], [no, 'happy']]),
-      gaze: gz(f, [[0, [455, 700]], [by + 20, [780, 760]], [pk, [1420, 470]], [pv, [1390, 770]], [ru, [960, 330]], [lg, [780, 780]], [hk, [1030, 740]], [f1, [960, 300]], [rd, [1100, 780]], [gs, STU_EYE()], [no, [1000, 556]], [as, [960, 120]]]),
+      gaze: gz(f, [[0, [520, 700]], [by + 20, [780, 760]], [pk, [1420, 470]], [pv, [1390, 770]], [ru, [960, 330]], [lg, [780, 780]], [hk, [1030, 740]], [f1, [960, 300]], [rd, [1100, 780]], [gs, STU_EYE()], [no, [1000, 556]], [as, [960, 120]]]),
     });
   },
   stu: (f) => {
@@ -788,16 +788,16 @@ const reverse: SceneDef = {
     const oIn = f >= an + 6 ? fadeIn(f, an + 6, 10) * outF(f, rt, 8) : 0;
     const hUp = prog(f, an + 6, 14);
     const gk: P2[] = [[1362, 722], [C4.hx - 34, 738], [960, 560]];
-    const gp = (i: number): P2 => arcPt(prog(f, an + 10 + i * 4, 18), 500 + 40 * i, 550, gk[i][0], gk[i][1], 90);
+    const gp = (i: number): P2 => arcPt(prog(f, an + 10 + i * 4, 18), 500 + 40 * i, 512, gk[i][0], gk[i][1], 90);
     const o1 = prog(f, an + 40, 16), o1b = prog(f, an + 68, 12);
     const [okx, oky] = o1b > 0 ? arcPt(o1b, kh[0], kh[1], gk[0][0], gk[0][1], 60) : arcPt(o1, gk[0][0], gk[0][1], kh[0], kh[1], 70);
     const okr = 90 * prog(f, an + 58, 6) * (1 - prog(f, an + 66, 3));
     const blink = 1 - pulse(f, sh, 2, 10);
     const arr = prog(f, ol + 14, 16);
     const cr = prog(f, sl + 4, 100, (x) => x);
-    const snx = lerp(500, 540, cr);
+    const snx = lerp(570, 620, cr);
     const rk = prog(f, fs, 14);
-    const rkx2 = lerp(470, 560, rk);
+    const rkx2 = lerp(600, 650, rk);
     const f1Dim = f < ask ? 1 : f < f2 ? 1 - 0.45 * prog(f, ask, 10) : 0.55 + 0.45 * prog(f, f2, 10);
     return (
       <>
@@ -837,20 +837,20 @@ const reverse: SceneDef = {
         {/* part 2: slow pair, fast shared key */}
         {f >= sl + 4 && (
           <>
-            <Pic src={L('snail')} x={snx} y={400} h={130} op={fadeIn(f, sl + 4, 12)} />
-            <Key k="green" x={snx - 44} y={334 + osc(f, 1.6, 2)} h={24} rot={-8} op={fadeIn(f, sl + 8, 10)} />
-            <Key k="red" x={snx + 8} y={340 + osc(f, 1.6, 2, 1)} h={24} rot={6} op={fadeIn(f, sl + 10, 10)} />
-            <Notes f={f} a={sl + 6} x={1120} y={400} w={780} items={[['Asymmetric · 2 keys · 512–4096 bits', 'медленно — ею только начинают связь'], ['RSA, DSA/DSS, ElGamal, elliptic curves', 'в протоколах IKE · SSL/TLS · SSH · PGP']]} />
+            <Pic src={L('snail')} x={snx} y={405} h={190} op={fadeIn(f, sl + 4, 12)} />
+            <Key k="green" x={snx - 64} y={322 + osc(f, 1.6, 2)} h={34} rot={-8} op={fadeIn(f, sl + 8, 10)} />
+            <Key k="red" x={snx + 12} y={329 + osc(f, 1.6, 2, 1)} h={34} rot={6} op={fadeIn(f, sl + 10, 10)} />
+            <Notes f={f} a={sl + 6} x={1170} y={405} w={700} items={[['Asymmetric · 2 keys · 512–4096 bits', 'медленно — ею только начинают связь'], ['RSA, DSA/DSS, ElGamal, elliptic curves', 'в протоколах IKE · SSL/TLS · SSH · PGP']]} />
           </>
         )}
         {f >= fs && (
           <>
             <Svg op={fadeIn(f, fs + 4, 6)}>
-              {[-22, 0, 22].map((dy, i) => <line key={i} x1={rkx2 - 102 - 10 * i} y1={700 + dy} x2={rkx2 - 150 - 10 * i - 20 * Math.sin(f / 3 + i)} y2={700 + dy} stroke="#F6A04D" strokeWidth={6} strokeLinecap="round" opacity={0.8} />)}
+              {[-22, 0, 22].map((dy, i) => <line key={i} x1={rkx2 - 155 - 10 * i} y1={690 + dy} x2={rkx2 - 205 - 10 * i - 20 * Math.sin(f / 3 + i)} y2={690 + dy} stroke="#F6A04D" strokeWidth={6} strokeLinecap="round" opacity={0.8} />)}
             </Svg>
-            <Pic src={L('rocket')} x={rkx2} y={700 + osc(f, 0.4, 3)} h={100} rot={osc(f, 0.3, 1.5)} op={fadeIn(f, fs, 6)} />
-            <Key k="gold" x={rkx2 - 6} y={664 + osc(f, 0.4, 3)} h={26} op={fadeIn(f, fs + 4, 6)} />
-            <Notes f={f} a={fs + 4} x={1120} y={700} w={780} items={[['Symmetric · 1 key · 40–256 bits', 'быстро — везёт сами данные'], ['AES  (DES, 3DES — old)', 'VPN и большие потоки данных']]} />
+            <Pic src={L('rocket')} x={rkx2} y={690 + osc(f, 0.4, 3)} h={140} rot={osc(f, 0.3, 1.5)} op={fadeIn(f, fs, 6)} />
+            <Key k="gold" x={rkx2 - 8} y={636 + osc(f, 0.4, 3)} h={36} op={fadeIn(f, fs + 4, 6)} />
+            <Notes f={f} a={fs + 4} x={1170} y={690} w={700} items={[['Symmetric · 1 key · 40–256 bits', 'быстро — везёт сами данные'], ['AES  (DES, 3DES — old)', 'VPN и большие потоки данных']]} />
           </>
         )}
         <FCard f={f} a={st - 30} n={1} y={300} still dim={f1Dim} out={sl} ru={f >= au + 30 ? prog(f, au + 30, 10) : 0} />
@@ -865,7 +865,7 @@ const reverse: SceneDef = {
     return B({
       pose: ps(f, [[0, 'idle'], [nt, 'explain'], [an, 'point'], [sh, 'idle'], [rt, 'explain'], [ol, 'point'], [f2, 'point'], [au, 'cheer'], [sl, 'explain'], [fs, 'point']]),
       emo: em(f, [[0, 'neutral'], [sh, 'happy'], [ol, 'neutral'], [au, 'happy'], [sl, 'neutral']]),
-      gaze: gz(f, [[0, STU_EYE()], [nt, [820, 760]], [an, [1300, 650]], [sh, STU_EYE()], [rt, [820, 700]], [ol, [900, 640]], [f2, [960, 428]], [sl, [520, 400]], [fs, [560, 700]]]),
+      gaze: gz(f, [[0, STU_EYE()], [nt, [820, 760]], [an, [1300, 650]], [sh, STU_EYE()], [rt, [820, 700]], [ol, [900, 640]], [f2, [960, 428]], [sl, [600, 405]], [fs, [620, 690]]]),
     });
   },
   stu: (f) => {
@@ -873,7 +873,7 @@ const reverse: SceneDef = {
     return S({
       pose: ps(f, [[0, 'idle'], [ask, 'hand'], [nt, 'think'], [an, 'idle'], [sh, 'shrug'], [ol, 'think'], [au, 'thumb'], [sl, 'idle']]),
       emo: em(f, [[0, 'neutral'], [ask, 'think'], [an, 'surprised'], [sh, 'worried'], [ol, 'think'], [au, 'happy']]),
-      gaze: gz(f, [[0, [820, 700]], [ask, BOT_EYE()], [nt, [820, 760]], [an, [1100, 620]], [sh, BOT_EYE()], [ol, [900, 640]], [au, [960, 428]], [sl, [520, 400]]]),
+      gaze: gz(f, [[0, [820, 700]], [ask, BOT_EYE()], [nt, [820, 760]], [an, [1100, 620]], [sh, BOT_EYE()], [ol, [900, 640]], [au, [960, 428]], [sl, [600, 405]]]),
       jump: hop(f, sl + 20, 14, 18),
     });
   },
@@ -881,7 +881,7 @@ const reverse: SceneDef = {
 
 /* =================================================================== 5 PAINT: Diffie-Hellman — mixing paint while the hacker watches */
 const PY = '#FFD84D', POR = '#FF9A3C', PGN = '#5CC46E', PBR = '#8A5A35', POL = '#7E7A3C';
-const C5 = {sx: 490, jl: 700, jr: 1240, hx: 970, mx: 1450};
+const C5 = {sx: 530, jl: 730, jr: 1240, hx: 975, mx: 1450};
 function BrownKey({x, y, s = 70, sc = 1, spin = 0, glow = 0, op = 1}: {x: number; y: number; s?: number; sc?: number; spin?: number; glow?: number; op?: number}) {
   if (op <= 0 || sc <= 0.001) return null;
   const k = s / 70;
@@ -1177,7 +1177,7 @@ const grinder: SceneDef = {
 };
 
 /* =================================================================== 7 HMAC: a hash rides on a cable; the hacker re-hashes; a secret key stops him */
-const C7 = {ox: 450, og: 620, bk: 1420, bg: 1195, hx: 915, pg: 1020, cy: 470, c0: 600, cm: 915, c1: 1130, ta: [1040, 385] as P2, tb: [1260, 385] as P2};
+const C7 = {ox: 475, og: 620, bk: 1420, bg: 1195, hx: 915, pg: 1020, cy: 470, c0: 600, cm: 915, c1: 1130, ta: [1040, 385] as P2, tb: [1260, 385] as P2};
 type Run = {c: number; y: number; amt: string; red: boolean; tag: 0 | 1 | 2; tagOp: number; op: number};
 const hmac: SceneDef = {
   id: 'hmac',
@@ -1200,7 +1200,7 @@ const hmac: SceneDef = {
       const r1 = prog(f, ky + 62, 24), dip = prog(f, ky + 86, 8) * (1 - prog(f, ky + 132, 10)), r2 = prog(f, ky + 142, 18);
       const cc = back < 1 ? lerp(C7.c1, C7.c0, back) : lerp(lerp(C7.c0, C7.cm, r1), C7.c1, r2);
       const gone = prog(f, c3 + 56, 14);
-      R = {c: cc, y: 548 + 150 * dip + 260 * gone * gone, amt: f >= ky + 7 && f < ky + 104 ? '100' : f < ky + 7 ? '1000' : '1000', red: false, tag: f < ky + 6 ? 1 : f < ky + 58 ? 0 : f < ky + 100 ? 2 : f < ky + 130 ? 0 : 1, tagOp: f >= c3 + 22 ? 0 : 1, op: 1 - prog(f, c3 + 62, 8)};
+      R = {c: cc, y: 548 + 150 * dip + 260 * gone * gone, amt: f >= ky + 7 && f < ky + 104 ? '100' : f < ky + 7 ? '1000' : '1000', red: false, tag: f < ky + 6 ? 1 : f < ky + 58 ? 0 : f < ky + 100 ? 2 : f < ky + 130 ? 0 : 1, tagOp: f >= c3 + 10 ? 0 : 1, op: 1 - prog(f, c3 + 62, 8)};
       rideP = back + r1 + r2;
     }
     const pulleyA = rideP * 720;
@@ -1272,10 +1272,10 @@ const hmac: SceneDef = {
         {/* run 3: the secret key goes into the grinder too */}
         {keysIn && f < ky + 36 && <Key k="gold" x={lerp(745, og.fun[0], okK)} y={lerp(740, og.fun[1], okK)} h={36} sc={pop(f, ky + 14) * lerp(1, 0.4, okK)} />}
         {f >= ky + 36 && <Key k="gold" x={745} y={740} h={36} sc={pop(f, ky + 36)} />}
-        {keysIn && f < c3 + 12 && <Key k="gold" x={lerp(1070, bg.fun[0], bkK)} y={lerp(740, bg.fun[1], bkK)} h={36} sc={pop(f, ky + 14) * lerp(1, 0.4, bkK)} />}
-        {f >= c3 + 12 && <Key k="gold" x={1070} y={740} h={36} sc={pop(f, c3 + 12)} />}
+        {keysIn && f < c3 + 12 && <Key k="gold" x={lerp(1195, bg.fun[0], bkK)} y={lerp(700, bg.fun[1], bkK)} h={36} sc={pop(f, ky + 14) * lerp(1, 0.4, bkK)} />}
+        {f >= c3 + 12 && <Key k="gold" x={1195} y={700} h={36} sc={pop(f, c3 + 12)} />}
         <Burst f={f} at={ky + 14} x={745} y={740} r={40} color={COL.yellow} n={6} />
-        <Burst f={f} at={ky + 14} x={1070} y={740} r={40} color={COL.yellow} n={6} />
+        <Burst f={f} at={ky + 14} x={1195} y={700} r={40} color={COL.yellow} n={6} />
         {f >= ky + 24 && f < ky + 38 && <Doc x={og.fun[0]} y={lerp(600, og.fun[1], prog(f, ky + 24, 12, (x) => x * x))} w={70} h={90} amt="" ghost sc={0.8} op={1 - prog(f, ky + 34, 3)} />}
         {f >= ky + 46 && f < ky + 58 && <HTag x={lerp(og.noz[0] + 30, C7.c0 + 120, prog(f, ky + 46, 12))} y={lerp(og.noz[1], 548, prog(f, ky + 46, 12))} code="a1f9c27e" w={130} h={40} gold sc={lerp(0.4, 1, prog(f, ky + 46, 12))} />}
         {f >= ky + 94 && f < ky + 108 && <Pen x={C7.cm + 20 - 30 * prog(f, ky + 94, 12)} y={640} rot={18} />}
@@ -1300,7 +1300,7 @@ const hmac: SceneDef = {
     return B({
       pose: ps(f, [[0, 'explain'], [cm0, 'point'], [mi, 'point'], [ok, 'think'], [wk, 'explain'], [ky, 'point'], [hm, 'explain'], [c3 + 40, 'cheer']]),
       emo: em(f, [[0, 'neutral'], [mi, 'worried'], [wk, 'neutral'], [ky, 'happy'], [hm, 'neutral'], [c3 + 40, 'happy']]),
-      gaze: gz(f, [[0, [450, 700]], [bl + 30, [800, 548]], [cm0, [1150, 385]], [mi, [915, 650]], [ok, [1150, 385]], [wk, [1130, 548]], [ky, [745, 740]], [ky + 60, [915, 600]], [c3, [1150, 385]]]),
+      gaze: gz(f, [[0, [475, 700]], [bl + 30, [800, 548]], [cm0, [1150, 385]], [mi, [915, 650]], [ok, [1150, 385]], [wk, [1130, 548]], [ky, [745, 740]], [ky + 60, [915, 600]], [c3, [1150, 385]]]),
     });
   },
   stu: (f) => {
@@ -1379,7 +1379,7 @@ const salt: SceneDef = {
       return <div key={i} style={{position: 'absolute', left: x - 60, top: y - 20, width: 120, height: 40, transform: `scale(${lerp(1, 0.3, t)}) rotateX(${(1 - up) * 80}deg)`, background: '#fff', border: `3px solid ${NAVY}`, borderRadius: 10, boxSizing: 'border-box', fontFamily: MONO, fontWeight: 800, fontSize: 24, color: i === 2 ? COL.red : NAVY, textAlign: 'center', lineHeight: '34px'}}>{WORDS[i]}</div>;
     };
     const mt = prog(f, dc + 100, 16);
-    const [mtx, mty] = f < bf ? arcPt(mt, pocket.noz[0], pocket.noz[1], 1190, 497, 80) : arcPt(prog(f, bf, 14), 1190, 497, 1440, 590, 50);
+    const [mtx, mty] = f < bf ? arcPt(mt, pocket.noz[0], pocket.noz[1], 1215, 497, 80) : arcPt(prog(f, bf, 14), 1215, 497, 1440, 584, 50);
     const odoOp = f >= bf ? fadeIn(f, bf, 8) * (1 - prog(f, sa, 10)) : 0;
     const odoN = f >= bf ? Math.floor(Math.pow(Math.max(0, f - bf), 1.6)) : 0;
     const odo = [3, 2, 1, 0].map((k) => ODO[Math.floor(odoN / Math.pow(26, k)) % 26]).join('');
@@ -1389,7 +1389,7 @@ const salt: SceneDef = {
       const a = sa + 20 + i * 10;
       if (f < a || f >= df + 10) return null;
       const t = prog(f, a, 16);
-      const [x, y] = arcPt(t, 500, 820, 825, rowY(i), 140);
+      const [x, y] = arcPt(t, 548, 820, 825, rowY(i), 140);
       if (t >= 1) return null;
       return (
         <svg key={i} style={{position: 'absolute', left: x - 22, top: y - 22, overflow: 'visible'}} width={44} height={44}>
@@ -1403,8 +1403,8 @@ const salt: SceneDef = {
     return (
       <>
         <Clip y={850}>
-          {f >= db && <Pic src={PO('l13_3')} x={470} y={850 + 140 * (1 - prog(f, db, 14))} h={140} bottom op={1 - prog(f, sa, 10)} />}
-          {f >= sa && <Pic src={L('lottery')} x={500} y={850 + 220 * (1 - lotIn)} h={220} bottom rot={f >= sa + 16 && f < df ? osc(f, 0.3, 2) : 0} />}
+          {f >= db && <Pic src={PO('l13_3')} x={490} y={850 + 140 * (1 - prog(f, db, 14))} h={140} bottom op={1 - prog(f, sa, 10)} />}
+          {f >= sa && <Pic src={L('lottery')} x={548} y={850 + 220 * (1 - lotIn)} h={220} bottom rot={f >= sa + 16 && f < df ? osc(f, 0.3, 2) : 0} />}
           {f >= stl && <Pic src={K('hacker')} x={C8.hx} y={850 + 220 * (1 - prog(f, stl, 14)) + (f >= dd ? 8 * prog(f, dd + 6, 10) : 0)} h={220} bottom rot={yawn} />}
         </Clip>
         <PassTable f={f} a={db + 4} hashes={hashes} salts={['x7', 'Qp', '9k']} saltIn={saltIn} flash={flash} green={flash1 > 0 ? 1 : 0} red={tableRed} />
@@ -1424,8 +1424,8 @@ const salt: SceneDef = {
         {f >= lg + 44 && f < lg + 70 && <Check f={f} at={lg + 44} x={1070} y={rowY(0)} size={40} />}
         {/* the hacker steals a copy */}
         {f >= stl + 4 && f < stl + 24 && <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transform: `translate(${560 * prog(f, stl + 6, 16)}px, ${270 * prog(f, stl + 6, 16)}px)`}}><PassTable f={f} a={stl + 4} hashes={['e883aa0b', '7f21c9d4', 'e883aa0b']} salts={[]} sc={lerp(1, 0.25, prog(f, stl + 6, 16))} op={0.7 * (1 - prog(f, stl + 20, 4))} /></div>}
-        {f >= stl + 20 && (
-          <div style={{position: 'absolute', left: 1360, top: 712, width: 120, height: 62, background: '#fff', border: `3px solid ${NAVY}`, borderRadius: 8, boxSizing: 'border-box', transform: `scale(${pop(f, stl + 20)})`}}>
+        {f >= stl + 20 && f < dc + 10 && (
+          <div style={{position: 'absolute', left: 1360, top: 712, width: 120, height: 62, background: '#fff', border: `3px solid ${NAVY}`, borderRadius: 8, boxSizing: 'border-box', transform: `scale(${pop(f, stl + 20)})`, opacity: outF(f, dc, 8)}}>
             {[0, 1, 2].map((i) => <div key={i} style={{position: 'absolute', left: 10, top: 10 + i * 15, width: 98, height: 6, borderRadius: 3, background: i === 1 ? '#C9D1E0' : '#FFB3B3'}} />)}
           </div>
         )}
@@ -1455,7 +1455,7 @@ const salt: SceneDef = {
     return B({
       pose: ps(f, [[0, 'explain'], [lg, 'point'], [stl, 'explain'], [dc, 'point'], [bf, 'think'], [sa, 'point'], [df, 'explain'], [dd, 'cheer']]),
       emo: em(f, [[0, 'neutral'], [stl, 'worried'], [bf, 'think'], [sa, 'neutral'], [dd, 'proud']]),
-      gaze: gz(f, [[0, [860, 470]], [lg, [840, 700]], [stl, [1430, 700]], [dc, [1240, 700]], [bf, [1280, 470]], [sa, [500, 700]], [df, [860, 470]], [dd, [1240, 760]]]),
+      gaze: gz(f, [[0, [860, 470]], [lg, [840, 700]], [stl, [1430, 700]], [dc, [1240, 700]], [bf, [1280, 470]], [sa, [548, 700]], [df, [860, 470]], [dd, [1240, 760]]]),
     });
   },
   stu: (f) => {
@@ -1637,7 +1637,7 @@ function Lab({f, a, x, y, en, ru}: {f: number; a: number; x: number; y: number; 
     </div>
   );
 }
-const ICX = [530, 800, 1090, 1380];
+const ICX = [560, 810, 1082, 1410];
 const four: SceneDef = {
   id: 'four',
   tint: ['#EEF7F4', '#D3ECE5'],
@@ -1680,7 +1680,7 @@ const four: SceneDef = {
             </div>
             <Lab f={f} a={c} x={ICX[0]} y={640} en={['Confidentiality']} ru="тайна" />
             <Lab f={f} a={i} x={ICX[1]} y={640} en={['Integrity']} ru="целостность" />
-            <Lab f={f} a={a} x={ICX[2]} y={640} en={['Origin', 'authentication']} ru="подлинность отправителя" />
+            <Lab f={f} a={a} x={ICX[2]} y={640} en={['Origin', 'authentication']} ru="подлинность" />
             <Lab f={f} a={n} x={ICX[3]} y={640} en={['Non-repudiation']} ru="отказаться нельзя" />
           </>
         )}
@@ -1752,7 +1752,7 @@ const passport: SceneDef = {
   Stage: ({f}) => {
     const ask = C('s07.ask'), ca = C('b41.ca'), ck = C('b41.check'), ce = C('b42.cert'), nm = C('b42.name'), sp = C('b42.stamp'), br = C('b43.browser'), vf = mx(C('b43.verify'), C('b43.browser') + 56), lk = mx(C('b43.lock'), vf + 24), pk = C('b44.pki');
     const toB = prog(f, br, 16), toP = prog(f, pk, 16);
-    const offH = lerp(lerp(300, 210, toB), 280, toP), offX = lerp(lerp(690, 520, toB), 900, toP);
+    const offH = lerp(lerp(300, 210, toB), 280, toP), offX = lerp(lerp(690, 575, toB), 900, toP);
     const shopSlide = prog(f, ck, 16);
     const shopX = lerp(lerp(1400, 1110, shopSlide), 1460, toB), shopH = lerp(230, 170, toB);
     const shopOp = f >= pk ? 1 - prog(f, pk, 10) : 1;
@@ -1841,7 +1841,7 @@ const passport: SceneDef = {
         )}
         <TC f={f} a={ca} out={ce} term="Certificate authority (CA)" def="A trusted third party that verifies an identity and issues digital certificates, signing them with its own key." hl={['trusted third party', 'issues digital certificates']} ru="доверенная контора: проверяет и выдаёт" />
         <TC f={f} a={ce} out={pk} term="Digital certificate" def="An electronic passport: binds an identity to its public key, signed by a CA. Standard: X.509." hl={['electronic passport', 'public key', 'X.509']} ru="паспорт открытого ключа" />
-        <TC f={f} a={pk} term="PKI" def="Specifications, systems and tools to create, manage, distribute, use, store and revoke digital certificates." hl={['create', 'store', 'revoke']} ru="вся система сертификатов: выдать, хранить, проверить, отозвать" />
+        <TC f={f} a={pk} term="PKI" def="Systems and tools to create, manage, distribute, use, store and revoke digital certificates." hl={['create', 'store', 'revoke']} ru="вся система сертификатов: выдать, хранить, проверить, отозвать" />
       </>
     );
   },
@@ -1906,14 +1906,14 @@ const hide: SceneDef = {
             ))}
           </div>
         )}
-        {mOp > 0 && <Pic src={L('carnival_mask')} x={670} y={lerp(260, 372, mDrop) + hop(f, fk + 10, 10, 14)} h={90} op={mOp} sc={1 + 0.3 * prog(f, fk + 22, 10)} />}
+        {mOp > 0 && <Pic src={L('carnival_mask')} x={670} y={470 + hop(f, fk + 10, 10, 14)} h={120} op={mOp} sc={pop(f, fk, 220, 11) * (1 + 0.25 * prog(f, fk + 22, 10)) * lerp(1.3, 1, mDrop)} />}
         {f >= fk + 22 && f < fk + 44 && <Burst f={f} at={fk + 22} x={670} y={420} r={90} color={COL.purple} n={9} />}
         {/* right: a secret hidden in a painting */}
         <Clip y={850}>
           {f >= sg && <Pic src={L('donut_painting')} x={1240} y={510 + 200 * (1 - prog(f, sg, 16))} h={280} op={fadeIn(f, sg, 8)} />}
         </Clip>
         {hkIn > 0 && <Pic src={K('hacker')} x={lerp(1530, 1480, prog(f, sg + 10, 16))} y={850} h={200} bottom op={hkIn} rot={f >= sg + 40 ? 4 * Math.sin(((f - sg - 40) / 30) * Math.PI) * clamp01(1 - (f - sg - 40) / 30) : 0} />}
-        {f >= sg + 44 && f < nb + 6 && <BigText f={f} at={sg + 44} x={1480} y={610} text="?" size={60} color={COL.coral} out={nb} />}
+        {f >= sg + 44 && f < nb + 6 && <BigText f={f} at={sg + 44} x={1480} y={598} text="?" size={60} color={COL.coral} out={nb} />}
         {f >= nb + 4 && (
           <>
             <Svg>
@@ -1937,7 +1937,7 @@ const hide: SceneDef = {
         <Eye f={f} x={790} y={698} s={56} sc={pop(f, sm + 4) * (1 + 0.15 * pulse(f, ys, 1, 12))} op={f >= sm + 4 ? 1 : 0} />
         <BigText f={f} at={sm + 8} x={846} y={698} text="!" size={44} color={COL.coral} />
         <Eye f={f} x={1240} y={700} s={56} sc={pop(f, sm + 14) * (1 + 0.15 * pulse(f, ys, 1, 12))} op={f >= sm + 14 ? 1 : 0} closed />
-        <TC f={f} a={ms} out={sg} term="Data masking" def="Replaces sensitive data with realistic fake data in non-production systems: substitution, shuffling, nulling out." hl={['realistic fake', 'non-production']} ru="подмена: выдуманные имена, перемешанные номера" />
+        <TC f={f} a={fk + 10} out={sg} term="Data masking" def="Replaces sensitive data with realistic fake data in non-production systems: substitution, shuffling, nulling out." hl={['realistic fake', 'non-production']} ru="подмена: выдуманные имена, перемешанные номера" />
         <TC f={f} a={sg} term="Steganography" def="Conceals data inside another file — an image, audio or video. The secret attracts no attention." hl={['inside another file', 'attracts no attention']} ru="секрет внутри картинки — его не замечают" />
       </>
     );
@@ -1962,7 +1962,7 @@ const hide: SceneDef = {
 };
 
 /* =================================================================== 13 RECAP: four cards, then the next part (logs and alerts) */
-const RC: P2[] = [[670, 400], [1250, 400], [670, 690], [1250, 690]];
+const RC: P2[] = [[700, 400], [1260, 400], [700, 690], [1260, 690]];
 const RCX: {en: string[]; ru: string}[] = [
   {en: ['Symmetric: 1 key', 'Asymmetric: 2 keys'], ru: 'один общий ключ · пара ключей'},
   {en: ['Public → Confidentiality', 'Private → Authentication'], ru: 'открытым — тайна, личным — подлинность'},
@@ -1986,7 +1986,7 @@ const recap: SceneDef = {
           const bounce = hop(f, got + i * 3, 12, 16);
           const a = r[i];
           return (
-            <div key={i} style={{position: 'absolute', left: x - 280, top: y - 125 + 30 * away + bounce, width: 560, height: 250, transform: `scaleX(${Math.max(0.02, p)})`, opacity: (1 - away) * clamp01(p * 3), background: '#fff', border: `4px solid ${NAVY}`, borderRadius: 22, boxSizing: 'border-box', boxShadow: glow ? `0 0 0 7px ${COL.yellow}, 0 8px 0 rgba(33,41,63,0.10)` : '0 8px 0 rgba(33,41,63,0.10)', fontFamily: FONT}}>
+            <div key={i} style={{position: 'absolute', left: x - 260, top: y - 125 + 30 * away + bounce, width: 520, height: 250, transform: `scaleX(${Math.max(0.02, p)})`, opacity: (1 - away) * clamp01(p * 3), background: '#fff', border: `4px solid ${NAVY}`, borderRadius: 22, boxSizing: 'border-box', boxShadow: glow ? `0 0 0 7px ${COL.yellow}, 0 8px 0 rgba(33,41,63,0.10)` : '0 8px 0 rgba(33,41,63,0.10)', fontFamily: FONT}}>
               <div style={{position: 'absolute', left: 0, top: 0, width: 175, height: 246}}>
                 {i === 0 && <>
                   <Key k="gold" x={88} y={70} h={40} rot={glow ? osc(f, 1.2, 6) : 0} />
@@ -2005,7 +2005,7 @@ const recap: SceneDef = {
                 </>}
                 {i === 3 && <Passport f={f} x={88} y={123} h={90} shop={1} key={1} stamp={prog(f, a + 12, 8)} />}
               </div>
-              <div style={{position: 'absolute', left: 175, top: 0, width: 370, height: 246, display: 'flex', flexDirection: 'column', justifyContent: 'center'}}>
+              <div style={{position: 'absolute', left: 175, top: 0, width: 340, height: 246, display: 'flex', flexDirection: 'column', justifyContent: 'center'}}>
                 {RCX[i].en.map((t, k) => <div key={k} style={{fontSize: 27, fontWeight: 800, color: NAVY, lineHeight: 1.18, whiteSpace: 'nowrap'}}>{t}</div>)}
                 <div style={{height: 8}} />
                 <div style={{fontSize: 21, fontWeight: 600, color: GR, lineHeight: 1.2}}>{RCX[i].ru}</div>
