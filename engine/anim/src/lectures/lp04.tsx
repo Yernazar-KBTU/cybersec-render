@@ -769,6 +769,8 @@ const registry: SceneDef = {
   Stage: ({f}) => {
     const cb = C('b08.cab'), al = C('b08.all'), hv = C('b09.hive'), ky = C('b09.key'), sb = C('b09.sub'), vl = C('b09.val'), hk = C('b10.hklm');
     const gs = C('s02.guess'), ys = C('b11.yes'), ck = C('b11.check');
+    const rgA = wd('b08', 'Registry'), pwA = wd('b10', 'включении') - 8;
+    const blinkB = f >= pwA && f < pwA + 44 ? ((f - pwA) % 16 < 8 ? 1 : 0) : 0;
     const drop = f < cb ? 0 : -100 * (1 - pop(f, cb, 160, 12));
     const thud = f >= cb + 8 && f < cb + 30;
     const chain = 1 - prog(f, hk, 10);
@@ -824,6 +826,7 @@ const registry: SceneDef = {
           const [x2, y2] = [CAB.x, DRW[d]];
           return <Ic key={n} n={n} x={lerp(900, x2, t)} y={lerp(y, y2, t) - 40 * Math.sin(Math.PI * t)} s={130} sc={pop(f, wA[i]) * (1 - 0.6 * t)} op={1 - 0.5 * t} />;
         })}
+        <Chip f={f} a={rgA} out={hv} x={CAB.x} y={290} en="Registry" ru="реестр" />
         {/* hive -> key -> subkey -> value */}
         <Grp op={chain} sc={1 - 0.1 * (1 - chain)} ox={1100} oy={600}>
           {f >= ky && (() => {
@@ -880,6 +883,7 @@ const registry: SceneDef = {
               if (f < a) return null;
               return (
                 <g key={i} transform={`translate(0 ${(1 - prog(f, a, 8)) * 10})`} opacity={fadeIn(f, a, 6)}>
+                  <rect x={810} y={y - 22} width={300} height={44} rx={10} fill={COL.yellow} opacity={0.6 * pulse(f, pwA + 4 + i * 8, 1, 14)} />
                   <rect x={868} y={y - 6} width={150} height={12} rx={5} fill="#D3DBE8" />
                   {!rowChecked(i) && <circle cx={1080} cy={y} r={12} fill={COL.green} stroke={NAVY} strokeWidth={3} />}
                 </g>
@@ -911,8 +915,8 @@ const registry: SceneDef = {
         {/* power icon: the startup list runs at every boot */}
         {f >= hk + 30 && f < ck + 10 && (
           <Svg op={fadeIn(f, hk + 30, 8) * outF(f, ck, 8)}>
-            <g transform="translate(1180 560)" style={{filter: glowF(COL.yellow, blink)}}>
-              <circle r={26} fill={blink ? '#FFF2B8' : '#fff'} stroke={NAVY} strokeWidth={4} />
+            <g transform="translate(1180 560)" style={{filter: glowF(COL.yellow, Math.max(blink, blinkB))}}>
+              <circle r={26} fill={blink || blinkB ? '#FFF2B8' : '#fff'} stroke={NAVY} strokeWidth={4} />
               <path d="M 0 -14 V 0 M -9 -8 A 13 13 0 1 0 9 -8" fill="none" stroke={NAVY} strokeWidth={4} strokeLinecap="round" />
             </g>
           </Svg>
@@ -1148,9 +1152,9 @@ const keys: SceneDef = {
         {f >= fx + 2 && <Im src={K('max')} x={MAXK} y={850} h={270} sc={pop(f, fx + 2, 190, 12)} />}
         {/* term cards */}
         <TC f={f} a={rg} out={sd} term="Administrator" def="Full rights to the whole computer." ru="ключ от всех дверей" hl={['Full rights']} />
-        <TC f={f} a={sd} out={gu} term="Standard user" def="Everyday work without administrative privileges; admin tasks ask for the administrator password." ru="работать можно, менять систему — нельзя" hl={['without administrative privileges', 'administrator password']} />
+        <TC f={f} a={sd} out={gu} term="Standard user" def="Everyday work without admin rights; admin tasks ask for a password." ru="работать можно, менять систему — нельзя" hl={['without admin rights', 'ask for a password']} />
         <TC f={f} a={gu} out={ol} term="Guest" def="No password, very limited rights. Do not enable it." ru="пропуск гостя без пароля" hl={['No password', 'not enable']} />
-        <TC f={f} a={ol} out={fx} term="Rights are inherited" def="A program run while logged on as Administrator gets administrative privileges — malware too." ru="программа получает права того, кто её запустил" hl={['gets administrative privileges']} />
+        <TC f={f} a={ol} out={fx} term="Rights are inherited" def="A program run as Administrator gets administrative privileges — malware too." ru="программа получает права того, кто её запустил" hl={['gets administrative privileges']} />
         <TC f={f} a={fx} term="Log on as a standard user" def="Admin rights give malware access to all files." ru="Ольга теперь Standard user" hl={['access to all files']} />
       </>
     );
@@ -1652,7 +1656,7 @@ const tasks: SceneDef = {
             <div style={{position: 'absolute', left: x, top: 832, transform: `translate(-50%,-50%) scale(${pop(f, lvA[i] + 2)})`, fontFamily: FONT, fontSize: 26, fontWeight: 800, color: NAVY, whiteSpace: 'nowrap'}}>{LVL[i][0]}</div>
           </React.Fragment>
         ) : null))}
-        <TC f={f} a={tm} out={rm} term="Task Manager" def="Shows the software that is running and the general performance; a process can be ended here." ru="диспетчер задач" hl={['running', 'general performance']} />
+        <TC f={f} a={tm} out={rm} term="Task Manager" def="Shows what is running and the general performance; a process can be ended here." ru="диспетчер задач" hl={['running', 'general performance']} />
         <TC f={f} a={rm} out={ev} term="Resource Monitor" def="More detailed resource usage: CPU, memory, disk, network." ru="подробно: кто сколько тратит" hl={['More detailed']} />
         <TC f={f} a={ev} out={lv} term="Event Viewer" def="Logs the history of application, security and system events: what happened and when." ru="журнал событий" hl={['events', 'what happened and when']} />
         <TC f={f} a={lv} term="Event levels" def="Information · Warning · Error · Critical" ru="информация · предупреждение · ошибка · критично" hl={['Information', 'Warning', 'Error', 'Critical']} />
