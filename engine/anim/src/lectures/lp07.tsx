@@ -1030,12 +1030,12 @@ const states: SceneDef = {
     const tx = lerp(900, 1000, drive);
     const shineP = prog(f, vp + 10, 16) * 140 - 20;
     // money bundle path
-    let mP: P2 = [960, 420 + osc(f, 1.3, 6)];
-    let mS = 1, mOp = 1, mFan = 0;
+    let mP: P2 = [960, 450 + osc(f, 1.3, 6)];
+    let mS = 1.7, mOp = 1, mFan = 0;
     const in1 = prog(f, sf + 18, 14);
     if (in1 > 0) {
-      mP = arcPt(in1, 960, 420, 548, 712, 60);
-      mS = lerp(1, 0.7, in1);
+      mP = arcPt(in1, 960, 450, 548, 712, 60);
+      mS = lerp(1.7, 0.7, in1);
       mOp = 1 - prog(f, sf + 28, 4);
     }
     const in2 = prog(f, tk + 26, 14);
@@ -1067,7 +1067,7 @@ const states: SceneDef = {
           {f >= sf && <Pc src={L('safe')} x={SFX} y={SFB + sfDrop} h={SFH} bottom filter={glowF('#FFB547', Math.max(f >= rs ? 0.35 + 0.25 * Math.sin((f - rs) / 8) : 0, glowT(0)) * (f < tk ? 1 : 0.4) + glowT(0) * 0.6)} />}
           {f >= sf && <SafeDoor o={o} />}
           {f >= mo && in2 < 1 && in3 <= 0 && <Money x={mP[0]} y={mP[1]} s={mS * pop(f, mo)} op={mOp} rot={in1 > 0 ? 20 * in1 : osc(f, 2, 3)} />}
-          {f >= mo && f < mo + 20 && <Burst f={f} at={mo + 2} x={960} y={420} r={80} />}
+          {f >= mo && f < mo + 20 && <Burst f={f} at={mo + 2} x={960} y={450} r={120} />}
         </Cam7>
         {/* truck */}
         {f >= tk + 4 && (
@@ -1165,7 +1165,7 @@ const leaks: SceneDef = {
     const offR = soft(f, ex, 120);
     const brd = prog(f, ex + 6, 14);
     const hOp = vis(f, ex + 10, stp + 30, 10);
-    const gRise = soft(f, dl + 8, 130);
+    const gRise = soft(f, dl + 22, 130);
     const curtain = fadeIn(f, dl + 14, 8);
     const hitFlash = Math.max(0, ...[0, 1, 2, 3, 4, 5].map((k) => pulse(f, stp + k * 4 + 12, 1, 10)));
     const itemPos = (k: number): {p: P2; s: number; crum: number} | null => {
@@ -1209,7 +1209,7 @@ const leaks: SceneDef = {
           return it ? <LeakItem key={k} k={k} x={it.p[0]} y={it.p[1] + (f > T[k] + 26 && f < dl ? osc(f, 1.3, 2, k) : 0)} s={it.s} f={f} crum={it.crum} /> : null;
         })}
         {hOp > 0 && <Pc src={K('hacker')} x={1470} y={850 + hop(f, T[5] + 20, 14, 24)} h={280} bottom op={hOp} rot={f >= stp + 20 ? -6 * Math.sin(((f - stp - 20) / 20) * Math.PI) : osc(f, 0.6, 2)} />}
-        {f >= dl + 8 && <Pc src={L('guard_dlp')} x={975} y={850 + (1 - gRise) * 80} h={250} bottom op={clamp01((f - dl - 8) / 6)} />}
+        {f >= dl + 22 && <Pc src={L('guard_dlp')} x={975} y={850 + (1 - gRise) * 80} h={250} bottom op={clamp01((f - dl - 22) / 6)} />}
         <No f={f} a={stp + 16} x={820} y={370} s={72} />
         <Chip f={f} a={ve + 6} out={dl} x={1125} y={470} w={340} en="Data loss vector" ru="путь утечки" g={pulse(f, ve + 20, 2, 12)} gc={COL.red} />
         <Chip f={f} a={dl + 12} x={1000} y={470} w={300} en="DLP" ru="защита от утечек" dot={COL.green} />
@@ -1372,7 +1372,7 @@ const cube: SceneDef = {
         {f >= nev && (
           <Svg>
             <g transform={`rotate(${(f - nev) * 3} 1130 760)`}>
-              <path d={`M 1130 670 A 90 90 0 1 1 ${1130 - 90 * Math.sin(5.4 * prog(f, nev, 14))} ${760 - 90 * Math.cos(5.4 * prog(f, nev, 14))}`} stroke={COL.teal} strokeWidth={8} fill="none" strokeLinecap="round" />
+              <path d={`M 1130 670 A 90 90 0 ${5.4 * prog(f, nev, 14) > Math.PI ? 1 : 0} 1 ${1130 + 90 * Math.sin(5.4 * prog(f, nev, 14))} ${760 - 90 * Math.cos(5.4 * prog(f, nev, 14))}`} stroke={COL.teal} strokeWidth={8} fill="none" strokeLinecap="round" />
               {prog(f, nev, 14) >= 1 && <path d="M 1052 718 L 1046 694 L 1070 700" stroke={COL.teal} strokeWidth={8} fill="none" strokeLinecap="round" strokeLinejoin="round" />}
             </g>
           </Svg>
@@ -1768,10 +1768,10 @@ const assets: SceneDef = {
                 return <Ic key={j} n="doc" x={STN[2] - 50 + j * 50} y={575 - t * 50} s={46} op={(1 - t) * fadeIn(f, use + 10, 6)} />;
               })}
             {f >= end && <Pc src={L('shredder')} x={STN[4]} y={760} h={200} bottom sc={pop(f, end, 170, 12)} rot={f >= end + 40 && f < end + 70 ? osc(f, 0.15, 2) : 0} />}
-            <Chip f={f} a={buy + 4} out={tag} x={STN[0]} y={540} w={260} en="Procurement" ru="купили" size={27} />
-            <Chip f={f} a={tag + 6} out={use} x={STN[1]} y={540} w={260} en="Deployment" ru="выдали в работу" size={27} />
-            <Chip f={f} a={use + 6} out={fix} x={STN[2]} y={540} w={260} en="Utilization" ru="работает" size={27} />
-            <Chip f={f} a={fix + 6} out={end} x={STN[3]} y={540} w={260} en="Maintenance" ru="ремонт" size={27} />
+            <Chip f={f} a={buy + 2} out={tag - 8} x={STN[0]} y={540} w={260} en="Procurement" ru="купили" size={27} />
+            <Chip f={f} a={tag + 2} out={use - 8} x={STN[1]} y={540} w={260} en="Deployment" ru="выдали в работу" size={27} />
+            <Chip f={f} a={use + 2} out={fix - 8} x={STN[2]} y={540} w={260} en="Utilization" ru="работает" size={27} />
+            <Chip f={f} a={fix + 2} out={end - 8} x={STN[3]} y={540} w={260} en="Maintenance" ru="ремонт" size={27} />
             <Chip f={f} a={end + 46} x={1430} y={500} w={240} en="Disposal" ru="стёрли и списали" size={27} />
             <Thought f={f} a={ask + 2} out={cfg} x={1430} y={360} w={230} h={140} tx={1655} ty={470} ring={pulse(f, tr + 10, 2, 12)}>
               <Pc src={PO('l04_5')} x={1400} y={372} h={76} />
@@ -2231,12 +2231,12 @@ const recap: SceneDef = {
     const r = [C('b44.r1'), C('b44.r2'), C('b44.r3'), C('b44.r4')], got = C('s08.got'), nx = C('b45.next');
     const away = prog(f, nx, 16);
     const cur = r.reduce((k, a, i) => (f >= a ? i : k), -1);
-    const fence = prog(f, nx + 14, 20);
+    const fence = prog(f, nx + 22, 20);
     return (
       <>
         <TC f={f} a={r[0] - 10} out={nx} term="Remember" ru="запомни главное" small />
         {away < 1 && r.map((a, i) => <RCard key={i} i={i} f={f} a={a} glow={i === cur && f < got} bounce={hop(f, got + i * 3, 12, 16)} away={away} />)}
-        {f >= nx + 8 && <Pc src={K('factory')} x={960} y={840 + (1 - soft(f, nx + 8, 120)) * 60} h={280} bottom op={fadeIn(f, nx + 8, 8)} />}
+        {f >= nx + 18 && <Pc src={K('factory')} x={1010} y={840 + (1 - soft(f, nx + 18, 120)) * 60} h={320} bottom op={fadeIn(f, nx + 18, 8)} />}
         {fence > 0 && (
           <Svg>
             {[0, 1, 2, 3, 4, 5].map((k) => {
@@ -2246,8 +2246,8 @@ const recap: SceneDef = {
             {fence > 0.5 && <rect x={600} y={790} width={240 * clamp01(fence * 2 - 1)} height={12} rx={5} fill="#E9D8B6" stroke={NAVY} strokeWidth={3} />}
           </Svg>
         )}
-        {f >= nx + 24 && (
-          <div style={{position: 'absolute', left: 1200, top: 590, width: 100, height: 100, transform: `scale(${pop(f, nx + 24)}) rotateY(${osc(f, 2.5, 35)}deg)`}}>
+        {f >= nx + 30 && (
+          <div style={{position: 'absolute', left: 1240, top: 590, width: 100, height: 100, transform: `scale(${pop(f, nx + 30)}) rotateY(${osc(f, 2.5, 35)}deg)`}}>
             <Ic n="card" x={50} y={50} s={100} />
           </div>
         )}
