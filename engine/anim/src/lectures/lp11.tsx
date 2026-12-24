@@ -614,7 +614,7 @@ const symmetric: SceneDef = {
 };
 
 /* =================================================================== 3 PAIR: the shop's key pair; what one key locks, only the other opens */
-const C3 = {cx: 520, bx: 780, bh: 150, hx: 1075, sx: 1420, sh: 240, ring: [1420, 440] as P2};
+const C3 = {cx: 520, bx: 780, bh: 150, hx: 1100, sx: 1420, sh: 240, ring: [1420, 440] as P2};
 const SHW: P2 = [1305 + 0.37 * 231, 610 + 0.68 * 240]; // shop window
 /** one mini demo row: key A locks the padlock, key B opens it */
 function Demo({f, x, y, a, b, k1, k2, s = 40}: {f: number; x: number; y: number; a: number; b: number; k1: KK; k2: KK; s?: number}) {
@@ -670,7 +670,7 @@ const pair: SceneDef = {
     const bump = f >= tr && f < tr + 14 ? shake(f, tr, 14, 8) : 0;
     // red key: shop window -> keyhole -> turn -> back
     const r1 = prog(f, rd + 6, 18), r1b = prog(f, rd + 40, 14);
-    const [rkx, rky] = r1b > 0 ? arcPt(r1b, kh[0], kh[1], SHW[0], SHW[1], 210) : arcPt(r1, SHW[0], SHW[1], kh[0], kh[1], 210);
+    const [rkx, rky] = r1b > 0 ? arcPt(r1b, kh[0], kh[1], SHW[0], SHW[1], 300) : arcPt(r1, SHW[0], SHW[1], kh[0], kh[1], 300);
     const rkr = 90 * prog(f, rd + 26, 6) * (1 - prog(f, rd + 36, 4));
     const winGlow = f >= pv + 16 ? 0.35 + 0.35 * Math.sin(f / 8) ** 2 : 0;
     // banner -> F1 flip
@@ -881,7 +881,7 @@ const reverse: SceneDef = {
 
 /* =================================================================== 5 PAINT: Diffie-Hellman — mixing paint while the hacker watches */
 const PY = '#FFD84D', POR = '#FF9A3C', PGN = '#5CC46E', PBR = '#8A5A35', POL = '#7E7A3C';
-const C5 = {sx: 530, jl: 730, jr: 1240, hx: 975, mx: 1450};
+const C5 = {sx: 522, jl: 700, jr: 1240, hx: 970, mx: 1450};
 function BrownKey({x, y, s = 70, sc = 1, spin = 0, glow = 0, op = 1}: {x: number; y: number; s?: number; sc?: number; spin?: number; glow?: number; op?: number}) {
   if (op <= 0 || sc <= 0.001) return null;
   const k = s / 70;
@@ -942,7 +942,7 @@ const paint: SceneDef = {
     const beamOp = f >= ea + 10 ? 0.2 * fadeIn(f, ea + 10, 10) * (1 - prog(f, br, 10)) : 0;
     return (
       <>
-        {f >= ea && <Pic src={PO('l14_1')} x={C5.sx} y={850} h={220} bottom op={fadeIn(f, ea, 10)} />}
+        {f >= ea && <Pic src={PO('l14_1')} x={C5.sx} y={850} h={190} bottom op={fadeIn(f, ea, 10)} />}
         {f >= ea && <Pic src={K('max')} x={C5.mx} y={850} h={240} bottom op={fadeIn(f, ea, 10)} />}
         <Clip y={850}>
           {f >= ea + 4 && <Pic src={K('hacker')} x={C5.hx} y={850 + 200 * (1 - prog(f, ea + 4, 14))} h={200} bottom rot={f >= no && f < no + 40 ? 4 * Math.sin(((f - no) / 10) * Math.PI) : 0} />}
@@ -1177,7 +1177,7 @@ const grinder: SceneDef = {
 };
 
 /* =================================================================== 7 HMAC: a hash rides on a cable; the hacker re-hashes; a secret key stops him */
-const C7 = {ox: 475, og: 620, bk: 1420, bg: 1195, hx: 915, pg: 1020, cy: 470, c0: 600, cm: 915, c1: 1130, ta: [1040, 385] as P2, tb: [1260, 385] as P2};
+const C7 = {ox: 475, og: 620, bk: 1420, bg: 1195, hx: 915, pg: 1020, cy: 470, c0: 600, cm: 915, c1: 1130, ta: [990, 385] as P2, tb: [1300, 385] as P2};
 type Run = {c: number; y: number; amt: string; red: boolean; tag: 0 | 1 | 2; tagOp: number; op: number};
 const hmac: SceneDef = {
   id: 'hmac',
@@ -1214,8 +1214,8 @@ const hmac: SceneDef = {
       return (
         <>
           {f < a + 12 && <Doc x={bg.fun[0]} y={lerp(560, bg.fun[1], prog(f, a, 10, (x) => x * x))} w={70} h={90} amt="" ghost sc={0.8} op={1 - prog(f, a + 8, 3)} />}
-          <HTag x={ax} y={ay} code={codeA} w={130} h={40} gold={goldA} op={op} />
-          {f >= a + 14 && <HTag x={bx} y={by2} code={codeB} w={130} h={40} gold={goldB} sc={lerp(0.4, 1, tB)} op={op} />}
+          <HTag x={ax} y={ay} code={codeA} w={170} h={50} gold={goldA} sc={lerp(0.76, 1, tA)} op={op} />
+          {f >= a + 14 && <HTag x={bx} y={by2} code={codeB} w={170} h={50} gold={goldB} sc={lerp(0.4, 1, tB)} op={op} />}
           {f >= a + 32 && <BigText f={f} at={a + 32} x={1150} y={385} text={eq ? '=' : '≠'} size={56} color={eq ? COL.green : COL.red} out={out} />}
         </>
       );
@@ -1962,7 +1962,7 @@ const hide: SceneDef = {
 };
 
 /* =================================================================== 13 RECAP: four cards, then the next part (logs and alerts) */
-const RC: P2[] = [[700, 400], [1260, 400], [700, 690], [1260, 690]];
+const RC: P2[] = [[695, 400], [1265, 400], [695, 690], [1265, 690]];
 const RCX: {en: string[]; ru: string}[] = [
   {en: ['Symmetric: 1 key', 'Asymmetric: 2 keys'], ru: 'один общий ключ · пара ключей'},
   {en: ['Public → Confidentiality', 'Private → Authentication'], ru: 'открытым — тайна, личным — подлинность'},
@@ -1986,7 +1986,7 @@ const recap: SceneDef = {
           const bounce = hop(f, got + i * 3, 12, 16);
           const a = r[i];
           return (
-            <div key={i} style={{position: 'absolute', left: x - 260, top: y - 125 + 30 * away + bounce, width: 520, height: 250, transform: `scaleX(${Math.max(0.02, p)})`, opacity: (1 - away) * clamp01(p * 3), background: '#fff', border: `4px solid ${NAVY}`, borderRadius: 22, boxSizing: 'border-box', boxShadow: glow ? `0 0 0 7px ${COL.yellow}, 0 8px 0 rgba(33,41,63,0.10)` : '0 8px 0 rgba(33,41,63,0.10)', fontFamily: FONT}}>
+            <div key={i} style={{position: 'absolute', left: x - 270, top: y - 125 + 30 * away + bounce, width: 540, height: 250, transform: `scaleX(${Math.max(0.02, p)})`, opacity: (1 - away) * clamp01(p * 3), background: '#fff', border: `4px solid ${NAVY}`, borderRadius: 22, boxSizing: 'border-box', boxShadow: glow ? `0 0 0 7px ${COL.yellow}, 0 8px 0 rgba(33,41,63,0.10)` : '0 8px 0 rgba(33,41,63,0.10)', fontFamily: FONT}}>
               <div style={{position: 'absolute', left: 0, top: 0, width: 175, height: 246}}>
                 {i === 0 && <>
                   <Key k="gold" x={88} y={70} h={40} rot={glow ? osc(f, 1.2, 6) : 0} />
@@ -2005,7 +2005,7 @@ const recap: SceneDef = {
                 </>}
                 {i === 3 && <Passport f={f} x={88} y={123} h={90} shop={1} key={1} stamp={prog(f, a + 12, 8)} />}
               </div>
-              <div style={{position: 'absolute', left: 175, top: 0, width: 340, height: 246, display: 'flex', flexDirection: 'column', justifyContent: 'center'}}>
+              <div style={{position: 'absolute', left: 175, top: 0, width: 365, height: 246, display: 'flex', flexDirection: 'column', justifyContent: 'center'}}>
                 {RCX[i].en.map((t, k) => <div key={k} style={{fontSize: 27, fontWeight: 800, color: NAVY, lineHeight: 1.18, whiteSpace: 'nowrap'}}>{t}</div>)}
                 <div style={{height: 8}} />
                 <div style={{fontSize: 21, fontWeight: 600, color: GR, lineHeight: 1.2}}>{RCX[i].ru}</div>
