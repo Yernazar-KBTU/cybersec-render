@@ -414,10 +414,10 @@ const borderless: SceneDef = {
           <Svg>
             <Waves x={cbx.x0 + 30} y={cbx.y0 - 4} ang={-120} f={f} op={radio} col={COL.teal} />
             {f >= by + 6 && <PersonB x={PHN[0]} y={PHN[1] + 8} sc={pop(f, by + 6)} />}
-            {f >= dr && devs.map((d, i) => {
+            {f >= dr && f < bo + 18 && devs.map((d, i) => {
               const a = dr + 4 * i;
               if (f < a) return null;
-              return <DoorB key={i} x={d.x1 - 8} y={d.y0 + 12} sc={pop(f, a)} open={prog(f, a + 10, 10)} />;
+              return <DoorB key={i} x={d.x1 - 8} y={d.y0 + 12} sc={pop(f, a) * (1 - prog(f, bo + 4, 12))} open={prog(f, a + 10, 10)} />;
             })}
             {f >= bo && [...devs, {x0: 1136, x1: 1264, y0: 525, y1: 675}].map((d, i) => {
               const a = bo + 4 + 3 * i;
@@ -529,29 +529,43 @@ const detect: SceneDef = {
   Stage: ({f}) => {
     const q = C('b08.q'), pol = C('b08.police'), pst = C('b09.posters'), sig = C('b09.sig'), sk = C('b10.sketch'), heu = C('b10.heur'), wa = C('b11.watch'), beh = C('b11.behav'), lk = C('b11.lock'), cg = C('b11.caught');
     const tc0 = Math.max(q, scene('detect').startF + 64);
-    const bh = 220, bx = 600, by = 445;
+    const bh = 220, bx = 600, by = 430, MH = 185;
     const bDy = f < pst + 12 ? fall2(f, pst, 12, 90) : hop(f, pst + 12, 10, 12);
-    const panel = soft(f, pol, 120);
     const mrX = lerp(720, 600, prog(f, sig, 30, (x) => x)), mrDy = stepY(f, sig, 30);
     const caught1 = prog(f, sig + 40, 10);
     const mmA = sk + 15;
-    const mmX = lerp(1085, 965, prog(f, mmA, 30, (x) => x)), mmDy = stepY(f, mmA, 30);
+    const mmX = lerp(1080, 950, prog(f, mmA, 30, (x) => x)), mmDy = stepY(f, mmA, 30);
     const ringK = f >= mmA + 30 ? 0.35 + 0.65 * Math.abs(Math.sin(((f - mmA - 30) / 18) * Math.PI)) * (1 - prog(f, wa, 10)) : 0;
-    const fsX = lerp(1130, 1170, prog(f, wa + 4, 24, (x) => x)), fsDy = stepY(f, wa + 4, 24) + hop(f, cg, 14, 20);
+    const fsX = lerp(1135, 1160, prog(f, wa + 4, 24, (x) => x)), fsDy = stepY(f, wa + 4, 24) + hop(f, cg, 14, 20);
     const beam = vis(f, wa + 10, 1e9, 10);
     const sirenK = f >= cg ? 0.5 + 0.5 * Math.abs(Math.sin(((f - cg) / 10) * Math.PI)) : 0;
-    const mg = lin(f, q, 70);
     const p1 = posterBox(bx, by + bDy, bh, 0);
+    // intro: the antivirus checks every file in real time, as it is used
+    const intro = vis(f, q, pol + 8, 10);
+    const files: React.ReactNode[] = [];
+    if (intro > 0) for (let s0 = q, i = 0; s0 <= f; s0 += 16, i++) {
+      const x = 470 + (f - s0) * 5.2;
+      if (x > 930) continue;
+      const ok = x > 790;
+      files.push(
+        <g key={i} opacity={Math.min(clamp01((x - 470) / 30), 1 - clamp01((x - 900) / 30))}>
+          <DocI x={x} y={572} w={56} h={70} ln={[COL.blue, COL.teal, COL.purple, COL.coral][i % 4]} />
+          {ok && <g transform={`translate(${x + 22} 598) scale(${clamp01((x - 790) / 14)})`}><circle r={13} fill={COL.green} stroke={NAVY} strokeWidth={3} /><path d="M -6 0 L -2 5 L 7 -5" stroke="#fff" strokeWidth={3.5} fill="none" strokeLinecap="round" strokeLinejoin="round" /></g>}
+        </g>,
+      );
+    }
     return (
       <>
-        {/* magnifier sweep over the empty stage */}
-        {f >= q && f < q + 78 && <Svg op={Math.min(fadeIn(f, q, 8), outF(f, q + 68, 10))}><Mag x={lerp(520, 1380, mg)} y={470 + 26 * Math.sin(mg * Math.PI * 2)} r={46} rot={-10} /></Svg>}
-        {/* the station wall */}
-        {f >= pol && (
-          <Svg op={panel} style={{transform: `translateY(${60 * (1 - panel)}px)`}}>
-            <rect x={400} y={318} width={695} height={262} rx={20} fill="#F3DFC1" stroke={NAVY} strokeWidth={4} />
-            <rect x={400} y={318} width={695} height={20} rx={10} fill="#E2C49C" stroke={NAVY} strokeWidth={3} />
-          </Svg>
+        {intro > 0 && (
+          <Grp op={intro}>
+            <Im src={L('laptop')} x={1060} y={600} h={240} sx={pop(f, q)} sy={pop(f, q)} />
+            <Svg>
+              <rect x={460} y={640} width={480} height={14} rx={7} fill="#C9D2E3" stroke={NAVY} strokeWidth={3.5} />
+              {files}
+              <Mag x={760 + 6 * osc(f, 0.7)} y={540 + 5 * osc(f, 0.9)} r={44} rot={-12} />
+            </Svg>
+            <Cp x={700} y={700} en="Real-time protection" ru="проверка прямо во время работы" op={fadeIn(f, q + 20, 10)} />
+          </Grp>
         )}
         {f >= pst && <Im src={BRD} x={bx} y={by + bDy} h={bh} op={fadeIn(f, pst, 4)} />}
         {f >= pst && (
@@ -564,35 +578,35 @@ const detect: SceneDef = {
               if (k < 0.02) return null;
               return <rect key={i} x={cx - w / 2 - 6} y={cy - h / 2 - 6} width={w + 12} height={h + 12} rx={8} fill="none" stroke={r > g ? COL.red : COL.yellow} strokeWidth={6} opacity={k} />;
             })}
-            {f >= sig + 30 && <line x1={p1[0]} y1={p1[1] + p1[3] / 2 + 6} x2={mrX - 15} y2={698} stroke={COL.red} strokeWidth={5} strokeDasharray="12 9" strokeDashoffset={-f * 1.2} opacity={vis(f, sig + 30, sk, 8)} />}
+            {f >= sig + 30 && <line x1={p1[0]} y1={p1[1] + p1[3] / 2 + 6} x2={mrX - 20} y2={850 - MH + 12} stroke={COL.red} strokeWidth={5} strokeDasharray="12 9" strokeDashoffset={-f * 1.2} opacity={vis(f, sig + 30, sk, 8)} />}
           </Svg>
         )}
-        {f >= sig && <Im src={L('mon_red')} x={mrX} y={850 + mrDy} bottom h={160} op={fadeIn(f, sig, 6)} filter={caught1 > 0 ? `grayscale(${caught1}) brightness(${1 + 0.15 * caught1})` : undefined} />}
-        <Check f={f} at={sig + 40} x={700} y={625} size={70} />
+        {f >= sig && <Im src={L('mon_red')} x={mrX} y={850 + mrDy} bottom h={MH} op={fadeIn(f, sig, 6)} filter={caught1 > 0 ? `grayscale(${caught1}) brightness(${1 + 0.15 * caught1})` : undefined} />}
+        <Check f={f} at={sig + 40} x={722} y={605} size={70} />
         {/* column 2: the description */}
-        {f >= sk && <Svg><g transform={`translate(965 445) scale(${pop(f, sk, 200, 12)}) translate(-965 -445)`}><Sheet x={965} y={445} ring={ringK} /></g></Svg>}
-        {f >= mmA && <Im src={L('mon_masked')} x={mmX} y={850 + mmDy} bottom h={160} op={fadeIn(f, mmA, 6)} />}
+        {f >= sk && <Svg><g transform={`translate(965 438) scale(${pop(f, sk, 200, 12)}) translate(-965 -438)`}><Sheet x={965} y={438} ring={ringK} /></g></Svg>}
+        {f >= mmA && <Im src={L('mon_masked')} x={mmX} y={850 + mmDy} bottom h={MH} op={fadeIn(f, mmA, 6)} />}
         {ringK > 0.02 && (
           <Svg op={ringK}>
             <g fill="none" stroke={COL.yellow} strokeWidth={6}>
-              <ellipse cx={mmX + 2} cy={727} rx={44} ry={20} />
-              <circle cx={mmX - 58} cy={770} r={24} />
-              <circle cx={mmX - 26} cy={778} r={22} />
+              <ellipse cx={mmX + 2} cy={708} rx={50} ry={23} />
+              <circle cx={mmX - 67} cy={757} r={27} />
+              <circle cx={mmX - 30} cy={767} r={25} />
             </g>
           </Svg>
         )}
-        <Check f={f} at={mmA + 60} x={1065} y={627} size={70} />
+        <Check f={f} at={mmA + 60} x={1082} y={610} size={70} />
         {/* column 3: behaviour */}
         {f >= wa && <Svg><g transform={`translate(1260 445) scale(${pop(f, wa, 200, 12)}) translate(-1260 -445)`}><Shelf x={1260} y={445} f={f} locks={f >= lk ? 6 : 0} la={lk} /></g></Svg>}
         {beam > 0 && (
           <Svg op={beam * (0.55 + 0.1 * osc(f, 0.5))}>
-            <path d={`M 1334 716 L ${fsX + 40} ${742} L ${fsX + 40} ${828} Z`} fill="#FFE58A" opacity={0.55} />
+            <path d={`M 1322 708 L ${fsX + 50} ${738} L ${fsX + 50} ${832} Z`} fill="#FFE58A" opacity={0.55} />
           </Svg>
         )}
-        {f >= wa + 4 && <Im src={L('file_sneak')} x={fsX + (f >= lk && f < cg ? osc(f, 0.25, 3) : 0)} y={850 + fsDy} bottom h={140} op={fadeIn(f, wa + 4, 6)} filter={f >= cg ? glowF(COL.red, 0.7 + 0.3 * pulse(f, cg, 3, 10)) : undefined} />}
-        {f >= pol && <Im src={L('police_officer')} x={1421} y={850 + osc(f, 1.3, 2)} bottom h={200} sx={pop(f, pol)} sy={pop(f, pol)} />}
+        {f >= wa + 4 && <Im src={L('file_sneak')} x={fsX + (f >= lk && f < cg ? osc(f, 0.25, 3) : 0)} y={850 + fsDy} bottom h={160} op={fadeIn(f, wa + 4, 6)} filter={f >= cg ? glowF(COL.red, 0.7 + 0.3 * pulse(f, cg, 3, 10)) : undefined} />}
+        {f >= pol && <Im src={L('police_officer')} x={1421} y={850 + osc(f, 1.3, 2)} bottom h={220} sx={pop(f, pol)} sy={pop(f, pol)} />}
         {f >= cg && <Im src={PO('l12_9')} x={1465} y={450} h={90} sx={pop(f, cg)} sy={pop(f, cg)} filter={glowF(COL.red, sirenK)} />}
-        {f >= cg && f < cg + 18 && <Burst f={f} at={cg} x={1170} y={770} r={70} color={COL.red} />}
+        {f >= cg && f < cg + 18 && <Burst f={f} at={cg} x={1160} y={770} r={70} color={COL.red} />}
         <Chip f={f} a={sig} x={600} y={262} w={330} en="Signature-based" ru="фото известных" dot={COL.red} g={pulse(f, sig + 30, 2, 14)} gc={COL.red} />
         <Chip f={f} a={heu} x={965} y={262} w={320} en="Heuristics-based" ru="общие черты" dot={COL.yellow} />
         <Chip f={f} a={beh} x={1330} y={262} w={300} en="Behavior-based" ru="поведение" dot={COL.teal} g={pulse(f, cg, 2, 14)} gc={COL.teal} />
@@ -606,9 +620,9 @@ const detect: SceneDef = {
   bot: (f) => {
     const q = C('b08.q'), pst = C('b09.posters'), sig = C('b09.sig'), sk = C('b10.sketch'), heu = C('b10.heur'), wa = C('b11.watch'), lk = C('b11.lock'), cg = C('b11.caught');
     return B({
-      pose: ps(f, [[0, 'explain'], [pst, 'point'], [sig + 40, 'explain'], [sk, 'point'], [heu, 'explain'], [wa, 'point'], [lk, 'explain'], [cg, 'cheer']]),
+      pose: ps(f, [[0, 'explain'], [q + 30, 'point'], [pst - 40, 'explain'], [pst, 'point'], [sig + 40, 'explain'], [sk, 'point'], [heu, 'explain'], [wa, 'point'], [lk, 'explain'], [cg, 'cheer']]),
       emo: em(f, [[0, 'neutral'], [lk, 'worried'], [cg, 'happy']]),
-      gaze: gz(f, [[0, STU_EYE()], [q + 20, [900, 470]], [pst, [600, 445]], [sig, [620, 760]], [sk, [965, 445]], [heu, [965, 760]], [wa, [1300, 450]], [lk, [1260, 445]], [cg, [1170, 760]]]),
+      gaze: gz(f, [[0, STU_EYE()], [q + 20, [780, 560]], [pst, [600, 430]], [sig, [620, 760]], [sk, [965, 438]], [heu, [950, 760]], [wa, [1260, 450]], [lk, [1260, 445]], [cg, [1160, 760]]]),
     });
   },
   stu: (f) => {
@@ -616,7 +630,7 @@ const detect: SceneDef = {
     return S({
       pose: ps(f, [[0, 'idle'], [q, 'think'], [sig, 'idle'], [sk, 'idle'], [lk, 'panic'], [cg, 'thumb']]),
       emo: em(f, [[0, 'neutral'], [q, 'think'], [sig, 'surprised'], [sk, 'neutral'], [lk, 'worried'], [cg, 'happy']]),
-      gaze: gz(f, [[0, BOT_EYE()], [sig, [620, 760]], [sk, [965, 445]], [wa, [1170, 760]], [lk, [1260, 445]], [cg, [1170, 760]]]),
+      gaze: gz(f, [[0, BOT_EYE()], [q + 30, [900, 580]], [sig, [620, 760]], [sk, [965, 438]], [wa, [1160, 760]], [lk, [1260, 445]], [cg, [1160, 760]]]),
       jump: hop(f, cg + 4, 14, 26),
     });
   },
@@ -655,17 +669,17 @@ const evade: SceneDef = {
   Stage: ({f}) => {
     const st = scene('evade').startF;
     const gs = C('s02.guess'), zr = C('b12.zero'), ch = C('b13.cham'), nm = C('b13.nomatch'), gh = C('b14.ghost'), me = C('b14.mem'), pw = C('b14.ps'), gn = C('b14.gone');
-    const bh = 220;
+    const bh = 280;
     const shrink = prog(f, ch, 12);
     const bsc = pop(f, st + 4, 160, 13) * (1 - shrink);
-    const bx = lerp(960, 520, shrink), by = lerp(470, 520, shrink);
+    const bx = lerp(960, 520, shrink), by = lerp(445, 520, shrink);
     const wig = f >= zr + 46 && f < zr + 70 ? Math.sin(((f - zr - 46) / 12) * 2 * Math.PI) * 2.2 : 0;
     const fl = f >= gs && f < gs + 10 ? Math.sin(((f - gs) / 10) * Math.PI) * 0.8 : 0;
     // silhouette (an unknown, new monster)
     const sx = lerp(1400, 620, lin(f, zr, 104)), sOp = Math.min(fadeIn(f, zr, 6), outF(f, zr + 104, 8));
     // phase B
     const chA = ch + 10;
-    const chX = lerp(760, 810, prog(f, chA, 22, (x) => x));
+    const chX = lerp(785, 830, prog(f, chA, 22, (x) => x));
     const hue = f < nm ? ((f - chA) * 6) % 360 : 260;
     const chW = wOf(CHAM, 140);
     const pfShake = shk(f, nm + 4, 16, 6);
@@ -681,10 +695,10 @@ const evade: SceneDef = {
       <>
         {/* phase A: the board + the student's photos */}
         {bsc > 0.001 && (
-          <Grp ox={bx} oy={by} rot={wig} sc={bsc} dx={bx - 960} dy={by - 470}>
-            <Im src={BRD} x={960} y={470} h={bh} filter={fl > 0 ? `brightness(${1 + fl * 0.8})` : undefined} />
+          <Grp ox={960} oy={445} rot={wig} sc={bsc} dx={bx - 960} dy={by - 445}>
+            <Im src={BRD} x={960} y={445} h={bh} filter={fl > 0 ? `brightness(${1 + fl * 0.8})` : undefined} />
             <Svg>
-              {[[1140, 392, -6], [1142, 548, 5]].map(([px, py, rot], i) => {
+              {[[1184, 360, -6], [1186, 532, 5]].map(([px, py, rot], i) => {
                 const a = gs + 8 + 6 * i;
                 if (f < a) return null;
                 const t = prog(f, a, 14);
@@ -721,12 +735,12 @@ const evade: SceneDef = {
         )}
         {f >= chA && (
           <Svg op={fadeIn(f, chA, 6)}>
-            <rect x={695} y={607} width={230} height={16} rx={8} fill="#9A6B45" stroke={NAVY} strokeWidth={3.5} />
-            <path d="M 900 607 C 905 590 925 588 930 596 C 922 600 912 604 900 607 Z" fill={COL.green} stroke={NAVY} strokeWidth={2.5} />
+            <rect x={715} y={607} width={230} height={16} rx={8} fill="#9A6B45" stroke={NAVY} strokeWidth={3.5} />
+            <path d="M 735 607 C 730 590 712 588 706 596 C 714 600 724 604 735 607 Z" fill={COL.green} stroke={NAVY} strokeWidth={2.5} />
           </Svg>
         )}
-        {f >= chA && <Im src={CHAM} x={chX} y={610 + stepY(f, chA, 22, 4)} bottom h={140} op={fadeIn(f, chA, 6)} filter={`hue-rotate(${hue}deg) saturate(1.2)`} />}
-        <BigText f={f} at={nm + 2} x={655} y={522} text="≠" size={90} color={COL.red} />
+        {f >= chA && <Im src={CHAM} x={chX} y={610 + stepY(f, chA, 22, 4)} bottom h={120} op={fadeIn(f, chA, 6)} filter={`hue-rotate(${hue}deg) saturate(1.2)`} />}
+        <BigText f={f} at={nm + 2} x={663} y={522} text="≠" size={90} color={COL.red} />
         {/* fileless: a ghost in memory */}
         {f >= gh && <Svg op={fadeIn(f, gh, 8)}>
           <g transform={`translate(1470 712) scale(${pop(f, gh + 6)})`}>
@@ -737,10 +751,10 @@ const evade: SceneDef = {
         {f >= me - 4 && <Svg op={fadeIn(f, me - 4, 8)}><Ram x={1150} y={ramY} lit={lit} /></Svg>}
         {ghOp > 0 && <Im src={PO('l15_8')} x={1120} y={ghY} h={170} op={ghOp} filter={glowF(COL.blue, ghGlow)} />}
         {f >= pw && <Svg><PSWin x={1420} y={470} n={nLines} sc={pop(f, pw)} /></Svg>}
-        <Nt x={1400} y={600} en="Python · Bash · VBA" ru="и скрипты бывают вредными" op={fadeIn(f, pw + 30, 8)} sc={pop(f, pw + 30)} />
+        <Nt x={1400} y={610} en="Python · Bash · VBA" ru="и скрипты бывают вредными" op={fadeIn(f, pw + 30, 8)} sc={pop(f, pw + 30)} />
         {f >= gn + 4 && <Svg op={Math.min(fadeIn(f, gn + 4, 8), outF(f, gn + 50, 10))}><Mag x={mgX} y={690} r={38} rot={-8} /></Svg>}
-        <Chip f={f} a={ch} x={680} y={300} w={320} en="Polymorphic malware" ru="меняет облик" dot={COL.green} />
-        <Chip f={f} a={gh} x={1270} y={300} w={300} en="Fileless malware" ru="без файла" dot={COL.purple} />
+        <Chip f={f} a={ch} x={680} y={300} w={400} en="Polymorphic malware" ru="меняет облик" dot={COL.green} />
+        <Chip f={f} a={gh} x={1270} y={300} w={350} en="Fileless malware" ru="без файла" dot={COL.purple} />
         <TC f={f} a={zr} out={ch - 6} term="Zero-day threats" def="Signatures are not effective against new, or zero-day, threats." hl={['not effective']} ru="новых угроз на доске ещё нет" />
         <TC f={f} a={ch} out={gh - 6} term="Polymorphic malware" def="Changes frequently — just enough to evade signature-based detection." hl={['evade signature-based detection']} ru="меняет облик, и фото уже не совпадает" />
         <TC f={f} a={gh} term="Fileless malware" def="Does not rely on files: goes straight into memory, uses scripting such as PowerShell; hard to detect." hl={['straight into memory', 'PowerShell']} ru="без файла: живёт в памяти, его трудно найти" />
@@ -785,7 +799,7 @@ const sandbox: SceneDef = {
     const pa = bx + 6;
     const pt = prog(f, pa, 18);
     const [px, py] = f < pa ? [1000, 850] : arcPt(pt, 1000, 850, wcx, wcy + 0.32 * wh + 45 * 0, 170);
-    const ph = lerp(130, Math.min(90, wh * 0.55), pt);
+    const ph = lerp(160, Math.min(90, wh * 0.55), pt);
     const pRot = f < pa ? 3 * Math.sin(f * 0.45) * (f >= cu && f < no ? 1.8 : 1) : 2 * Math.sin(f * 0.5) * (f < wa ? 1 : 0);
     const tick = f >= cu && f < no ? 1 + 0.06 * Math.abs(Math.sin((f - cu) * 0.5)) : 1;
     const gbDy = fall2(f, bx, 14, 100);
@@ -793,7 +807,7 @@ const sandbox: SceneDef = {
     const bang = [wa + 20, wa + 32];
     const gShake = shk(f, land, 12, 6) + shk(f, bang[0], 8, 4) + shk(f, bang[1], 8, 4);
     const lid = prog(f, wa, 10);
-    const monY = wcy + 0.32 * wh - lerp(0, 0.55 * wh, prog(f, wa + 6, 10)) + hop(f, bang[0] - 4, 8, 10) + hop(f, bang[1] - 4, 8, 10);
+    const monY = wcy + 0.32 * wh - lerp(0, 0.25 * wh, prog(f, wa + 6, 10)) + hop(f, bang[0] - 4, 8, 8) + hop(f, bang[1] - 4, 8, 8);
     const camK: [number, number][] = [[wa, 1.05], [po, 1]];
     const mx = lerp(1460, 1400, prog(f, bx + 4, 24, (x) => x));
     const posterT = prog(f, po, 22);
@@ -819,7 +833,7 @@ const sandbox: SceneDef = {
               </g>
             </Svg>
           )}
-          {f >= wa + 6 && <Im src={L('mon_red')} x={wcx + gShake} y={monY} bottom h={Math.min(90, wh * 0.6)} sx={pop(f, wa + 6)} sy={pop(f, wa + 6)} />}
+          {f >= wa + 6 && <Im src={L('mon_red')} x={wcx + gShake} y={monY} bottom h={wh * 0.5} sx={pop(f, wa + 6)} sy={pop(f, wa + 6)} />}
           {f >= bx && (
             <Grp dx={gShake} dy={gbDy}>
               <div style={{position: 'absolute', left: W.x0 + 4, top: W.y0 + 4, width: W.x1 - W.x0 - 8, height: W.y1 - W.y0 - 8, background: 'rgba(170,215,245,0.22)', borderRadius: 10, overflow: 'hidden'}}>
@@ -1010,7 +1024,7 @@ const host: SceneDef = {
           {nbRing > 0 && <Svg op={nbRing}><circle cx={GUARD_NB[0]} cy={GUARD_NB[1]} r={34 + 4 * osc(f, 0.6)} fill="none" stroke={COL.yellow} strokeWidth={6} /></Svg>}
           {f >= nt + 10 && f < ed && (
             <Svg op={Math.min(fadeIn(f, nt + 10, 10), outF(f, ed - 8, 8))}>
-              {icX.map((x, i) => <line key={i} x1={GUARD_NB[0] + 30} y1={GUARD_NB[1] - 18} x2={x - 6} y2={icY + 30} stroke={COL.yellow} strokeWidth={4} strokeDasharray="3 9" strokeLinecap="round" strokeDashoffset={-f} opacity={0.4 + 0.6 * blink(i)} />)}
+              {icX.map((x, i) => <line key={i} x1={GUARD_NB[0] + 30} y1={GUARD_NB[1] - 18} x2={x - 6} y2={icY + 30} stroke="#E8A400" strokeWidth={6} strokeDasharray="2 12" strokeLinecap="round" strokeDashoffset={-f} opacity={0.4 + 0.6 * blink(i)} />)}
             </Svg>
           )}
           {siren > 0 && <Im src={PO('l12_9')} x={1250} y={410} h={90} op={siren} sx={pop(f, al)} sy={pop(f, al)} filter={glowF(COL.red, 0.5 + 0.5 * Math.abs(Math.sin((f - al) / 8)))} />}
@@ -1066,7 +1080,7 @@ const MonSvg: React.FC<{c?: number}> = ({c = 0}) => (
 );
 
 /* =================================================================== 6 HARDEN: a car before a long trip */
-const CARH = 240;
+const CARH = 260;
 const carT = (cx: number): P2 => [cx + wOf(L('car_trunk'), CARH) * 0.25, 830 - CARH + CARH * 0.42];
 /** dusty app tile */
 const AppTile: React.FC<{x: number; y: number; col?: string; web?: boolean; sc?: number; rot?: number; op?: number; mark?: 'x' | 'v' | null}> = ({x, y, col = '#B7BFCE', web = false, sc = 1, rot = 0, op = 1, mark = null}) =>
@@ -1133,12 +1147,13 @@ const harden: SceneDef = {
     const canSq = canHit.reduce((s, a) => s + (f >= a && f < a + 8 ? Math.sin(((f - a) / 8) * Math.PI) * 0.08 : 0), 0);
     const junk: [string, number, number, number][] = [[L('junk_box'), -20, 10, 64], [L('junk_kettle'), 28, -2, 56]];
     const rattle = f >= jk && f < jk + 26 ? Math.sin((f - jk) * 1.9) * 3 : 0;
-    const mx = lerp(1395, 1335, prog(f, rc + 2, 24, (x) => x));
+    const mx = lerp(1400, 1345, prog(f, rc + 2, 24, (x) => x));
     const boxDy = fall2(f, rc + 6, 12, 190);
-    const boxS = 1 + 0.2 * soft(f, sp, 160);
+    const boxS = 1 + 0.15 * soft(f, sp, 160);
+    const cw = wOf(L('car_trunk'), CARH), ctop = 830 - CARH;
     const part = prog(f, rc + 22, 16);
-    const [ptx, pty] = arcPt(part, 1150, 740, carX - 140, 700, 120);
-    const aids: [number, number, number, number][] = [[-30, 95, 0, rc + 36], [-140, 52, -18, sp + 8], [-25, -12, 12, sp + 12]];
+    const [ptx, pty] = arcPt(part, 1160, 740, carX - 0.375 * cw, ctop + 0.46 * CARH, 120);
+    const aids: [number, number, number, number][] = [[-0.08 * cw, 0.56 * CARH, 0, rc + 36], [-0.375 * cw, 0.38 * CARH, -18, sp + 8], [-0.07 * cw, 0.12 * CARH, 12, sp + 12]];
     const lapIn = (i: number) => pop(f, pl + 6 + 3 * i);
     return (
       <>
@@ -1164,19 +1179,19 @@ const harden: SceneDef = {
           {f >= rm + 20 && f < rm + 50 && <Svg>{canHit.map((a, i) => f >= a && f < a + 16 ? <Puff key={i} x={1300 + 30 * i} y={668 - 20 * prog(f, a, 16)} r={12} col="#D5DCE8" op={outF(f, a + 8, 8)} /> : null)}</Svg>}
           {/* Макс, the part box, band-aids */}
           {f >= rc + 2 && <Im src={K('max')} x={mx} y={850 + stepY(f, rc + 2, 24, 5)} bottom h={250} flip op={fadeIn(f, rc + 2, 8)} />}
-          {f >= rc + 6 && <Im src={L('part_box')} x={1150} y={830 + boxDy} bottom h={90} sx={boxS} sy={boxS} op={fadeIn(f, rc + 6, 4)} />}
+          {f >= rc + 6 && <Im src={L('part_box')} x={1160} y={830 + boxDy} bottom h={90} sx={boxS} sy={boxS} op={fadeIn(f, rc + 6, 4)} />}
           {f >= rc + 22 && part < 1 && <Svg><Gear x={ptx} y={pty} r={16} rot={f * 8} col="#DDE3EE" /></Svg>}
-          {f >= rc + 38 && f < rc + 56 && <Burst f={f} at={rc + 38} x={carX - 140} y={700} r={50} color={COL.yellow} />}
+          {f >= rc + 38 && f < rc + 56 && <Burst f={f} at={rc + 38} x={carX - 0.375 * cw} y={ctop + 0.46 * CARH} r={50} color={COL.yellow} />}
           {aids.map(([dx, dy, rot, a], i) => {
             if (f < a) return null;
             const t = prog(f, a, 14);
-            const [x, y] = arcPt(t, 1150, 730, carX + dx, 590 + dy + 40, 90);
+            const [x, y] = arcPt(t, 1160, 730, carX + dx, ctop + dy, 90);
             return <Im key={i} src={PO('l04_9')} x={x} y={y} h={44} rot={rot + 200 * (1 - t)} />;
           })}
-          {f >= sp + 14 && <Svg>{(() => { const t = prog(f, sp + 14, 14); const [x, y] = arcPt(t, 1150, 730, carX + 100, 612, 90); return <Gear x={x} y={y} r={14} rot={f * 3} col={COL.yellow} />; })()}</Svg>}
+          {f >= sp + 14 && <Svg>{(() => { const t = prog(f, sp + 14, 14); const [x, y] = arcPt(t, 1160, 730, carX + 0.27 * cw, ctop + 0.09 * CARH, 90); return <Gear x={x} y={y} r={14} rot={f * 3} col={COL.yellow} />; })()}</Svg>}
         </Grp>
-        <Chip f={f} a={rm + 8} out={rc} x={600} y={400} w={400} en="Remove what is not needed" ru="лишние программы и службы" dot={COL.coral} op={p1} />
-        <Chip f={f} a={rc + 24} out={sp} x={1250} y={400} w={360} en="Patch" ru="исправление от производителя" dot={COL.green} op={p1} />
+        <Chip f={f} a={rm + 8} out={rc} x={640} y={400} w={490} en="Remove what is not needed" ru="лишние программы и службы" dot={COL.coral} op={p1} />
+        <Chip f={f} a={rc + 24} out={sp} x={1250} y={400} w={420} en="Patch" ru="исправление от производителя" dot={COL.green} op={p1} />
         <Chip f={f} a={sp + 2} x={1250} y={400} w={400} en="Service pack" ru="заплатки и улучшения разом" dot={COL.yellow} op={p1} />
         <Nt x={1250} y={497} en="Adobe Acrobat · Java · Chrome" ru="чужие программы тоже латаем" op={fadeIn(f, rc + 40, 8) * p1} sc={pop(f, rc + 40)} />
         {/* phase 2: every computer, by plan */}
@@ -1187,7 +1202,7 @@ const harden: SceneDef = {
             </Svg>
             <Im src={PO('l14_1')} x={800} y={480} h={160} sx={pop(f, pl + 8)} sy={pop(f, pl + 8)} />
             <Svg>
-              {PATCH_X.map((x, i) => <MiniLap key={i} x={x} y={760} sc={lapIn(i)} patched={pop(f, pl + 30 + 6 * i)} ok={prog(f, vf + 4 * i, 4)} />)}
+              {PATCH_X.map((x, i) => <MiniLap key={i} x={x} y={760} sc={1.18 * lapIn(i)} patched={pop(f, pl + 30 + 6 * i)} ok={prog(f, vf + 4 * i, 4)} />)}
               {PATCH_X.map((x, i) => {
                 const a = pl + 14 + 6 * i;
                 const t = prog(f, a, 16, (q) => q);
@@ -1196,7 +1211,7 @@ const harden: SceneDef = {
                 return <g key={'a' + i} transform={`translate(${qx} ${qy}) rotate(${-20 + 360 * t})`}><rect x={-22} y={-8} width={44} height={16} rx={8} fill="#F6A38C" stroke={NAVY} strokeWidth={2.5} /></g>;
               })}
             </Svg>
-            {PATCH_X.map((x, i) => <Check key={i} f={f} at={vf + 4 * i} x={x} y={680} size={44} />)}
+            {PATCH_X.map((x, i) => <Check key={i} f={f} at={vf + 4 * i} x={x} y={670} size={44} />)}
             <PList f={f} a={pl + 34} x={1220} y={455} w={520} title="Patch management techniques" rows={[['Agent-based', 'агент на каждом компьютере'], ['Agentless scanning', 'сервер сканирует сеть'], ['Passive network monitoring', 'узнаём версии по трафику']]} />
           </>
         )}
@@ -1323,7 +1338,7 @@ const boot: SceneDef = {
     const drop = (i: number) => fall2(f, ch + 6 + 6 * i, 12, 110);
     const press = [sb + 8, sb + 60, sb + 76, sb + 92];
     const sealA = press.map((p) => p + 2);
-    const stamp = kf(f, [[sb, 560, 470], [sb + 6, 560, 470], [sb + 8, 560, 500], [sb + 12, 560, 470], [sb + 20, 560, 470], [sb + 30, 930, 300], [sb + 32, 930, 318], [sb + 36, 930, 300], [sb + 44, 930, 300], [sb + 56, 800, 470], [sb + 60, 800, 500], [sb + 64, 800, 470], [sb + 72, 1040, 470], [sb + 76, 1040, 500], [sb + 80, 1040, 470], [sb + 88, 1280, 470], [sb + 92, 1280, 500], [sb + 96, 1280, 470]]);
+    const stamp = kf(f, [[sb, 560, 470], [sb + 6, 560, 470], [sb + 8, 560, 528], [sb + 12, 560, 470], [sb + 20, 560, 470], [sb + 30, 930, 300], [sb + 32, 930, 333], [sb + 36, 930, 300], [sb + 44, 930, 300], [sb + 56, 800, 470], [sb + 60, 800, 528], [sb + 64, 800, 470], [sb + 72, 1040, 470], [sb + 76, 1040, 528], [sb + 80, 1040, 470], [sb + 88, 1280, 470], [sb + 92, 1280, 528], [sb + 96, 1280, 470]]);
     const stampOp = Math.min(fadeIn(f, sb, 6), outF(f, mb, 8));
     const fk1T = prog(f, sb + 40, 14);
     const fk2T = prog(f, ea + 24, 14);
@@ -1350,7 +1365,7 @@ const boot: SceneDef = {
           {/* power button */}
           {pwr > 0 && (
             <Svg op={pwr}>
-              <g transform={`translate(470 470) scale(${pop(f, ak) * (f >= ch && f < ch + 8 ? 0.85 : 1)})`}>
+              <g transform={`translate(470 400) scale(${pop(f, ak) * (f >= ch && f < ch + 8 ? 0.85 : 1)})`}>
                 <circle r={35} fill={f >= ak + 10 && Math.floor((f - ak) / 12) % 2 === 0 ? '#CFF5D0' : '#fff'} stroke={NAVY} strokeWidth={4} />
                 <path d="M -12 -10 A 16 16 0 1 0 12 -10" fill="none" stroke={NAVY} strokeWidth={5} strokeLinecap="round" />
                 <line x1={0} y1={-20} x2={0} y2={-2} stroke={NAVY} strokeWidth={5} strokeLinecap="round" />
@@ -1394,19 +1409,19 @@ const boot: SceneDef = {
         {/* EFS phase */}
         {f >= ef && (
           <>
-            {f >= ef + 6 && <Im src={L('laptop')} x={700} y={560} h={220} sx={pop(f, ef + 6)} sy={pop(f, ef + 6)} filter={glowF(COL.green, efsGlow)} />}
+            {f >= ef + 6 && <Im src={L('laptop')} x={690} y={600} h={260} sx={pop(f, ef + 6)} sy={pop(f, ef + 6)} filter={glowF(COL.green, efsGlow)} />}
             <Svg>
-              {[[875, 935], [1065, 1100], [1265, 1295]].map(([x1, x2], i) => (f >= ef + 10 + 4 * i ? <line key={i} x1={x1} y1={560} x2={x2} y2={560} stroke={NAVY} strokeOpacity={0.5} strokeWidth={5} strokeDasharray="2 10" strokeLinecap="round" /> : null))}
-              {f >= ef + 10 && <g transform={`translate(1000 560) scale(${pop(f, ef + 10)})`}><DocI x={0} y={0} w={90} h={115} scr={f >= fileLock[0] + 6 ? 1 : 0} /></g>}
+              {[[890, 940], [1078, 1118], [1292, 1318]].map(([x1, x2], i) => (f >= ef + 10 + 4 * i ? <line key={i} x1={x1} y1={600} x2={x2} y2={600} stroke={NAVY} strokeOpacity={0.5} strokeWidth={5} strokeDasharray="2 10" strokeLinecap="round" /> : null))}
+              {f >= ef + 10 && <g transform={`translate(1010 600) scale(${pop(f, ef + 10)})`}><DocI x={0} y={0} w={110} h={140} scr={f >= fileLock[0] + 6 ? 1 : 0} /></g>}
               {f >= ef + 14 && (
-                <g transform={`translate(1180 560) scale(${pop(f, ef + 14)})`}>
+                <g transform={`translate(1205 600) scale(${1.15 * pop(f, ef + 14)})`}>
                   <path d="M -65 -40 H -20 L -10 -28 H 65 V 50 H -65 Z" fill="#FFC940" stroke={NAVY} strokeWidth={4} strokeLinejoin="round" />
                   <rect x={-65} y={-22} width={130} height={72} rx={4} fill="#FFD96A" stroke={NAVY} strokeWidth={4} />
                   {f >= fileLock[1] + 6 ? <text x={0} y={22} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={26} fill={GR}>#%&@</text> : <rect x={-30} y={8} width={60} height={8} rx={4} fill="#E6B23A" />}
                 </g>
               )}
               {f >= dk && (
-                <g transform={`translate(1380 560) scale(${pop(f, dk)})`}>
+                <g transform={`translate(1410 600) scale(${1.15 * pop(f, dk)})`}>
                   <rect x={-70} y={-47} width={140} height={95} rx={12} fill="#9AA6C2" stroke={NAVY} strokeWidth={4} />
                   <circle cx={-12} cy={-2} r={28} fill="#C9D2E3" stroke={NAVY} strokeWidth={3.5} />
                   <circle cx={-12} cy={-2} r={7} fill={NAVY} />
@@ -1414,10 +1429,10 @@ const boot: SceneDef = {
                   <circle cx={48} cy={-30} r={6} fill={f >= fileLock[2] + 6 ? COL.green : '#fff'} stroke={NAVY} strokeWidth={2.5} />
                 </g>
               )}
-              {f >= fileLock[0] && <Lock x={1040} y={500} s={1.4} sc={pop(f, fileLock[0], 240, 12)} />}
-              {f >= fileLock[1] && <Lock x={1240} y={512} s={1.4} sc={pop(f, fileLock[1], 240, 12)} />}
-              {f >= fileLock[2] && <Lock x={1446} y={510} s={1.4} sc={pop(f, fileLock[2], 240, 12)} />}
-              {efsGlow > 0.02 && [[1000, 560, 60, 72], [1180, 565, 80, 60], [1380, 560, 84, 62]].map(([x, y, rx, ry], i) => <ellipse key={i} cx={x} cy={y} rx={rx} ry={ry} fill="none" stroke={COL.green} strokeWidth={6} opacity={efsGlow} />)}
+              {f >= fileLock[0] && <Lock x={1052} y={540} s={1.6} sc={pop(f, fileLock[0], 240, 12)} />}
+              {f >= fileLock[1] && <Lock x={1268} y={556} s={1.6} sc={pop(f, fileLock[1], 240, 12)} />}
+              {f >= fileLock[2] && <Lock x={1478} y={552} s={1.6} sc={pop(f, fileLock[2], 240, 12)} />}
+              {efsGlow > 0.02 && [[1010, 600, 72, 86], [1205, 605, 92, 70], [1410, 600, 96, 72]].map(([x, y, rx, ry], i) => <ellipse key={i} cx={x} cy={y} rx={rx} ry={ry} fill="none" stroke={COL.green} strokeWidth={6} opacity={efsGlow} />)}
             </Svg>
           </>
         )}
@@ -1511,7 +1526,7 @@ const surface: SceneDef = {
     const fadeQ = outF(f, ask, 10);
     const rimK = Math.max(pulse(f, as, 3, 14), 0);
     // darts: [throw frame, relative target (unscaled)] ; the first one misses
-    const hits: [number, P2][] = [[ez, [-60, -30]], [ez + 9, [40, 50]], [ez + 18, [-20, 95]]];
+    const hits: [number, P2][] = [[ez, [-80, -25]], [ez + 9, [20, 25]], [ez + 18, [-60, 70]]];
     const toAbs = (r: P2): P2 => [bcx + r[0] * bs, bcy + drop * 0 + r[1] * bs];
     const missT = prog(f, dt + 6, 22, (x) => x);
     const [mx, my] = qPt(missT, 1360, 720, 900, 805, 565, 832);
@@ -1548,26 +1563,27 @@ const surface: SceneDef = {
                   if (f < a) return null;
                   const p = pop(f, a, 260, 12);
                   const off = offBadge(i);
-                  return <Badge key={i} x={DBX + dx + (i === 0 ? -40 : 40) * off} y={DBY + dy + 260 * off} k={SECT_K[i]} sc={(1.5 - 0.5 * p) * (1 - 0.3 * off)} ringK={Math.max(pulse(f, as, 3, 14), 0)} />;
+                  return off >= 1 ? null : <g key={i} opacity={1 - off}><Badge x={DBX + dx + (i === 0 ? -40 : 40) * off} y={DBY + dy + 260 * off} k={SECT_K[i]} sc={(1.5 - 0.5 * p) * (1 - 0.3 * off)} ringK={Math.max(pulse(f, as, 3, 14), 0)} /></g>;
                 })}
                 {SECT2.map(([dx, dy], i) => (f >= gr + 8 + 6 * i ? <Badge key={'n' + i} x={DBX + dx} y={DBY + dy} k={i ? 'phone' : 'oven'} sc={pop(f, gr + 8 + 6 * i, 220, 12)} ringK={pulse(f, gr + 14 + 6 * i, 2, 12)} ring={COL.yellow} /> : null))}
               </Svg>
               {/* darts that stuck (move with the board) */}
-              {hits.map(([a, r], i) => (f >= a + 12 ? <Im key={i} src={L('dart')} x={DBX + r[0] + 36} y={DBY + r[1]} h={30} rot={-8 + 6 * i} op={fadeQ} ox="0% 50%" /> : null))}
+              {hits.map(([a, r], i) => (f >= a + 12 ? <Im key={i} src={L('dart')} x={DBX + r[0] + 50} y={DBY + r[1]} h={40} rot={-8 + 6 * i} op={fadeQ} ox="0% 50%" /> : null))}
             </Grp>
           )}
           {sectA.map((a, i) => (f >= a && f < a + 16 ? <Burst key={i} f={f} at={a} x={bcx + SECT[i][0] * bs} y={bcy + SECT[i][1] * bs} r={50} color={COL.yellow} /> : null))}
           {/* darts in flight */}
-          {f >= dt + 6 && f < gr + 10 && <Im src={L('dart')} x={mx + 36} y={my} h={30} rot={missT < 1 ? 8 : 4} op={outF(f, gr, 10)} ox="0% 50%" />}
+          {f >= dt + 6 && f < gr + 10 && <Im src={L('dart')} x={mx + 50} y={my} h={40} rot={missT < 1 ? 8 : 4} op={outF(f, gr, 10)} ox="0% 50%" />}
           {hits.map(([a, r], i) => {
             const t = prog(f, a, 12, (x) => x);
             if (f < a || t >= 1) return null;
             const [tx2, ty2] = toAbs(r);
             const [x, y] = arcPt(t, 1360, 720, tx2, ty2, 60);
-            return <Im key={i} src={L('dart')} x={x + 36} y={y} h={30} rot={-10} ox="0% 50%" />;
+            return <Im key={i} src={L('dart')} x={x + 50} y={y} h={40} rot={-10} ox="0% 50%" />;
           })}
-          {hk > 0 && <Im src={K('hacker')} x={1400} y={850 + throwK(dt + 6) + throwK(ez) + throwK(ez + 9) + throwK(ez + 18)} bottom h={200} flip op={hk} sx={pop(f, dt)} sy={pop(f, dt)} />}
+          {hk > 0 && <Im src={K('hacker')} x={1400} y={850 + throwK(dt + 6) + throwK(ez) + throwK(ez + 9) + throwK(ez + 18)} bottom h={240} flip op={hk} sx={pop(f, dt)} sy={pop(f, dt)} />}
         </div>
+        {([[s0, s1, 'Open ports', 'открытые порты'], [s1, s2, 'Internet-facing software', 'программы в интернете'], [s2, s3, 'Wireless', 'вайфай'], [s3, s4, 'Remote devices', 'удалённые устройства'], [s4, as + 40, 'Users', 'люди']] as [number, number, string, string][]).map(([a, b, en, ru], i) => <Chip key={'sl' + i} f={f} a={a + 2} out={b - 6} x={1290} y={440} w={450} size={27} en={en} ru={ru} dot={COL.coral} />)}
         <Chip f={f} a={sn} out={ask} x={1250} y={320} w={260} en="Network" ru="сеть" dot={COL.blue} g={fl(sn)} gc={COL.blue} />
         <Chip f={f} a={ss} out={ask} x={1250} y={410} w={260} en="Software" ru="программы" dot={COL.yellow} g={fl(ss)} />
         <Chip f={f} a={sh} out={ask} x={1250} y={500} w={260} en="Human" ru="люди" dot="#FF8FB1" g={fl(sh)} gc="#FF8FB1" />
@@ -1722,7 +1738,7 @@ const baseline: SceneDef = {
         <BigText f={f} at={ol + 4} out={sm + 10} x={1120} y={560} text="03:00" size={64} color="#FFE38A" />
         {f >= ol && (
           <Svg op={outF(f, sm + 10, 10)}>
-            <g transform={`translate(1258 560) scale(${pop(f, ol)})`}>
+            <g transform={`translate(1292 560) scale(${pop(f, ol)})`}>
               <circle r={30} fill="#FFE9A8" stroke={NAVY} strokeWidth={3.5} />
               <circle cx={12} cy={-8} r={26} fill="#2E3866" opacity={0.0} />
               <path d="M 6 -29 A 30 30 0 1 0 29 6 A 24 24 0 0 1 6 -29 Z" fill="#B9C2D3" opacity={0.9} />
@@ -1861,7 +1877,7 @@ const cvss: SceneDef = {
         {f >= en + 4 && <Im src={K('factory')} x={600} y={670} bottom h={210} sx={fac} sy={fac} filter={rainOnFactory && moveShed < 0.5 ? 'brightness(0.85) saturate(0.8)' : undefined} />}
         {f >= en + 8 && <Im src={L('shed')} x={1230} y={670} bottom h={150} sx={shd} sy={shd} filter={moveShed > 0.5 ? 'brightness(0.9)' : undefined} />}
         <TC f={f} a={cv} out={ru - 6} term="CVSS" def="Common Vulnerability Scoring System: an open, vendor-neutral standard that scores a vulnerability from 0 to 10." hl={['vendor-neutral', 'from 0 to 10']} ru="общая шкала: балл дыры от нуля до десяти" />
-        <TC f={f} a={ru} out={ba - 6} term="CVSS ratings" def="None 0 · Low 0.1–3.9 · Medium 4.0–6.9 · High 7.0–8.9 · Critical 9.0–10.0. Above 3.9: address it." hl={['Above 3.9: address it.']} ru="выше 3.9 — чинить; чем выше, тем срочнее" />
+        <TC f={f} a={ru} out={ba - 6} term="CVSS ratings" def="None 0 · Low 0.1–3.9 · Medium 4.0–6.9 · High 7.0–8.9 · Critical 9.0–10.0 — anything above 3.9 should be addressed." hl={['above 3.9 should be addressed']} ru="выше 3.9 — чинить; чем выше, тем срочнее" />
         <TC f={f} a={ba} out={te - 6} term="Base metric group" def="Characteristics of a vulnerability that are constant over time and across contexts." hl={['constant over time']} ru="сама дыра: сила шторма" />
         <TC f={f} a={te} out={en - 6} term="Temporal metric group" def="Characteristics that change over time: severity drops as patches and signatures appear." hl={['change over time']} ru="меняется со временем" />
         <TC f={f} a={en} term="Environmental metric group" def="Aspects rooted in a specific organization's environment." hl={["specific organization's environment"]} ru="насколько это важно для твоей компании" />
@@ -1911,14 +1927,14 @@ const cve: SceneDef = {
       <>
         {/* a named storm */}
         <Svg op={fadeIn(f, st + 2, 10)}>
-          <line x1={cX + 52} y1={432} x2={cX + 100 + 60 * Math.sin((swing * Math.PI) / 180)} y2={468} stroke={NAVY} strokeWidth={3} />
-          <g transform={`translate(${cX + 100} 468) rotate(${swing})`}>
+          <line x1={cX + 60} y1={448} x2={cX + 110 + 60 * Math.sin((swing * Math.PI) / 180)} y2={490} stroke={NAVY} strokeWidth={3} />
+          <g transform={`translate(${cX + 110} 490) rotate(${swing})`}>
             <path d="M -60 -2 H 48 L 60 14 V 44 L 48 58 H -60 Z" fill="#FFE38A" stroke={NAVY} strokeWidth={3.5} strokeLinejoin="round" />
             <circle cx={-46} cy={28} r={6} fill="#fff" stroke={NAVY} strokeWidth={2.5} />
             <path d="M -26 30 C -16 14 -6 44 4 28 S 24 14 34 30" fill="none" stroke={NAVY} strokeWidth={4} strokeLinecap="round" />
           </g>
         </Svg>
-        <Im src={L('storm_cloud')} x={cX} y={380 + osc(f, 2.2, 4)} h={160} op={fadeIn(f, st + 2, 10)} />
+        <Im src={L('storm_cloud')} x={cX} y={370 + osc(f, 2.2, 4)} h={190} op={fadeIn(f, st + 2, 10)} />
         {/* the catalog */}
         {f >= cv && <Im src={L('card_cabinet')} x={1000} y={600} h={280} sx={cab} sy={cab} />}
         {f >= cv + 10 && kOp > 0 && (
@@ -1931,13 +1947,13 @@ const cve: SceneDef = {
         {/* the database */}
         {books > 0 && <Im src={PO('l12_6')} x={1380} y={640} h={150} op={books} sx={pop(f, cv + 6)} sy={pop(f, cv + 6)} filter={glowF(COL.yellow, pulse(f, nv + 20, 2, 12))} />}
         {f >= cd && (
-          <div style={{position: 'absolute', left: 1240, top: 305, width: 280, height: 190, transform: `scaleY(${sheet})`, transformOrigin: '50% 100%', background: '#fff', border: `4px solid ${NAVY}`, borderRadius: 14, boxSizing: 'border-box', boxShadow: '0 6px 0 rgba(33,41,63,0.10)', fontFamily: FONT, padding: '8px 12px'}}>
+          <div style={{position: 'absolute', left: 1210, top: 305, width: 340, height: 190, transform: `scaleY(${sheet})`, transformOrigin: '50% 100%', background: '#fff', border: `4px solid ${NAVY}`, borderRadius: 14, boxSizing: 'border-box', boxShadow: '0 6px 0 rgba(33,41,63,0.10)', fontFamily: FONT, padding: '8px 12px'}}>
             <div style={{fontSize: 26, fontWeight: 800, color: NAVY, lineHeight: 1.1}}>CVSS score + details</div>
             <div style={{fontSize: 20, fontWeight: 600, color: GR}}>балл и подробности</div>
-            {[0, 1, 2].map((i) => <div key={i} style={{position: 'absolute', left: 120, top: 104 + 22 * i, width: [130, 100, 120][i], height: 10, borderRadius: 5, background: '#D5DCE8'}} />)}
+            {[0, 1, 2].map((i) => <div key={i} style={{position: 'absolute', left: 150, top: 104 + 22 * i, width: [130, 100, 120][i], height: 10, borderRadius: 5, background: '#D5DCE8'}} />)}
           </div>
         )}
-        {f >= cd + 6 && <Gauge f={f} x={1300} y={445} v={0.85 * soft(f, cd + 10, 90)} r={45} sc={pop(f, cd + 6)} />}
+        {f >= cd + 6 && <Gauge f={f} x={1285} y={445} v={0.85 * soft(f, cd + 10, 90)} r={45} sc={pop(f, cd + 6)} />}
         <Chip f={f} a={cd + 22} x={1000} y={795} w={460} en="CVE names it · CVSS scores it" ru="CVE называет, CVSS оценивает" dot={COL.blue} />
         <TC f={f} a={cv} out={nv - 6} term="CVE" def="Common Vulnerabilities and Exposures: a dictionary of IDs for known vulnerabilities." hl={['dictionary of IDs']} ru="каталог: у каждой известной дыры свой номер" />
         <TC f={f} a={nv} term="NVD" def="National Vulnerability Database: uses CVE IDs and adds CVSS scores, technical details, affected products." hl={['CVE IDs', 'CVSS scores']} ru="национальная база: по номеру — балл и подробности" />
@@ -2038,6 +2054,7 @@ const cycle: SceneDef = {
           })}
         </Svg>
         {/* chair + patient tooth */}
+        <Grp sc={1 + 0.5 * (1 - prog(f, vm, 18))} ox={960} oy={615}>
         <Im src={L('dentist_chair')} x={960} y={615} bottom h={200} sx={tIn} sy={tIn} />
         <Im src={L('tooth')} x={toothX} y={seat[1] + toothDy} bottom h={100} sx={tIn} sy={tIn} filter={f >= v ? glowF('#FFFFFF', 0.6 + 0.4 * pulse(f, v + 2, 3, 12)) : undefined} />
         <Svg>
@@ -2049,6 +2066,7 @@ const cycle: SceneDef = {
           {f >= rm + 8 && f < rm + 30 && <Burst f={f} at={rm + 8} x={toothX - 20} y={seat[1] - 70} r={30} color="#FFFFFF" />}
           {f >= v && f < v + 40 && [0, 1, 2, 3].map((k) => <path key={k} transform={`translate(${seat[0] + [-46, 44, -30, 52][k]} ${seat[1] + [-96, -78, -40, -30][k]}) scale(${0.6 * pulse(f, v + 4 * k, 1, 18)})`} d="M 0 -14 L 3 -3 L 14 0 L 3 3 L 0 14 L -3 3 L -14 0 L -3 -3 Z" fill="#fff" stroke={NAVY} strokeWidth={2} />)}
         </Svg>
+        </Grp>
         {/* the riding tooth (token) */}
         {f >= vm + 30 && <Im src={L('tooth')} x={tkx} y={tky - 6 + (f >= ag && f < ag + 20 ? 0 : osc(f, 0.5, 2))} bottom h={44} sx={pop(f, vm + 30)} sy={pop(f, vm + 30)} />}
         {ST_CH.map(([en, ru2, w], i) => {
