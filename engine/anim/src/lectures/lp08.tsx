@@ -2113,8 +2113,8 @@ const rules: SceneDef = {
                 {i === 4 && <Img src={staticFile(PO('l02_3') + '.png')} style={{height: 82}} />}
                 {i === 5 && <Img src={staticFile(PO('l13_1') + '.png')} style={{height: 88}} />}
               </div>
-              <div style={{position: 'absolute', left: x - 52, top: y - 46, width: 208, fontFamily: FONT, textAlign: 'left'}}>
-                <div style={{fontSize: i === 3 ? 24 : 32, fontWeight: 800, color: NAVY, lineHeight: 1.1, whiteSpace: 'nowrap'}}>{t[0]}</div>
+              <div style={{position: 'absolute', left: x - 52, top: y - (i === 3 ? 66 : 46), width: 208, fontFamily: FONT, textAlign: 'left'}}>
+                <div style={{fontSize: 32, fontWeight: 800, color: NAVY, lineHeight: 1.1, whiteSpace: 'nowrap'}}>{i === 3 ? <>Attribute-<br />based</> : t[0]}</div>
                 <div style={{fontSize: 24, fontWeight: 600, color: GR, lineHeight: 1.25}}>{t[1]}</div>
               </div>
             </Grp>
