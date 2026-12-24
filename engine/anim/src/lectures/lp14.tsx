@@ -871,7 +871,7 @@ const killchain: SceneDef = {
             {f >= gift && <P src={L1('gift_open')} x={690} y={360} h={170} bottom sc={pop(f, gift)} op={1 - prog(f, gift + 16, 8)} rot={osc(f, 0.5, 3)} />}
             {f >= gift + 16 && <P src={L1('gift_closed')} x={690} y={360} h={160} bottom op={prog(f, gift + 16, 8)} sy={1 + 0.07 * pulse(f, gift + 24, 1, 10)} />}
             {f >= gift + 26 && (
-              <div style={{position: 'absolute', left: 595, top: 121, width: 190, height: 80, transform: `scale(${pop(f, gift + 26)}) rotate(${4 * osc(f, 1.6, 1)}deg)`, transformOrigin: '50% 100%'}}>
+              <div style={{position: 'absolute', left: 595, top: 121, width: 190, height: 80, opacity: clamp01((785 - cam - 120) / 150), transform: `scale(${pop(f, gift + 26)}) rotate(${4 * osc(f, 1.6, 1)}deg)`, transformOrigin: '50% 100%'}}>
                 <svg width={190} height={80} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}><line x1={95} y1={48} x2={95} y2={80} stroke={NAVY} strokeWidth={3} /></svg>
                 <div style={{position: 'absolute', left: 0, top: 0, width: 190, height: 48, boxSizing: 'border-box', background: '#FFF4C2', border: `3px solid ${NAVY}`, borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Menlo, "DejaVu Sans Mono", monospace', fontWeight: 800, fontSize: 26, color: NAVY}}>invoice.pdf</div>
               </div>
