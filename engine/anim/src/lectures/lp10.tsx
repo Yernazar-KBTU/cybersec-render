@@ -246,50 +246,50 @@ const cloud: SceneDef = {
     const land = fly + 36;
     const t = prog(f, fly + 6, 30);
     const fade = prog(f, gr, 16);
-    const cy = 380 + osc(f, 3.2, 4);
+    const cy = 388 + osc(f, 3.2, 4);
     const sq = f >= land && f < land + 14 ? Math.sin(((f - land) / 14) * Math.PI) : 0;
-    const [sx, sy] = arcPt(t, 790, 750, 1250, cy + 14, 250);
-    const sh = lerp(200, 100, t);
+    const [sx, sy] = arcPt(t, 860, 745, 1250, cy + 14, 250);
+    const sh = lerp(210, 104, t);
     const up = soft(f, gr + 2, 120);
-    const g = pb(L('data_center'), 1250, 850, 310);
+    const g = pb(L('data_center'), 1250, 850, 320);
     const cab = prog(f, rent, 12);
     const ak = prog(f, gr + 14, 10);
-    const ay0 = cy + 106, ay1 = 537;
+    const ay0 = cy + 114, ay1 = 528;
     return (
       <>
-        <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transform: `scale(${zoom})`, transformOrigin: '790px 750px'}}>
+        <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transform: `scale(${zoom})`, transformOrigin: '860px 745px'}}>
           {/* chimney smoke */}
           <Svg>
             {[0, 1, 2].map((i) => {
               const q = ((f / 42 + i / 3) % 1 + 1) % 1;
-              return <Puff key={i} x={603 + 14 * q} y={572 - 62 * q} r={8 + 12 * q} op={(1 - q) * 0.9} col="#F4F6FB" />;
+              return <Puff key={i} x={630 + 14 * q} y={540 - 62 * q} r={9 + 13 * q} op={(1 - q) * 0.9} col="#F4F6FB" />;
             })}
           </Svg>
-          <Pic src={K('factory')} x={530} y={850} h={280} bottom />
+          <Pic src={K('factory')} x={560} y={850} h={320} bottom />
           {/* the internet cable with coins (rent) and envelopes (data) */}
           {cab > 0 && (
             <Svg>
-              <line x1={640} y1={762} x2={lerp(640, 1068, cab)} y2={762} stroke={NAVY} strokeWidth={11} strokeLinecap="round" />
-              <line x1={640} y1={762} x2={lerp(640, 1068, cab)} y2={762} stroke="#8DB4F0" strokeWidth={4} strokeDasharray="14 12" strokeDashoffset={-f * 2} strokeLinecap="round" />
+              <line x1={690} y1={770} x2={lerp(690, 1056, cab)} y2={770} stroke={NAVY} strokeWidth={11} strokeLinecap="round" />
+              <line x1={690} y1={770} x2={lerp(690, 1056, cab)} y2={770} stroke="#8DB4F0" strokeWidth={4} strokeDasharray="14 12" strokeDashoffset={-f * 2} strokeLinecap="round" />
               {f >= rent + 16 && [0, 1, 2].map((i) => {
                 const lt = f - rent - 16 - i * 13;
                 if (lt < 0) return null;
                 const q = (lt / 40) % 1;
-                const [x, y] = arcPt(q, 690, 712, 1040, 712, 82);
+                const [x, y] = arcPt(q, 730, 722, 1030, 722, 66);
                 return <Coin key={i} x={x} y={y} op={Math.min(1, q * 6, (1 - q) * 6)} spin={Math.cos(q * Math.PI * 4)} />;
               })}
             </Svg>
           )}
           {f >= rent + 12 && [0, 1, 2, 3].map((i) => {
             const q = (((f - rent - 12) / 54 + i / 4) % 1 + 1) % 1;
-            const x = i % 2 === 0 ? lerp(672, 1036, q) : lerp(1036, 672, q);
-            return <Packet key={i} x={x} y={762} s={0.62} op={Math.min(1, q * 5, (1 - q) * 5) * fadeIn(f, rent + 12, 8)} />;
+            const x = i % 2 === 0 ? lerp(718, 1030, q) : lerp(1030, 718, q);
+            return <Packet key={i} x={x} y={770} s={0.62} op={Math.min(1, q * 5, (1 - q) * 5) * fadeIn(f, rent + 12, 8)} />;
           })}
-          <Cap1 x={858} y={801} en="internet" ru="интернет" op={fadeIn(f, rent + 8, 8)} sc={f >= rent + 8 ? pop(f, rent + 8, 180, 13) : 0} />
+          <Cap1 x={878} y={809} en="internet" ru="интернет" op={fadeIn(f, rent + 8, 8)} sc={f >= rent + 8 ? pop(f, rent + 8, 180, 13) : 0} />
           {/* the data centre rises from the floor */}
           {f >= gr && (
             <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, opacity: clamp01(up * 2), transform: `translateY(${(1 - up) * 90}px)`}}>
-              <Pic src={L('data_center')} x={1250} y={850} h={310} bottom />
+              <Pic src={L('data_center')} x={1250} y={850} h={320} bottom />
               {f >= dc && (
                 <Svg>
                   {DCL.map(([rx, ry], i) => {
@@ -302,7 +302,7 @@ const cloud: SceneDef = {
             </div>
           )}
           {/* the cloud: in the sky, then only a name for the building below */}
-          {f >= fly && <Pic src={L('cloud_big')} x={1250} y={cy} h={200} sc={cp * (1 + 0.06 * sq)} op={lerp(1, 0.45, fade)} />}
+          {f >= fly && <Pic src={L('cloud_big')} x={1250} y={cy} h={220} sc={cp * (1 + 0.06 * sq)} op={lerp(1, 0.45, fade)} />}
           {ak > 0 && (
             <Svg op={fadeIn(f, gr + 14, 6)}>
               <line x1={1250} y1={ay0} x2={1250} y2={lerp(ay0, ay1 - 8, ak)} stroke={NAVY} strokeWidth={5} strokeDasharray="10 8" strokeLinecap="round" />
@@ -314,14 +314,14 @@ const cloud: SceneDef = {
             <Svg>
               {[1, 2, 3].map((k) => {
                 const tt = Math.max(0, t - 0.07 * k);
-                const [px, py] = arcPt(tt, 790, 750, 1250, cy + 14, 250);
+                const [px, py] = arcPt(tt, 860, 745, 1250, cy + 14, 250);
                 return <Puff key={k} x={px - 10} y={py + 30} r={13 - 2.5 * k} op={0.8 - 0.2 * k} col="#fff" />;
               })}
             </Svg>
           )}
-          {f < fly + 6 ? <Pic src={K('shop')} x={790} y={850} h={200} bottom /> : <Pic src={K('shop')} x={sx} y={sy} h={sh} rot={t < 1 ? -8 * Math.sin(Math.PI * t) : 0} />}
+          {f < fly + 6 ? <Pic src={K('shop')} x={860} y={850} h={210} bottom /> : <Pic src={K('shop')} x={sx} y={sy} h={sh} rot={t < 1 ? -8 * Math.sin(Math.PI * t) : 0} />}
           <BigText f={f} at={gs} out={gr} x={1470} y={300} text="?" size={76} color={COL.blue} rot={osc(f, 0.9, 8)} />
-          <Chip f={f} a={dc + 4} x={900} y={520} en="Servers" ru="серверы" />
+          <Chip f={f} a={dc + 4} x={890} y={575} en="Servers" ru="серверы" />
         </div>
         <TC f={f} a={gr + 4} out={tcOut} term="Cloud computing" def="Access computing, storage, software and servers through the internet." ru="облако: чужие серверы и программы, которые арендуют через интернет" hl={['computing, storage, software and servers']} />
       </>
@@ -332,7 +332,7 @@ const cloud: SceneDef = {
     return B({
       pose: ps(f, [[0, 'wave'], [fly, 'point'], [s1, 'idle'], [gr, 'explain'], [dc, 'point'], [rent, 'explain']]),
       emo: em(f, [[0, 'happy'], [fly, 'neutral'], [gr, 'happy']]),
-      gaze: gz(f, [[0, STU_EYE()], [fly, [1000, 520]], [land, [1250, 390]], [s1, STU_EYE()], [gr, [1250, 640]], [dc, [1250, 690]], [rent, [860, 740]]]),
+      gaze: gz(f, [[0, STU_EYE()], [fly, [1040, 520]], [land, [1250, 395]], [s1, STU_EYE()], [gr, [1250, 640]], [dc, [1250, 690]], [rent, [880, 750]]]),
     });
   },
   stu: (f) => {
@@ -340,7 +340,7 @@ const cloud: SceneDef = {
     return S({
       pose: ps(f, [[0, 'idle'], [gs, 'hand'], [gr, 'shrug'], [rent, 'thumb']]),
       emo: em(f, [[0, 'neutral'], [fly, 'surprised'], [gs, 'think'], [gr, 'happy']]),
-      gaze: gz(f, [[0, [790, 750]], [fly, [1000, 480]], [land, [1250, 390]], [gs, BOT_EYE()], [gr + 10, [1250, 650]], [rent, [860, 760]]]),
+      gaze: gz(f, [[0, [860, 745]], [fly, [1040, 480]], [land, [1250, 395]], [gs, BOT_EYE()], [gr + 10, [1250, 650]], [rent, [880, 760]]]),
       jump: hop(f, fly + 6, 14, 26),
     });
   },
@@ -377,9 +377,9 @@ const hyper: SceneDef = {
     const p1 = 1 - prog(f, t1, 14);
     const rx = lerp(760, 520, prog(f, no + 4, 16));
     const rp = pop(f, s0 + 4, 170, 12);
-    const fg = pb(L('field_plots'), 1040, 845, 340);
+    const fg = pb(L('field_plots'), 1045, 850, 360);
     const fp = soft(f, fld + 4, 120);
-    const mx = lerp(1454, 1430, prog(f, mgr, 16));
+    const mx = lerp(1462, 1440, prog(f, mgr, 16));
     const tank = fg.P(0.5, 0.44);
     // part 2
     const r1 = pop(f, t1 + 6, 170, 11), h1 = pop(f, t1 + 14, 170, 11);
@@ -416,8 +416,8 @@ const hyper: SceneDef = {
           <BigText f={f} at={fld} x={725} y={640} text="≈" size={92} color={COL.purple} />
           {/* the field = the same server, divided into plots */}
           {f >= fld + 4 && (
-            <Grp sc={0.7 + 0.3 * fp} op={clamp01(fp * 2)} ox={1040} oy={845} dy={osc(f, 2.6, 1.5)}>
-              <Pic src={L('field_plots')} x={1040} y={845} h={340} bottom />
+            <Grp sc={0.7 + 0.3 * fp} op={clamp01(fp * 2)} ox={1045} oy={850} dy={osc(f, 2.6, 1.5)}>
+              <Pic src={L('field_plots')} x={1045} y={850} h={360} bottom />
               <Svg>
                 {FQ.map((q, k) => {
                   const a = fld + 12 + 6 * k;
@@ -437,28 +437,28 @@ const hyper: SceneDef = {
             </Grp>
           )}
           {/* the field manager = the hypervisor */}
-          {f >= mgr && <Pic src={L('manager')} x={mx} y={850 + hop(f, mgr + 16, 12, 10) + (f > mgr + 30 ? osc(f, 2.2, 1.5) : 0)} h={260} bottom op={fadeIn(f, mgr, 10)} />}
-          <Chip f={f} a={vm + 4} x={951} y={450} en="Virtual machine" ru="виртуальная машина" />
-          <Chip f={f} a={mgr + 6} x={1430} y={536} en="Hypervisor" ru="управляющий" />
+          {f >= mgr && <Pic src={L('manager')} x={mx} y={850 + hop(f, mgr + 16, 12, 10) + (f > mgr + 30 ? osc(f, 2.2, 1.5) : 0)} h={300} bottom op={fadeIn(f, mgr, 10)} />}
+          <Chip f={f} a={vm + 4} x={958} y={435} en="Virtual machine" ru="виртуальная машина" />
+          <Chip f={f} a={mgr + 6} x={1440} y={497} en="Hypervisor" ru="управляющий" />
         </Grp>
         {/* Type 1: rack → hypervisor → VMs */}
         {f >= t1 + 6 && (
           <>
-            <Pic src={PO('l14_1')} x={720} y={850 - 100 * (1 - r1)} h={230} bottom op={clamp01(r1 * 3)} />
-            {f >= t1 + 20 && <RackLeds f={f} x={720} by={850} h={230} />}
-            {f >= t1 + 14 && <Slab x={720} y={580 - 60 * (1 - h1)} w={320} h={60} col={COL.purple} en="Hypervisor" op={clamp01(h1 * 3)} />}
-            {[614, 720, 826].map((x, i) => (f >= t1 + 22 + 4 * i ? <VmWin key={i} x={x} y={505 + osc(f, 2.4, 1.5, i)} col={VMC[i]} sc={pop(f, t1 + 22 + 4 * i, 200, 12)} /> : null))}
-            <Chip f={f} a={t1 + 30} x={720} y={405} en="Type 1: hardware virtualization" ru="прямо на железе" size={27} />
+            <Pic src={PO('l14_1')} x={720} y={850 - 100 * (1 - r1)} h={270} bottom op={clamp01(r1 * 3)} />
+            {f >= t1 + 20 && <RackLeds f={f} x={720} by={850} h={270} />}
+            {f >= t1 + 14 && <Slab x={720} y={538 - 60 * (1 - h1)} w={380} h={64} col={COL.purple} en="Hypervisor" op={clamp01(h1 * 3)} />}
+            {[598, 720, 842].map((x, i) => (f >= t1 + 22 + 4 * i ? <VmWin key={i} x={x} y={444 + osc(f, 2.4, 1.5, i)} w={106} h={80} col={VMC[i]} sc={pop(f, t1 + 22 + 4 * i, 200, 12)} /> : null))}
+            <Chip f={f} a={t1 + 30} x={720} y={345} en="Type 1: hardware virtualization" ru="прямо на железе" size={27} />
           </>
         )}
         {/* Type 2: laptop → Windows → hypervisor → VMs */}
         {f >= t2 + 2 && (
           <>
-            <Laptop x={1240} by={850} sc={lp} lit={fadeIn(f, t2 + 6, 8)} />
-            {f >= t2 + 10 && <Slab x={1240} y={633 - 60 * (1 - w2)} w={320} h={54} col={COL.blue} en="Windows" op={clamp01(w2 * 3)} g={winG} />}
-            {f >= t2 + 18 && <Slab x={1240} y={568 - 60 * (1 - h2)} w={320} h={54} col={COL.purple} en="Hypervisor" op={clamp01(h2 * 3)} />}
-            {[1185, 1295].map((x, i) => (f >= t2 + 26 + 4 * i ? <VmWin key={i} x={x} y={494 + osc(f, 2.4, 1.5, i + 1)} col={VMC[i + 1]} sc={pop(f, t2 + 26 + 4 * i, 200, 12)} /> : null))}
-            <Chip f={f} a={t2 + 30} x={1240} y={405} en="Type 2: hosted virtualization" ru="программа поверх Windows" size={27} />
+            <Laptop x={1240} by={850} sc={1.15 * lp} lit={fadeIn(f, t2 + 6, 8)} />
+            {f >= t2 + 10 && <Slab x={1240} y={603 - 60 * (1 - w2)} w={380} h={60} col={COL.blue} en="Windows" op={clamp01(w2 * 3)} g={winG} />}
+            {f >= t2 + 18 && <Slab x={1240} y={533 - 60 * (1 - h2)} w={380} h={60} col={COL.purple} en="Hypervisor" op={clamp01(h2 * 3)} />}
+            {[1178, 1302].map((x, i) => (f >= t2 + 26 + 4 * i ? <VmWin key={i} x={x} y={441 + osc(f, 2.4, 1.5, i + 1)} w={106} h={80} col={VMC[i + 1]} sc={pop(f, t2 + 26 + 4 * i, 200, 12)} /> : null))}
+            <Chip f={f} a={t2 + 30} x={1240} y={345} en="Type 2: hosted virtualization" ru="программа поверх Windows" size={27} />
           </>
         )}
       </>
@@ -469,7 +469,7 @@ const hyper: SceneDef = {
     return B({
       pose: ps(f, [[0, 'idle'], [no, 'explain'], [fld, 'point'], [mgr - 12, 'explain'], [mgr + 8, 'point'], [t1, 'explain'], [t1 + 22, 'point']]),
       emo: em(f, [[0, 'neutral'], [no, 'happy'], [vm, 'neutral'], [mgr, 'happy']]),
-      gaze: gz(f, [[0, STU_EYE()], [s2, STU_EYE()], [no, [760, 650]], [fld, [1040, 650]], [vm, [951, 560]], [mgr, [1430, 700]], [t1, [720, 620]], [t2, [1240, 620]]]),
+      gaze: gz(f, [[0, STU_EYE()], [s2, STU_EYE()], [no, [760, 650]], [fld, [1045, 650]], [vm, [958, 560]], [mgr, [1440, 700]], [t1, [720, 600]], [t2, [1240, 600]]]),
     });
   },
   stu: (f) => {
@@ -568,18 +568,18 @@ const pizza: SceneDef = {
     const arrive = [kit, base, box];
     // column A: kitchen, Max, OS and app icons
     const kp = pop(f, kit, 160, 11);
-    const kg = pb(L('kitchen_rent'), 580, 610, 260);
+    const kg = pb(L('kitchen_rent'), 580, 636, 290);
     const fire = kg.P(0.69, 0.47);
     const shelf: P2[] = [[kg.P(0.2, 0.165)[0], kg.P(0.2, 0.165)[1] - 20], [kg.P(0.38, 0.165)[0], kg.P(0.38, 0.165)[1] - 20]];
-    const icFrom: P2[] = [[480, 730], [680, 730]];
+    const icFrom: P2[] = [[478, 765], [682, 765]];
     const icA = [mx + 26, mx + 38];
     // column B: base, toppings tray, the shop
     const bp = prog(f, base, 16);
-    const bg = pb(L('pizza_base'), 895, 625, 210);
-    const tg = pb(L('toppings'), 1080, 466, 96);
+    const bg = pb(L('pizza_base'), 890, 650, 230);
+    const tg = pb(L('toppings'), 1082, 470, 100);
     // column C: the box, Olga, mail in a browser
     const xp = pop(f, box, 170, 10);
-    const xg = pb(L('pizza_box'), 1360, 595, 230);
+    const xg = pb(L('pizza_box'), 1360, 640, 250);
     const env = prog(f, mail + 14, 12);
     return (
       <>
@@ -589,24 +589,24 @@ const pizza: SceneDef = {
         <TC f={f} a={sum} term="Who manages what" def="From IaaS to SaaS the provider manages more and you manage less." ru="чем дальше, тем меньше работы тебе" hl={['provider manages more', 'you manage less']} />
         {PCX.map((cx, i) => (
           <Grp key={i} op={colOp(i)}>
-            <Title f={f} a={q + 5 * i} x={cx} y={300} text={PTT[i]} col={PCOL[i]} lit={lit[i]} />
-            <BigText f={f} at={q + 5 * i + 6} out={pz} x={cx} y={472} text="?" size={70} color="#C9CFDD" />
+            <Title f={f} a={q + 5 * i} x={cx} y={285} text={PTT[i]} col={PCOL[i]} lit={lit[i]} />
+            <BigText f={f} at={q + 5 * i + 6} out={pz} x={cx} y={470} text="?" size={70} color="#C9CFDD" />
             {f >= pz && (
               <Svg op={outF(f, arrive[i] + 2, 8)}>
-                <Plate x={cx} y={608} spin={Math.cos(2 * Math.PI * prog(f, pz + 3 * i, 22, (x) => x))} op={fadeIn(f, pz, 6)} />
+                <Plate x={cx} y={618} spin={Math.cos(2 * Math.PI * prog(f, pz + 3 * i, 22, (x) => x))} op={fadeIn(f, pz, 6)} />
               </Svg>
             )}
           </Grp>
         ))}
         {/* A: rent the kitchen = IaaS */}
         <Grp op={colOp(0)}>
-          {f >= kit && <Pic src={L('kitchen_rent')} x={580} y={610 - 110 * (1 - kp)} h={260} bottom op={clamp01(kp * 3)} />}
+          {f >= kit && <Pic src={L('kitchen_rent')} x={580} y={636 - 110 * (1 - kp)} h={290} bottom op={clamp01(kp * 3)} />}
           {f >= kit + 8 && (
             <Svg>
               <circle cx={fire[0]} cy={fire[1] + 4} r={22 + 5 * Math.sin(f / 2.3)} fill="#FFB347" opacity={0.35 + 0.15 * Math.sin(f / 1.7)} style={{filter: 'blur(6px)'}} />
             </Svg>
           )}
-          {f >= mx && <Pic src={K('max')} x={580} y={800 + hop(f, mx + 22, 10, 12)} h={160} bottom sc={pop(f, mx, 180, 12)} op={ex} />}
+          {f >= mx && <Pic src={K('max')} x={580} y={832 + hop(f, mx + 22, 10, 12)} h={170} bottom sc={pop(f, mx, 180, 12)} op={ex} />}
           {[0, 1].map((i) => {
             const a0 = mx + 4 + 4 * i;
             if (f < a0) return null;
@@ -619,8 +619,8 @@ const pizza: SceneDef = {
         </Grp>
         {/* B: ready base + own toppings = PaaS */}
         <Grp op={colOp(1)}>
-          {f >= base && <Pic src={L('pizza_base')} x={lerp(835, 895, bp)} y={625} h={210} bottom op={clamp01(bp * 2)} />}
-          {f >= base + 4 && <Pic src={L('toppings')} x={1080} y={466} h={96} bottom sc={pop(f, base + 4, 180, 12)} op={ex} />}
+          {f >= base && <Pic src={L('pizza_base')} x={lerp(830, 890, bp)} y={650} h={230} bottom op={clamp01(bp * 2)} />}
+          {f >= base + 4 && <Pic src={L('toppings')} x={1082} y={470} h={100} bottom sc={pop(f, base + 4, 180, 12)} op={ex} />}
           {f >= base + 18 && (
             <Svg>
               {PIECES.map((p, k) => {
@@ -634,17 +634,17 @@ const pizza: SceneDef = {
               })}
             </Svg>
           )}
-          {f >= app && <Pic src={K('shop')} x={975} y={800} h={140} bottom sc={pop(f, app, 180, 12)} op={ex} />}
+          {f >= app && <Pic src={K('shop')} x={980} y={832} h={140} bottom sc={pop(f, app, 180, 12)} op={ex} />}
           {f >= app + 10 && (
             <Svg op={ex}>
-              <line x1={978} y1={650} x2={lerp(978, 964, prog(f, app + 10, 10))} y2={lerp(650, 572, prog(f, app + 10, 10))} stroke={NAVY} strokeWidth={5} strokeDasharray="10 8" strokeLinecap="round" />
-              {f >= app + 20 && <path d="M 953 584 L 964 568 L 973 586" fill="none" stroke={NAVY} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />}
+              <line x1={982} y1={684} x2={lerp(982, 966, prog(f, app + 10, 10))} y2={lerp(684, 600, prog(f, app + 10, 10))} stroke={NAVY} strokeWidth={5} strokeDasharray="10 8" strokeLinecap="round" />
+              {f >= app + 20 && <path d="M 955 612 L 966 596 L 975 614" fill="none" stroke={NAVY} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />}
             </Svg>
           )}
         </Grp>
         {/* C: ready pizza in a box = SaaS */}
         <Grp op={colOp(2)}>
-          {f >= box && <Pic src={L('pizza_box')} x={1360} y={595} h={230} bottom sc={xp} rot={f < box + 20 ? 4 * Math.sin((f - box) / 2.5) * (1 - (f - box) / 20) : 0} />}
+          {f >= box && <Pic src={L('pizza_box')} x={1360} y={640} h={250} bottom sc={xp} rot={f < box + 20 ? 4 * Math.sin((f - box) / 2.5) * (1 - (f - box) / 20) : 0} />}
           {f >= box + 10 && (
             <Svg>
               {[0, 1, 2].map((i) => {
@@ -656,9 +656,9 @@ const pizza: SceneDef = {
               })}
             </Svg>
           )}
-          {f >= mail && <Pic src={K('olga')} x={1280} y={800} h={160} bottom sc={pop(f, mail, 180, 12)} op={ex} />}
+          {f >= mail && <Pic src={K('olga')} x={1276} y={832} h={170} bottom sc={pop(f, mail, 180, 12)} op={ex} />}
           {f >= mail + 4 && (
-            <Win x={1430} y={722} w={150} h={105} sc={pop(f, mail + 4, 180, 12)} op={ex} bar={COL.coral}>
+            <Win x={1432} y={770} w={150} h={105} sc={pop(f, mail + 4, 180, 12)} op={ex} bar={COL.coral}>
               <svg width={140} height={45} style={{position: 'absolute', left: 0, top: 4, overflow: 'visible'}}>
                 <rect x={42} y={6} width={56} height={36} rx={5} fill="#FFF6D8" stroke={NAVY} strokeWidth={3} />
                 <path d={`M 42 ${6 + 18 * env} L 70 ${6 + 18 * env + (24 - 36 * env)} L 98 ${6 + 18 * env}`} transform={`translate(0 ${-18 * env})`} fill="#FFE08A" stroke={NAVY} strokeWidth={3} strokeLinejoin="round" />
@@ -672,18 +672,18 @@ const pizza: SceneDef = {
           const v = PBAR[i] * prog(f, sum + 10 + 6 * i, 18);
           const g = pulse(f, yes + 6 * i, 1, 16);
           return (
-            <div key={i} style={{position: 'absolute', left: cx - 150, top: 646, width: 300, height: 44, borderRadius: 22, border: `4px solid ${NAVY}`, background: '#fff', boxSizing: 'border-box', overflow: 'hidden', opacity: fadeIn(f, sum + 8, 8), boxShadow: g > 0.02 ? `0 0 0 ${8 * g}px ${COL.yellow}B0` : undefined}}>
+            <div key={i} style={{position: 'absolute', left: cx - 150, top: 658, width: 300, height: 44, borderRadius: 22, border: `4px solid ${NAVY}`, background: '#fff', boxSizing: 'border-box', overflow: 'hidden', opacity: fadeIn(f, sum + 8, 8), boxShadow: g > 0.02 ? `0 0 0 ${8 * g}px ${COL.yellow}B0` : undefined}}>
               <div style={{width: `${v * 100}%`, height: '100%', background: ORG, borderRight: v > 0.02 ? `4px solid ${NAVY}` : undefined, boxSizing: 'border-box'}} />
               <svg width={300} height={44} style={{position: 'absolute', left: 0, top: -4, overflow: 'visible'}}><Wrench x={24} y={22} s={0.85} /></svg>
             </div>
           );
         })}
-        {PCX.map((cx, i) => <CapW key={i} x={cx} y={712} w={340} en={PCAP[i][0]} ru={PCAP[i][1]} op={fadeIn(f, sum + 16 + 6 * i, 8)} />)}
+        {PCX.map((cx, i) => <CapW key={i} x={cx} y={722} w={340} en={PCAP[i][0]} ru={PCAP[i][1]} op={fadeIn(f, sum + 16 + 6 * i, 8)} />)}
         {f >= yes + 4 && (
           <Svg>
-            <line x1={470} y1={826} x2={lerp(470, 1450, prog(f, yes + 4, 18))} y2={826} stroke={NAVY} strokeWidth={13} strokeLinecap="round" />
-            <line x1={470} y1={826} x2={lerp(470, 1450, prog(f, yes + 4, 18))} y2={826} stroke={COL.yellow} strokeWidth={6} strokeLinecap="round" />
-            {f >= yes + 20 && <path d="M 1442 808 L 1474 826 L 1442 844 Z" fill={COL.yellow} stroke={NAVY} strokeWidth={4} strokeLinejoin="round" />}
+            <line x1={470} y1={842} x2={lerp(470, 1450, prog(f, yes + 4, 18))} y2={842} stroke={NAVY} strokeWidth={13} strokeLinecap="round" />
+            <line x1={470} y1={842} x2={lerp(470, 1450, prog(f, yes + 4, 18))} y2={842} stroke={COL.yellow} strokeWidth={6} strokeLinecap="round" />
+            {f >= yes + 20 && <path d="M 1442 824 L 1474 842 L 1442 860 Z" fill={COL.yellow} stroke={NAVY} strokeWidth={4} strokeLinejoin="round" />}
           </Svg>
         )}
       </>
@@ -694,7 +694,7 @@ const pizza: SceneDef = {
     return B({
       pose: ps(f, [[0, 'explain'], [kit, 'point'], [ia, 'explain'], [mx, 'point'], [base - 10, 'explain'], [base + 4, 'point'], [pa, 'explain'], [app, 'point'], [box - 10, 'explain'], [box + 4, 'point'], [sa, 'explain'], [s3, 'idle'], [yes, 'cheer']]),
       emo: em(f, [[0, 'neutral'], [kit, 'happy'], [s3, 'neutral'], [yes, 'proud']]),
-      gaze: gz(f, [[0, [960, 450]], [kit, [580, 480]], [mx, [580, 700]], [base, [900, 520]], [app, [975, 720]], [box, [1360, 480]], [mail, [1400, 720]], [s3, STU_EYE()], [yes, [970, 660]]]),
+      gaze: gz(f, [[0, [960, 450]], [kit, [580, 490]], [mx, [580, 740]], [base, [900, 540]], [app, [980, 760]], [box, [1360, 520]], [mail, [1400, 760]], [s3, STU_EYE()], [yes, [970, 680]]]),
     });
   },
   stu: (f) => {
@@ -709,22 +709,51 @@ const pizza: SceneDef = {
 };
 
 /* =================================================================== 4 DEPLOY: own car, bus, both, a shared minibus */
+/** stack of n coins (svg), the k-th drops in at frame a + 5k */
+const CoinStack: React.FC<{f: number; a: number; x: number; by: number; n: number}> = ({f, a, x, by, n}) => (
+  <g>
+    {Array.from({length: n}).map((_, k) => {
+      if (f < a + 5 * k) return null;
+      const t = prog(f, a + 5 * k, 10, (v) => v * v);
+      const y = by - 12 * k - 9;
+      return (
+        <g key={k} transform={`translate(${x} ${lerp(y - 70, y, t)})`} opacity={clamp01(t * 3)}>
+          <path d="M -28 -4 V 5 A 28 9 0 0 0 28 5 V -4 Z" fill="#E0A21F" stroke={NAVY} strokeWidth={3} strokeLinejoin="round" />
+          <ellipse cx={0} cy={-4} rx={28} ry={9} fill={COL.yellow} stroke={NAVY} strokeWidth={3} />
+        </g>
+      );
+    })}
+  </g>
+);
+const Badge: React.FC<{x: number; y: number; ok: boolean; s?: number}> = ({x, y, ok, s = 1}) =>
+  s <= 0.001 ? null : (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <circle r={17} fill={ok ? COL.green : COL.red} stroke={NAVY} strokeWidth={3.5} />
+      {ok ? <path d="M -8 0 L -2 6 L 8 -6" stroke="#fff" strokeWidth={4.5} fill="none" strokeLinecap="round" strokeLinejoin="round" /> : <path d="M -6 -6 L 6 6 M 6 -6 L -6 6" stroke="#fff" strokeWidth={4.5} strokeLinecap="round" />}
+    </g>
+  );
+const Hosp: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) =>
+  s <= 0.001 ? null : (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <circle r={26} fill="#fff" stroke={NAVY} strokeWidth={4} />
+      <path d="M -5 -15 H 5 V -5 H 15 V 5 H 5 V 15 H -5 V 5 H -15 V -5 H -5 Z" fill={COL.red} stroke={NAVY} strokeWidth={2.5} strokeLinejoin="round" />
+    </g>
+  );
 const deploy: SceneDef = {
   id: 'deploy',
   tint: ['#ECF8F1', '#CDEBD9'],
   Stage: ({f}) => {
     const who = C('b10.who'), car = C('b10.car'), bus = C('b10.bus'), mix = C('b11.mix'), van = C('b11.van');
     const road = prog(f, who, 14);
-    const cx = lerp(458, 520, prog(f, car, 20)), bx = lerp(862, 925, prog(f, bus, 22)), vx = lerp(1318, 1380, prog(f, van, 20));
-    const busTilt = f >= bus + 20 && f < bus + 40 ? 2.4 * Math.sin(((f - bus - 20) / 20) * Math.PI) : 0;
-    const hy = Math.max(pulse(f, mix + 8, 2, 14), 0);
-    // tiny Max: car → bus, then bus → car
+    const cp = pop(f, car, 170, 12);
+    const bx = lerp(912, 950, prog(f, bus, 22)), vx = lerp(1340, 1372, prog(f, van, 20));
+    const busTilt = f >= bus + 22 && f < bus + 42 ? 2.2 * Math.sin(((f - bus - 22) / 20) * Math.PI) : 0;
+    const hy = pulse(f, mix + 8, 2, 14);
     const h1 = prog(f, mix + 6, 20, (x) => x), h2 = prog(f, mix + 44, 20, (x) => x);
-    const inBus = f >= mix + 26 && f < mix + 44;
     let mxP: P2 | null = null;
-    if (f >= mix + 6 && f < mix + 26) mxP = arcPt(h1, 612, 778, 780, 778, 70);
-    if (f >= mix + 44 && f < mix + 64) mxP = arcPt(h2, 780, 778, 612, 778, 70);
-    const carHonk = f >= car + 18 && f < car + 40;
+    if (f >= mix + 6 && f < mix + 26) mxP = arcPt(h1, 652, 846, 760, 846, 80);
+    if (f >= mix + 44 && f < mix + 64) mxP = arcPt(h2, 760, 846, 652, 846, 80);
+    const honk = f >= car + 16 && f < car + 40;
     return (
       <>
         <TC f={f} a={car} out={bus - 2} term="Private cloud" def="Hosted on a private platform: more control over data, but more expensive." ru="своё облако: контроль твой, но дорого" hl={['more control', 'more expensive']} />
@@ -734,45 +763,59 @@ const deploy: SceneDef = {
         {/* the road */}
         {road > 0 && (
           <Svg>
-            <rect x={380} y={770} width={1180 * road} height={70} fill="#8E98AE" />
-            <line x1={380} y1={770} x2={380 + 1180 * road} y2={770} stroke={NAVY} strokeWidth={5} />
-            <line x1={380} y1={842} x2={380 + 1180 * road} y2={842} stroke={NAVY} strokeWidth={6} />
-            <rect x={380} y={845} width={1180 * road} height={8} fill="#C9D2E2" />
-            <line x1={392} y1={806} x2={Math.max(392, 368 + 1180 * road)} y2={806} stroke="#fff" strokeWidth={6} strokeDasharray="44 36" strokeDashoffset={f * 5} strokeLinecap="round" />
+            <rect x={400} y={800} width={1140 * road} height={66} fill="#8E98AE" />
+            <line x1={400} y1={800} x2={400 + 1140 * road} y2={800} stroke={NAVY} strokeWidth={5} />
+            <line x1={400} y1={868} x2={400 + 1140 * road} y2={868} stroke={NAVY} strokeWidth={6} />
+            <rect x={400} y={871} width={1140 * road} height={8} fill="#C9D2E2" />
+            <line x1={414} y1={834} x2={Math.max(414, 386 + 1140 * road)} y2={834} stroke="#fff" strokeWidth={6} strokeDasharray="44 36" strokeDashoffset={f * 5} strokeLinecap="round" />
           </Svg>
         )}
-        {/* private: own car */}
+        {/* private: own car — the wheel is yours, but many coins */}
         {f >= car && (
           <>
-            {f < car + 24 && (
+            <Svg>
+              {[0, 1, 2].map((k) => {
+                const q = (((f - car) / 24 + k / 3) % 1 + 1) % 1;
+                return <Puff key={k} x={418 - 6 * q} y={842 - 40 * q} r={7 + 9 * q} op={0.8 * (1 - q) * fadeIn(f, car, 6)} col="#EEF1F6" />;
+              })}
+            </Svg>
+            <Pic src={L('car_private')} x={535} y={862 + osc(f, 1.2, 1.5)} h={200} bottom sc={cp} style={{filter: glowF(COL.yellow, hy)}} />
+            {honk && (
               <Svg>
-                {[0, 1].map((k) => {
-                  const s = clamp01((f - car - k * 7) / 16);
-                  return s > 0 && s < 1 ? <Puff key={k} x={cx - 112 - 30 * s} y={812 - 10 * s} r={8 + 8 * s} op={0.85 * (1 - s)} col="#EEF1F6" /> : null;
-                })}
-              </Svg>
-            )}
-            <Pic src={L('car_private')} x={cx} y={835 + (f < car + 20 ? osc(f, 0.25, 2) : osc(f, 1.6, 1))} h={150} bottom op={fadeIn(f, car, 8)} style={{filter: glowF(COL.yellow, hy)}} />
-            {carHonk && (
-              <Svg>
-                {[0, 1, 2].map((k) => <path key={k} d={`M ${cx + 112 + k * 12} ${742 - k * 6} q 10 14 0 28`} fill="none" stroke={NAVY} strokeWidth={4} strokeLinecap="round" opacity={(Math.floor((f - car) / 4) + k) % 3 === 0 ? 0.2 : 0.9} />)}
+                {[0, 1, 2].map((k) => <path key={k} d={`M ${678 + k * 13} ${712 - k * 6} q 11 15 0 30`} fill="none" stroke={NAVY} strokeWidth={4} strokeLinecap="round" opacity={(Math.floor((f - car) / 4) + k) % 3 === 0 ? 0.2 : 0.9} />)}
               </Svg>
             )}
           </>
         )}
-        {/* public: city bus */}
-        {f >= bus && (
-          <Pic src={L('city_bus')} x={bx} y={835 + osc(f, 1.4, 1.2)} h={190} bottom op={fadeIn(f, bus, 8)} rot={busTilt} style={{transformOrigin: '90% 100%', filter: glowF(COL.yellow, hy)}} />
+        {f >= car + 14 && (
+          <>
+            <Pic src={PO('l13_7')} x={470} y={470} h={100} sc={pop(f, car + 14, 190, 12)} rot={osc(f, 2.4, 6)} />
+            <Svg>
+              <Badge x={508} y={506} ok s={pop(f, car + 22, 220, 12)} />
+              <CoinStack f={f} a={car + 26} x={612} by={522} n={4} />
+            </Svg>
+          </>
         )}
-        {/* community: a shared minibus of hospitals */}
-        {f >= van && <Pic src={L('med_shuttle')} x={vx} y={835 + osc(f, 1.5, 1.2, 1)} h={160} bottom op={fadeIn(f, van, 8)} />}
+        {/* public: city bus — someone else drives, one coin */}
+        {f >= bus && <Pic src={L('city_bus')} x={bx} y={862 + osc(f, 1.4, 1.2)} h={250} bottom op={fadeIn(f, bus, 8)} rot={busTilt} style={{transformOrigin: '90% 100%', filter: glowF(COL.yellow, hy)}} />}
+        {f >= bus + 14 && (
+          <>
+            <Pic src={PO('l13_7')} x={880} y={420} h={90} sc={pop(f, bus + 14, 190, 12)} rot={osc(f, 2.4, 6, 1)} />
+            <Svg>
+              <Badge x={914} y={452} ok={false} s={pop(f, bus + 22, 220, 12)} />
+              <CoinStack f={f} a={bus + 26} x={1022} by={466} n={1} />
+            </Svg>
+          </>
+        )}
+        {/* community: one minibus for several hospitals */}
+        {f >= van && <Pic src={L('med_shuttle')} x={vx} y={862 + osc(f, 1.5, 1.2, 1)} h={210} bottom op={fadeIn(f, van, 8)} />}
+        {f >= van + 14 && <Svg>{([[1298, 478], [1372, 456], [1446, 478]] as P2[]).map(([x, y], i) => <Hosp key={i} x={x} y={y + osc(f, 2, 2, i)} s={pop(f, van + 14 + 5 * i, 200, 12)} />)}</Svg>}
         {/* hybrid: Max rides one way by car, the other way by bus */}
         {mxP && <Pic src={K('max')} x={mxP[0]} y={mxP[1]} h={62} bottom rot={6 * Math.sin(f / 2)} />}
-        {inBus && <Svg><circle cx={780} cy={760} r={14 * (1 - prog(f, mix + 26, 8))} fill={COL.yellow} opacity={0.7} /></Svg>}
-        <Chip f={f} a={car + 6} x={520} y={612} en="Private cloud" ru="своё облако" />
-        <Chip f={f} a={bus + 6} x={925} y={575} en="Public cloud" ru="общее облако" />
-        <BigText f={f} at={mix} x={722} y={612} text="+" size={84} color={COL.yellow} />
-        <Chip f={f} a={van + 6} x={1380} y={612} en="Community cloud" ru="облако отрасли" />
+        <Chip f={f} a={car + 6} x={535} y={595} en="Private cloud" ru="своё облако" />
+        <Chip f={f} a={bus + 6} x={950} y={548} en="Public cloud" ru="общее облако" />
+        <BigText f={f} at={mix} x={742} y={585} text="+" size={84} color={COL.yellow} />
+        <Chip f={f} a={van + 6} x={1372} y={588} en="Community cloud" ru="облако отрасли" />
       </>
     );
   },
@@ -781,7 +824,7 @@ const deploy: SceneDef = {
     return B({
       pose: ps(f, [[0, 'idle'], [who, 'explain'], [car, 'point'], [bus - 8, 'explain'], [bus + 6, 'point'], [mix, 'explain'], [van, 'point']]),
       emo: em(f, [[0, 'neutral'], [car, 'happy'], [mix, 'neutral'], [van, 'happy']]),
-      gaze: gz(f, [[0, STU_EYE()], [who, [960, 800]], [car, [520, 750]], [bus, [925, 720]], [mix, [720, 700]], [van, [1380, 740]]]),
+      gaze: gz(f, [[0, STU_EYE()], [who, [960, 830]], [car, [535, 720]], [car + 20, [540, 490]], [bus, [950, 700]], [bus + 20, [950, 440]], [mix, [720, 760]], [van, [1372, 720]]]),
     });
   },
   stu: (f) => {
@@ -789,7 +832,7 @@ const deploy: SceneDef = {
     return S({
       pose: ps(f, [[0, 'idle'], [car + 10, 'thumb'], [bus, 'idle'], [mix, 'think'], [van, 'idle']]),
       emo: em(f, [[0, 'neutral'], [car + 10, 'happy'], [bus, 'surprised'], [mix, 'think'], [van, 'happy']]),
-      gaze: gz(f, [[0, [520, 760]], [bus, [925, 720]], [mix, [700, 740]], [van, [1380, 740]]]),
+      gaze: gz(f, [[0, [535, 760]], [bus, [950, 720]], [mix, [700, 780]], [van, [1372, 740]]]),
       jump: hop(f, bus + 4, 12, 22),
     });
   },
@@ -798,8 +841,8 @@ const deploy: SceneDef = {
 /* =================================================================== 5 SHARE: renting a flat = shared responsibility */
 const ROOF: P2[] = [[0.01, 0.31], [0.2, 0.14], [0.8, 0.14], [0.99, 0.31]];
 const PIPES: P2[][] = [[[0.49, 0.32], [0.49, 0.92]], [[0.1, 0.925], [0.81, 0.925]]];
-const TABX = [1165, 1290, 1415];
-const BRY = [416, 502, 588, 674];
+const TABX = [1150, 1290, 1430];
+const BRY = [412, 504, 596, 688];
 const BRK: [string, string][] = [['Data', 'данные'], ['Application', 'программы'], ['Operating system', 'система'], ['Physical', 'железо и здания']];
 const BLUE2 = '#8DB8FF';
 const ORG2 = '#FFC48A';
@@ -886,7 +929,7 @@ const share: SceneDef = {
             {TABX.map((x, i) => {
               const on = tabOn(i);
               return (
-                <div key={i} style={{position: 'absolute', left: x - 55, top: 300, width: 110, height: 46, borderRadius: 23, border: `4px solid ${NAVY}`, boxSizing: 'border-box', background: on > 0.5 ? COL.yellow : '#fff', transform: `scale(${pop(f, ia + 16 + 3 * i, 200, 12) * (1 + 0.08 * on)})`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 26, color: NAVY}}>{PTT[i]}</div>
+                <div key={i} style={{position: 'absolute', left: x - 60, top: 300, width: 120, height: 46, borderRadius: 23, border: `4px solid ${NAVY}`, boxSizing: 'border-box', background: on > 0.5 ? COL.yellow : '#fff', transform: `scale(${pop(f, ia + 16 + 3 * i, 200, 12) * (1 + 0.08 * on)})`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 26, color: NAVY}}>{PTT[i]}</div>
               );
             })}
             {BRK.map(([en, ru], i) => {
@@ -896,23 +939,23 @@ const share: SceneDef = {
               const isData = i === 0;
               const g = isData ? dataG : 0;
               return (
-                <div key={i} style={{position: 'absolute', left: 1110, top: BRY[i] - 36, width: 360, height: 72, borderRadius: 14, border: `4px solid ${NAVY}`, boxSizing: 'border-box', background: '#fff', overflow: 'hidden', transform: `scale(${p})`, boxShadow: g > 0.02 ? `0 0 0 ${8 * g}px ${ORG}AA` : '0 4px 0 rgba(33,41,63,0.10)', fontFamily: FONT}}>
+                <div key={i} style={{position: 'absolute', left: 1090, top: BRY[i] - 40, width: 400, height: 80, borderRadius: 14, border: `4px solid ${NAVY}`, boxSizing: 'border-box', background: '#fff', overflow: 'hidden', transform: `scale(${p})`, boxShadow: g > 0.02 ? `0 0 0 ${8 * g}px ${ORG}AA` : '0 4px 0 rgba(33,41,63,0.10)', fontFamily: FONT}}>
                   <div style={{position: 'absolute', left: 0, top: 0, right: 0, bottom: 0, background: ORG2, opacity: fillO}} />
                   <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: `${blueF[i] * 100}%`, background: BLUE2}} />
                   {i === 1 && stripe > 0 && <div style={{position: 'absolute', left: 0, top: 0, right: 0, bottom: 0, opacity: stripe, background: `repeating-linear-gradient(135deg, ${BLUE2} 0px, ${BLUE2} 14px, ${ORG2} 14px, ${ORG2} 28px)`}} />}
-                  <svg width={60} height={64} style={{position: 'absolute', left: 4, top: 0, overflow: 'visible'}}>
-                    <BrickIcon k={i} x={26} y={32} />
-                    {isData && f >= dt + 6 && <Lockette x={48} y={42} s={pop(f, dt + 6, 220, 12)} />}
+                  <svg width={64} height={72} style={{position: 'absolute', left: 4, top: 0, overflow: 'visible'}}>
+                    <BrickIcon k={i} x={28} y={36} />
+                    {isData && f >= dt + 6 && <Lockette x={50} y={48} s={pop(f, dt + 6, 220, 12)} />}
                   </svg>
-                  <div style={{position: 'absolute', left: 66, top: 7, whiteSpace: 'nowrap'}}>
-                    <div style={{fontSize: 26, fontWeight: 800, color: NAVY, lineHeight: 1.1}}>{en}</div>
-                    <div style={{fontSize: 20, fontWeight: 600, color: '#4A5470', lineHeight: 1.2}}>{isData && f >= dt + 6 ? 'данные — всегда на тебе' : ru}</div>
+                  <div style={{position: 'absolute', left: 74, top: 8, whiteSpace: 'nowrap'}}>
+                    <div style={{fontSize: 28, fontWeight: 800, color: NAVY, lineHeight: 1.1}}>{en}</div>
+                    <div style={{fontSize: 21, fontWeight: 600, color: '#4A5470', lineHeight: 1.2}}>{isData && f >= dt + 6 ? 'данные — всегда на тебе' : ru}</div>
                   </div>
                 </div>
               );
             })}
             {f >= ia + 30 && (
-              <div style={{position: 'absolute', left: 1110, top: 746, width: 360, display: 'flex', justifyContent: 'center', gap: 34, fontFamily: FONT, opacity: fadeIn(f, ia + 30, 8)}}>
+              <div style={{position: 'absolute', left: 1090, top: 752, width: 400, display: 'flex', justifyContent: 'center', gap: 34, fontFamily: FONT, opacity: fadeIn(f, ia + 30, 8)}}>
                 {[[BLUE2, 'CSP', ''], [ORG2, 'you', ' · ты']].map(([c, en, ru], i) => (
                   <div key={i} style={{display: 'flex', alignItems: 'center', gap: 10, whiteSpace: 'nowrap'}}>
                     <div style={{width: 30, height: 30, borderRadius: 8, background: c, border: `3px solid ${NAVY}`}} />
@@ -932,7 +975,7 @@ const share: SceneDef = {
     return B({
       pose: ps(f, [[0, 'idle'], [flat, 'explain'], [own, 'point'], [ten, 'point'], [csp + 10, 'explain'], [ia, 'point'], [dt, 'cheer']]),
       emo: em(f, [[0, 'neutral'], [flat, 'think'], [own, 'neutral'], [sr, 'happy'], [dt, 'proud']]),
-      gaze: gz(f, [[0, [700, 600]], [s4, STU_EYE()], [flat, [860, 620]], [own, [495, 650]], [ten, [1215, 650]], [csp, [495, 600]], [sr, [860, 620]], [ia, [1290, 560]], [sa, [1290, 520]], [dt, [1290, 416]]]),
+      gaze: gz(f, [[0, [700, 600]], [s4, STU_EYE()], [flat, [860, 620]], [own, [495, 650]], [ten, [1215, 650]], [csp, [495, 600]], [sr, [860, 620]], [ia, [1290, 560]], [sa, [1290, 520]], [dt, [1290, 412]]]),
     });
   },
   stu: (f) => {
@@ -1061,14 +1104,14 @@ const threats: SceneDef = {
           {f >= api && [0, 1].map((i) => {
             const y = i === 0 ? 700 : 800;
             const tilt = f >= land && f < land + 18 ? -10 * Math.sin(((f - land) / 18) * Math.PI) : osc(f, 1.6, 2, i);
-            return <Pic key={i} src={PO(i === 0 ? 'l07_7' : 'l13_2')} x={1190} y={y + (i === 0 ? 40 : 40)} h={80} bottom sc={pop(f, api + 4 + 5 * i, 200, 12)} rot={tilt} />;
+            return <Pic key={i} src={PO(i === 0 ? 'l07_7' : 'l13_2')} x={1195} y={i === 0 ? 738 : 848} h={90} bottom sc={pop(f, api + 4 + 5 * i, 200, 12)} rot={tilt} />;
           })}
           {f >= api + 12 && (
             <Svg>
               {[0, 1].map((i) => {
                 const t = prog(f, api + 12 + 10 * i, 16, (x) => x);
                 if (t <= 0 || t >= 1) return null;
-                const [x, y] = arcPt(t, 1160, i === 0 ? 680 : 780, SLOT[0] + 30, SLOT[1], 90);
+                const [x, y] = arcPt(t, 1162, i === 0 ? 690 : 800, SLOT[0] + 30, SLOT[1], 90);
                 return <rect key={i} x={x - 13} y={y - 9} width={26} height={18} rx={3} fill="#fff" stroke={NAVY} strokeWidth={3} transform={`rotate(${t * 180} ${x} ${y})`} />;
               })}
               {f >= hit && f < land && (() => {
@@ -1123,8 +1166,10 @@ const threats: SceneDef = {
 };
 
 /* =================================================================== 7 SPRAWL: ten forgotten plots */
-const SPC: P2[] = [[680, 555], [835, 555], [990, 555], [1145, 555], [1300, 555], [680, 700], [835, 700], [990, 700], [1145, 700], [1300, 700]];
-const KEEP: P2[] = [[700, 640], [860, 640]];
+const SPC: P2[] = [[675, 548], [830, 548], [985, 548], [1140, 548], [1295, 548], [675, 698], [830, 698], [985, 698], [1140, 698], [1295, 698]];
+const KEEP: P2[] = [[690, 650], [885, 650]];
+const RMO = [5, 6, 7, 2, 8, 3, 9, 4];
+const rmA = (k: number, fx: number) => fx + 16 + 4 * RMO.indexOf(k);
 const CalPage: React.FC<{x: number; y: number; n: string; flip: number; sc?: number; op?: number}> = ({x, y, n, flip, sc = 1, op = 1}) =>
   op <= 0 || sc <= 0.001 ? null : (
     <div style={{position: 'absolute', left: x - 55, top: y - 55, width: 110, height: 110, opacity: op, transform: `scale(${sc}) scaleY(${Math.max(0.05, Math.abs(Math.cos(Math.PI * flip)))})`, background: '#fff', border: `4px solid ${NAVY}`, borderRadius: 14, boxSizing: 'border-box', overflow: 'hidden', fontFamily: FONT, textAlign: 'center', boxShadow: '0 6px 0 rgba(33,41,63,0.12)'}}>
@@ -1144,7 +1189,7 @@ const sprawl: SceneDef = {
     const calT = clamp01((f - old - 4) / 40);
     const calI = Math.min(3, Math.floor(calT * 4));
     const calFlip = (calT * 4) % 1;
-    const move = prog(f, fx + 20, 18);
+    const move = prog(f, fx + 34, 18);
     return (
       <>
         <TC f={f} a={sp} out={fx - 2} term="VM sprawl" def="Many VM instances not properly managed: left running, they become outdated and vulnerable." ru="расползание: забытые машины работают без обновлений" hl={['not properly managed', 'outdated and vulnerable']} />
@@ -1186,18 +1231,19 @@ const sprawl: SceneDef = {
             const a = k === 0 ? ez + 30 : te + 3 * (k - 1);
             if (f < a) return null;
             const keep = k < 2;
-            const rm = keep ? 0 : prog(f, fx + 20 + 4 * (k - 2), 10);
+            const rm = keep ? 0 : prog(f, rmA(k, fx), 10);
             if (rm >= 1) return null;
-            const og = prog(f, old + 10 + 2 * k, 12) * (1 - (keep ? prog(f, fx + 30, 12) : 0));
+            const og = prog(f, old + 10 + 2 * k, 12) * (1 - (keep ? prog(f, fx + 40, 12) : 0));
+            const ph = keep ? lerp(130, 150, move) : 130;
             const [x, y] = keep ? [lerp(px, KEEP[k][0], move), lerp(py, KEEP[k][1], move)] : [px, py];
             const sc = pop(f, a, 220, 12) * (1 - rm);
-            const og2 = pb(L('overgrown_plot'), x, y + 60, 120);
-            const sprink = (f >= old && f < fx + 20) || (keep && f >= old);
-            const spr = pb(L('fresh_plot'), x, y + 60, 120).P(0.76, 0.16);
+            const og2 = pb(L('overgrown_plot'), x, y + ph / 2, ph);
+            const sprink = (f >= old && f < fx + 16) || (keep && f >= old);
+            const spr = pb(L('fresh_plot'), x, y + ph / 2, ph).P(0.76, 0.16);
             return (
               <React.Fragment key={k}>
-                <Pic src={L('fresh_plot')} x={x} y={y} h={120} sc={sc} op={1 - og} />
-                {og > 0 && <Pic src={L('overgrown_plot')} x={x} y={y} h={120} sc={sc} op={og} />}
+                <Pic src={L('fresh_plot')} x={x} y={y} h={ph} sc={sc} op={1 - og} />
+                {og > 0 && <Pic src={L('overgrown_plot')} x={x} y={y} h={ph} sc={sc} op={og} />}
                 {sprink && sc > 0.5 && (
                   <Svg>
                     {[0, 1].map((j) => {
@@ -1207,23 +1253,23 @@ const sprawl: SceneDef = {
                     })}
                   </Svg>
                 )}
-                {k >= 5 && f >= ho && f < fx + 20 && (
+                {k >= 5 && f >= ho && f < fx + 16 && (
                   <Svg>
-                    <rect x={og2.x0 + 0.31 * og2.w} y={og2.y0 + 0.72 * og2.h} width={0.33 * og2.w} height={0.2 * og2.h} rx={8} fill="none" stroke={COL.red} strokeWidth={4.5} opacity={(0.55 + 0.45 * Math.sin((f - ho) / 3 + k)) * outF(f, fx + 14, 6)} style={{filter: 'drop-shadow(0 0 5px #F2545B)'}} />
+                    <rect x={og2.x0 + 0.31 * og2.w} y={og2.y0 + 0.72 * og2.h} width={0.33 * og2.w} height={0.2 * og2.h} rx={8} fill="none" stroke={COL.red} strokeWidth={4.5} opacity={(0.55 + 0.45 * Math.sin((f - ho) / 3 + k)) * outF(f, fx + 8, 6)} style={{filter: 'drop-shadow(0 0 5px #F2545B)'}} />
                   </Svg>
                 )}
-                {!keep && <Burst f={f} at={fx + 20 + 4 * (k - 2)} x={px} y={py} r={60} color="#AEB6C8" n={8} />}
+                {!keep && <Burst f={f} at={rmA(k, fx)} x={px} y={py} r={64} color="#AEB6C8" n={8} />}
               </React.Fragment>
             );
           })}
           {/* time passes */}
-          {f >= old && f < fx + 10 && <CalPage x={1455} y={470} n={pages[calI]} flip={calT < 1 ? calFlip : 0} sc={pop(f, old, 200, 12)} op={outF(f, fx, 8)} />}
+          {f >= old && f < fx + 10 && <CalPage x={985} y={400} n={pages[calI]} flip={calT < 1 ? calFlip : 0} sc={pop(f, old, 200, 12)} op={outF(f, fx, 8)} />}
           {/* the hacker finds the holes */}
-          {f >= ho && f < fx + 14 && <Pic src={K('hacker')} x={1462} y={850} h={220} bottom op={fadeIn(f, ho, 10) * outF(f, fx + 2, 10)} sc={1 - 0.3 * prog(f, fx, 12)} rot={-8 * prog(f, ho + 8, 12)} />}
+          {f >= ho && f < fx + 14 && <Pic src={K('hacker')} x={1460} y={850} h={230} bottom op={fadeIn(f, ho, 10) * outF(f, fx + 2, 10)} sc={1 - 0.3 * prog(f, fx, 12)} rot={-8 * prog(f, ho + 8, 12)} />}
           {/* protect the two that are needed */}
-          {f >= gd && KEEP.map(([x, y], i) => <Svg key={i}><Shield x={x} y={y + 44} s={1.05 * pop(f, gd + 5 * i, 220, 12)} /></Svg>)}
+          {f >= gd && KEEP.map(([x, y], i) => <Svg key={i}><Shield x={x} y={y + 62} s={1.15 * pop(f, gd + 5 * i, 220, 12)} /></Svg>)}
         </div>
-        <Rows f={f} a={gd + 4} x={1250} y={620} w={480} rows={[['Close unneeded ports', 'закрой лишние порты и службы'], ['Antimalware, updated', 'антивирус с обновлениями'], ['Host firewall, IDS/IPS', 'свой файрвол и IDS/IPS'], ['Least privilege accounts', 'минимум прав у аккаунтов']]} />
+        <Rows f={f} a={gd + 4} x={1272} y={620} w={480} rows={[['Close unneeded ports', 'закрой лишние порты и службы'], ['Antimalware, updated', 'антивирус с обновлениями'], ['Host firewall, IDS/IPS', 'свой файрвол и IDS/IPS'], ['Least privilege accounts', 'минимум прав у аккаунтов']]} />
       </>
     );
   },
@@ -1232,7 +1278,7 @@ const sprawl: SceneDef = {
     return B({
       pose: ps(f, [[0, 'idle'], [ez, 'explain'], [te, 'point'], [old, 'explain'], [ho, 'point'], [sp, 'explain'], [gd, 'cheer']]),
       emo: em(f, [[0, 'neutral'], [old, 'worried'], [fx, 'neutral'], [gd, 'happy']]),
-      gaze: gz(f, [[0, [500, 650]], [te, [990, 620]], [old, [1455, 470]], [ho, [1400, 700]], [sp, STU_EYE()], [fx, [500, 520]], [gd, [1100, 620]]]),
+      gaze: gz(f, [[0, [500, 650]], [te, [985, 620]], [old, [985, 400]], [ho, [1400, 700]], [sp, STU_EYE()], [fx, [500, 520]], [gd, [1100, 620]]]),
     });
   },
   stu: (f) => {
@@ -1249,9 +1295,18 @@ const sprawl: SceneDef = {
 /* =================================================================== 8 MICRO: the egg carton */
 const EGF: P2[] = [[0.132, 0.694], [0.281, 0.695], [0.426, 0.694], [0.568, 0.693], [0.716, 0.692], [0.863, 0.693]];
 const EGBK: P2[] = [[0.166, 0.473], [0.302, 0.474], [0.432, 0.472], [0.561, 0.47], [0.691, 0.469], [0.828, 0.471]];
-const CLX = [1080, 1180, 1280, 1380], CLY = [424, 521];
-const WALLS: [P2, P2][] = [[[1030, 376], [1430, 376]], [[1430, 376], [1430, 570]], [[1430, 570], [1030, 570]], [[1030, 570], [1030, 376]], [[1130, 376], [1130, 570]], [[1230, 376], [1230, 570]], [[1330, 376], [1330, 570]], [[1030, 473], [1430, 473]]];
-const CLOUD_D = 'M 1010 600 C 950 600 950 515 1012 505 C 990 430 1070 395 1115 430 C 1140 345 1270 330 1300 410 C 1345 360 1440 390 1432 460 C 1500 470 1510 600 1440 600 Z';
+const CLX = [1084.5, 1181.5, 1278.5, 1375.5], CLY = [428.5, 521.5];
+const WALLS: [P2, P2][] = [[[1036, 382], [1424, 382]], [[1424, 382], [1424, 568]], [[1424, 568], [1036, 568]], [[1036, 568], [1036, 382]], [[1133, 382], [1133, 568]], [[1230, 382], [1230, 568]], [[1327, 382], [1327, 568]], [[1036, 475], [1424, 475]]];
+const CLOUD_C: [number, number, number][] = [[1065, 380, 58], [1180, 347, 74], [1310, 354, 67], [1415, 392, 52], [1002, 520, 48], [1460, 522, 44]];
+/** cloud made of a body and bumps: navy outline under a white fill (clean union outline) */
+const CloudShape: React.FC<{op?: number}> = ({op = 1}) => (
+  <g opacity={op}>
+    <rect x={996} y={372} width={468} height={232} rx={38} fill={NAVY} />
+    {CLOUD_C.map(([x, y, r], i) => <circle key={'o' + i} cx={x} cy={y} r={r + 5} fill={NAVY} />)}
+    <rect x={1001} y={377} width={458} height={222} rx={34} fill="#fff" />
+    {CLOUD_C.map(([x, y, r], i) => <circle key={'w' + i} cx={x} cy={y} r={r} fill="#fff" />)}
+  </g>
+);
 const micro: SceneDef = {
   id: 'micro',
   tint: ['#E8F7F8', '#C6E8EC'],
@@ -1307,18 +1362,18 @@ const micro: SceneDef = {
         {/* the cloud network gets walls drawn in software */}
         {f >= mi && (
           <Svg>
-            <path d={CLOUD_D} fill="#fff" fillOpacity={0.92 * prog(f, mi + 6, 10)} stroke={NAVY} strokeWidth={5} strokeDasharray="1400" strokeDashoffset={1400 * (1 - prog(f, mi, 16))} strokeLinejoin="round" />
+            <g transform={`translate(1230 470) scale(${pop(f, mi, 170, 12)}) translate(-1230 -470)`}><CloudShape op={fadeIn(f, mi, 6)} /></g>
             {WALLS.map(([a, b], i) => {
               const k = lineK(i);
               if (f < so || k <= 0) return null;
               const red = i < 4 ? 0 : 0;
               return <line key={i} x1={a[0]} y1={a[1]} x2={lerp(a[0], b[0], k)} y2={lerp(a[1], b[1], k)} stroke={red ? COL.red : NAVY} strokeWidth={5} strokeLinecap="round" />;
             })}
-            {redW > 0.02 && <rect x={1130} y={376} width={100} height={97} fill="none" stroke={COL.red} strokeWidth={8} opacity={redW} style={{filter: 'drop-shadow(0 0 6px #F2545B)'}} />}
+            {redW > 0.02 && <rect x={1133} y={382} width={97} height={93} fill="none" stroke={COL.red} strokeWidth={8} opacity={redW} style={{filter: 'drop-shadow(0 0 6px #F2545B)'}} />}
             {f >= yes && [0, 1].flatMap((r) => [0, 1, 2, 3].map((c) => {
               if (r === 0 && c === 1) return null;
               const k = pulse(f, yes + 3 * (r * 4 + c), 1, 18);
-              return k > 0.02 ? <rect key={r * 4 + c} x={1030 + c * 100 + 4} y={376 + r * 97 + 4} width={92} height={89} rx={6} fill={COL.green} opacity={0.35 * k} /> : null;
+              return k > 0.02 ? <rect key={r * 4 + c} x={1036 + c * 97 + 4} y={382 + r * 93 + 4} width={89} height={85} rx={6} fill={COL.green} opacity={0.35 * k} /> : null;
             }))}
           </Svg>
         )}
@@ -1405,7 +1460,7 @@ const recap: SceneDef = {
                   <>
                     <Pic src={L('apartment_cut')} x={127} y={104} h={136} />
                     <svg width={254} height={200} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
-                      <Lockette x={127 - 0.476 * 136 * 0.952 + 0.809 * 136 * 0.952 + 4} y={104 - 68 + 0.783 * 136 + 4} s={1.05} />
+                      <Lockette x={127 + (0.809 - 0.5) * wOf(L('apartment_cut'), 136) + 4} y={104 - 68 + 0.783 * 136 + 4} s={1.05} />
                     </svg>
                   </>
                 )}
