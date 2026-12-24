@@ -669,7 +669,7 @@ const duties: SceneDef = {
                 })()}
               </>
             )}
-            <Chip f={f} a={rot + 10} x={960} y={486} en="Job rotation" ru="смена мест" dot={COL.purple} />
+            <Chip f={f} a={rot + 10} x={960} y={342} en="Job rotation" ru="смена мест" dot={COL.purple} />
             {f >= sw - 2 && <PB src={K('olga')} x={olgX} by={850 + hop(f, fd + 4, 14, 20) + (f < sw + 24 ? -Math.abs(Math.sin((f - sw) / 4)) * 5 : 0)} h={300} op={fadeIn(f, sw - 2, 8)} />}
             {f >= fd && (
               <Svg>
@@ -2063,7 +2063,7 @@ const scan: SceneDef = {
     const xray = f >= cr + 10 && f < cr + 46 ? Math.min(prog(f, cr + 10, 6), outF(f, cr + 40, 6)) : 0;
     const magT = prog(f, ho + 2, 40, lin);
     const magX = lerp(g.left + 40, g.right - 40, (Math.sin(magT * Math.PI * 2 - Math.PI / 2) + 1) / 2);
-    const fb = (i: number) => soft(f, ho + 14 + i * 10, 140) * outF(f, vs + 4, 10);
+    const fb = (i: number) => soft(f, ho + 14 + i * 10, 140) * outF(f, li - 8, 6);
     const sr = (i: number) => soft(f, li + i * 8, 140);
     const cardT = prog(f, cr + 2, 14);
     const qk = f < mo ? 1 : -pop(f, mo + 4);
