@@ -374,7 +374,7 @@ const hyper: SceneDef = {
   tint: ['#F3EEFC', '#DDD2F4'],
   Stage: ({f}) => {
     const s0 = SS('hyper'), sg = C('s02.guess'), no = C('b03.no'), fld = C('b03.field'), vm = C('b03.vm'), mgr = C('b04.mgr'), t1 = C('b05.t1'), t2 = C('b05.t2');
-    const p1 = 1 - prog(f, t1, 14);
+    const p1 = 1 - prog(f, t1, 10);
     const rx = lerp(760, 520, prog(f, no + 4, 16));
     const rp = pop(f, s0 + 4, 170, 12);
     const fg = pb(L('field_plots'), 1045, 850, 360);
@@ -382,7 +382,7 @@ const hyper: SceneDef = {
     const mx = lerp(1462, 1440, prog(f, mgr, 16));
     const tank = fg.P(0.5, 0.44);
     // part 2
-    const r1 = pop(f, t1 + 6, 170, 11), h1 = pop(f, t1 + 14, 170, 11);
+    const r1 = pop(f, t1 + 12, 170, 11), h1 = pop(f, t1 + 20, 170, 11);
     const lp = pop(f, t2 + 2, 170, 12), w2 = pop(f, t2 + 10, 170, 11), h2 = pop(f, t2 + 18, 170, 11);
     const winG = pulse(f, t2 + 44, 2, 16);
     return (
@@ -442,13 +442,13 @@ const hyper: SceneDef = {
           <Chip f={f} a={mgr + 6} x={1440} y={497} en="Hypervisor" ru="управляющий" />
         </Grp>
         {/* Type 1: rack → hypervisor → VMs */}
-        {f >= t1 + 6 && (
+        {f >= t1 + 12 && (
           <>
             <Pic src={PO('l14_1')} x={720} y={850 - 100 * (1 - r1)} h={270} bottom op={clamp01(r1 * 3)} />
-            {f >= t1 + 20 && <RackLeds f={f} x={720} by={850} h={270} />}
-            {f >= t1 + 14 && <Slab x={720} y={538 - 60 * (1 - h1)} w={380} h={64} col={COL.purple} en="Hypervisor" op={clamp01(h1 * 3)} />}
-            {[598, 720, 842].map((x, i) => (f >= t1 + 22 + 4 * i ? <VmWin key={i} x={x} y={444 + osc(f, 2.4, 1.5, i)} w={106} h={80} col={VMC[i]} sc={pop(f, t1 + 22 + 4 * i, 200, 12)} /> : null))}
-            <Chip f={f} a={t1 + 30} x={720} y={345} en="Type 1: hardware virtualization" ru="прямо на железе" size={27} />
+            {f >= t1 + 26 && <RackLeds f={f} x={720} by={850} h={270} />}
+            {f >= t1 + 20 && <Slab x={720} y={538 - 60 * (1 - h1)} w={380} h={64} col={COL.purple} en="Hypervisor" op={clamp01(h1 * 3)} />}
+            {[598, 720, 842].map((x, i) => (f >= t1 + 28 + 4 * i ? <VmWin key={i} x={x} y={444 + osc(f, 2.4, 1.5, i)} w={106} h={80} col={VMC[i]} sc={pop(f, t1 + 28 + 4 * i, 200, 12)} /> : null))}
+            <Chip f={f} a={t1 + 36} x={720} y={345} en="Type 1: hardware virtualization" ru="прямо на железе" size={27} />
           </>
         )}
         {/* Type 2: laptop → Windows → hypervisor → VMs */}
@@ -751,8 +751,8 @@ const deploy: SceneDef = {
     const hy = pulse(f, mix + 8, 2, 14);
     const h1 = prog(f, mix + 6, 20, (x) => x), h2 = prog(f, mix + 44, 20, (x) => x);
     let mxP: P2 | null = null;
-    if (f >= mix + 6 && f < mix + 26) mxP = arcPt(h1, 652, 846, 760, 846, 80);
-    if (f >= mix + 44 && f < mix + 64) mxP = arcPt(h2, 760, 846, 652, 846, 80);
+    if (f >= mix + 6 && f < mix + 26) mxP = arcPt(h1, 676, 846, 762, 846, 80);
+    if (f >= mix + 44 && f < mix + 64) mxP = arcPt(h2, 762, 846, 676, 846, 80);
     const honk = f >= car + 16 && f < car + 40;
     return (
       <>
@@ -776,23 +776,23 @@ const deploy: SceneDef = {
             <Svg>
               {[0, 1, 2].map((k) => {
                 const q = (((f - car) / 24 + k / 3) % 1 + 1) % 1;
-                return <Puff key={k} x={418 - 6 * q} y={842 - 40 * q} r={7 + 9 * q} op={0.8 * (1 - q) * fadeIn(f, car, 6)} col="#EEF1F6" />;
+                return <Puff key={k} x={442 - 6 * q} y={842 - 40 * q} r={7 + 9 * q} op={0.8 * (1 - q) * fadeIn(f, car, 6)} col="#EEF1F6" />;
               })}
             </Svg>
-            <Pic src={L('car_private')} x={535} y={862 + osc(f, 1.2, 1.5)} h={200} bottom sc={cp} style={{filter: glowF(COL.yellow, hy)}} />
+            <Pic src={L('car_private')} x={560} y={862 + osc(f, 1.2, 1.5)} h={200} bottom sc={cp} style={{filter: glowF(COL.yellow, hy)}} />
             {honk && (
               <Svg>
-                {[0, 1, 2].map((k) => <path key={k} d={`M ${678 + k * 13} ${712 - k * 6} q 11 15 0 30`} fill="none" stroke={NAVY} strokeWidth={4} strokeLinecap="round" opacity={(Math.floor((f - car) / 4) + k) % 3 === 0 ? 0.2 : 0.9} />)}
+                {[0, 1, 2].map((k) => <path key={k} d={`M ${703 + k * 13} ${712 - k * 6} q 11 15 0 30`} fill="none" stroke={NAVY} strokeWidth={4} strokeLinecap="round" opacity={(Math.floor((f - car) / 4) + k) % 3 === 0 ? 0.2 : 0.9} />)}
               </Svg>
             )}
           </>
         )}
         {f >= car + 14 && (
           <>
-            <Pic src={PO('l13_7')} x={470} y={470} h={100} sc={pop(f, car + 14, 190, 12)} rot={osc(f, 2.4, 6)} />
+            <Pic src={PO('l13_7')} x={495} y={470} h={100} sc={pop(f, car + 14, 190, 12)} rot={osc(f, 2.4, 6)} />
             <Svg>
-              <Badge x={508} y={506} ok s={pop(f, car + 22, 220, 12)} />
-              <CoinStack f={f} a={car + 26} x={612} by={522} n={4} />
+              <Badge x={533} y={506} ok s={pop(f, car + 22, 220, 12)} />
+              <CoinStack f={f} a={car + 26} x={637} by={522} n={4} />
             </Svg>
           </>
         )}
@@ -812,9 +812,9 @@ const deploy: SceneDef = {
         {f >= van + 14 && <Svg>{([[1298, 478], [1372, 456], [1446, 478]] as P2[]).map(([x, y], i) => <Hosp key={i} x={x} y={y + osc(f, 2, 2, i)} s={pop(f, van + 14 + 5 * i, 200, 12)} />)}</Svg>}
         {/* hybrid: Max rides one way by car, the other way by bus */}
         {mxP && <Pic src={K('max')} x={mxP[0]} y={mxP[1]} h={62} bottom rot={6 * Math.sin(f / 2)} />}
-        <Chip f={f} a={car + 6} x={535} y={595} en="Private cloud" ru="своё облако" />
+        <Chip f={f} a={car + 6} x={560} y={595} en="Private cloud" ru="своё облако" />
         <Chip f={f} a={bus + 6} x={950} y={548} en="Public cloud" ru="общее облако" />
-        <BigText f={f} at={mix} x={742} y={585} text="+" size={84} color={COL.yellow} />
+        <BigText f={f} at={mix} x={757} y={585} text="+" size={84} color={COL.yellow} />
         <Chip f={f} a={van + 6} x={1372} y={588} en="Community cloud" ru="облако отрасли" />
       </>
     );
@@ -824,7 +824,7 @@ const deploy: SceneDef = {
     return B({
       pose: ps(f, [[0, 'idle'], [who, 'explain'], [car, 'point'], [bus - 8, 'explain'], [bus + 6, 'point'], [mix, 'explain'], [van, 'point']]),
       emo: em(f, [[0, 'neutral'], [car, 'happy'], [mix, 'neutral'], [van, 'happy']]),
-      gaze: gz(f, [[0, STU_EYE()], [who, [960, 830]], [car, [535, 720]], [car + 20, [540, 490]], [bus, [950, 700]], [bus + 20, [950, 440]], [mix, [720, 760]], [van, [1372, 720]]]),
+      gaze: gz(f, [[0, STU_EYE()], [who, [960, 830]], [car, [560, 720]], [car + 20, [565, 490]], [bus, [950, 700]], [bus + 20, [950, 440]], [mix, [720, 760]], [van, [1372, 720]]]),
     });
   },
   stu: (f) => {
@@ -832,7 +832,7 @@ const deploy: SceneDef = {
     return S({
       pose: ps(f, [[0, 'idle'], [car + 10, 'thumb'], [bus, 'idle'], [mix, 'think'], [van, 'idle']]),
       emo: em(f, [[0, 'neutral'], [car + 10, 'happy'], [bus, 'surprised'], [mix, 'think'], [van, 'happy']]),
-      gaze: gz(f, [[0, [535, 760]], [bus, [950, 720]], [mix, [700, 780]], [van, [1372, 740]]]),
+      gaze: gz(f, [[0, [560, 760]], [bus, [950, 720]], [mix, [700, 780]], [van, [1372, 740]]]),
       jump: hop(f, bus + 4, 12, 22),
     });
   },
@@ -865,7 +865,7 @@ const share: SceneDef = {
     const lg = pb(L('landlord'), 495, 850, 300);
     const shrink = prog(f, ia + 8, 16);
     const gsc = lerp(1, 0.62, shrink);
-    const blueK = f < own ? 0 : Math.min(1, (f < own + 40 ? 0.6 + 0.4 * Math.sin((f - own) / 4) : 0.4) + 0.6 * (pulse(f, sr, 1, 14) + pulse(f, sr + 28, 1, 14)));
+    const blueK = f < own ? 0 : Math.min(1, (f < own + 40 ? 0.75 + 0.25 * Math.sin((f - own) / 4) : 0.7) + 0.6 * (pulse(f, sr, 1, 14) + pulse(f, sr + 28, 1, 14)));
     const orgK = f < ten ? 0 : Math.min(1, 0.45 + 0.55 * (pulse(f, sr + 14, 1, 14) + pulse(f, sr + 42, 1, 14)) + 0.5 * pulse(f, ten + 4, 1, 16));
     const wr = f >= own && f < own + 30 ? 4 * Math.sin((f - own) / 2.6) : 0;
     const keyRot = 90 * prog(f, ten + 8, 12);
@@ -885,10 +885,10 @@ const share: SceneDef = {
           <Pic src={L('apartment_cut')} x={860} y={850} h={480} bottom sc={pop(f, s0 + 2, 160, 12)} />
           {blueK > 0 && (
             <Svg>
-              <path d={poly(ROOF.map(([u, v]) => hg.P(u, v)))} fill="#4FA3FF" opacity={0.28 * blueK} stroke="#2F8CFF" strokeWidth={6} strokeLinejoin="round" style={{filter: 'drop-shadow(0 0 8px #6FB6FF)'}} />
+              <path d={poly(ROOF.map(([u, v]) => hg.P(u, v)))} fill="#4FA3FF" fillOpacity={0.32 * blueK} stroke="#2F8CFF" strokeOpacity={blueK} strokeWidth={8} strokeLinejoin="round" style={{filter: 'drop-shadow(0 0 9px #6FB6FF)'}} />
               {PIPES.map((pp, i) => {
                 const [a, b] = pp.map(([u, v]) => hg.P(u, v));
-                return <line key={i} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="#5FD0FF" strokeWidth={9} strokeLinecap="round" opacity={0.75 * blueK} style={{filter: 'drop-shadow(0 0 7px #5FD0FF)'}} />;
+                return <line key={i} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="#3FC0FF" strokeWidth={12} strokeLinecap="round" opacity={0.9 * blueK} style={{filter: 'drop-shadow(0 0 8px #3FC0FF)'}} />;
               })}
             </Svg>
           )}
