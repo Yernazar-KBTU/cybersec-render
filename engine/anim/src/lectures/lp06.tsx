@@ -722,7 +722,7 @@ const evade: SceneDef = {
         {sOp > 0 && <Im src={L('mon_masked')} x={sx} y={850 + stepY(f, zr, 104, 7)} bottom h={150} op={sOp} filter="brightness(0)" />}
         <Bubble f={f} at={zr + 6} out={zr + 100} x={sx + 10} y={690 + stepY(f, zr, 104, 7)} text="?" size={46} tail="down-left" />
         {/* phase B: polymorphic | fileless */}
-        {f >= gh - 6 && <Svg><line x1={960} y1={330} x2={960} y2={lerp(330, 840, prog(f, gh - 6, 14))} stroke={NAVY} strokeOpacity={0.4} strokeWidth={5} strokeDasharray="14 12" /></Svg>}
+        {f >= gh - 6 && <Svg><line x1={980} y1={330} x2={980} y2={lerp(330, 840, prog(f, gh - 6, 14))} stroke={NAVY} strokeOpacity={0.4} strokeWidth={5} strokeDasharray="14 12" /></Svg>}
         <Grp ox={690} oy={560} sc={cSc} dx={cDx}>
         {f >= ch + 8 && (
           <Grp dx={pfShake} op={fadeIn(f, ch + 8, 6)}>
@@ -1594,7 +1594,7 @@ const surface: SceneDef = {
           })()}
           {hk > 0 && <Im src={K('hacker')} x={1400} y={850 + throwK(dt + 6) + throwK(ez) + throwK(ez + 9) + throwK(ez + 18)} bottom h={240} flip op={hk} sx={pop(f, dt)} sy={pop(f, dt)} />}
         </div>
-        {([[s0, s1, 'Open ports', 'открытые порты'], [s1, s2, 'Internet-facing software', 'программы в интернете'], [s2, s3, 'Wireless', 'вайфай'], [s3, s4, 'Remote devices', 'удалённые устройства'], [s4, as + 40, 'Users', 'люди']] as [number, number, string, string][]).map(([a, b, en, ru], i) => <Chip key={'sl' + i} f={f} a={a + 2} out={b - 6} x={1290} y={440} w={450} size={27} en={en} ru={ru} dot={COL.coral} />)}
+        {([[s0 + 2, s2 - 6, 390, 'Open ports', 'открытые порты'], [s1 + 2, s3 - 6, 490, 'Internet-facing software', 'программы в интернете'], [s2 + 2, s4 - 6, 390, 'Wireless', 'вайфай'], [s3 + 2, as + 34, 490, 'Remote devices', 'удалённые устройства'], [s4 + 2, as + 34, 390, 'Users', 'люди']] as [number, number, number, string, string][]).map(([a, b, y, en, ru], i) => <Chip key={'sl' + i} f={f} a={a} out={b} x={1290} y={y} w={450} size={27} en={en} ru={ru} dot={COL.coral} />)}
         <Chip f={f} a={sn} out={ask} x={1250} y={320} w={260} en="Network" ru="сеть" dot={COL.blue} g={fl(sn)} gc={COL.blue} />
         <Chip f={f} a={ss} out={ask} x={1250} y={410} w={260} en="Software" ru="программы" dot={COL.yellow} g={fl(ss)} />
         <Chip f={f} a={sh} out={ask} x={1250} y={500} w={260} en="Human" ru="люди" dot="#FF8FB1" g={fl(sh)} gc="#FF8FB1" />
