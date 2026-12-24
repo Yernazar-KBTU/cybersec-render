@@ -692,7 +692,7 @@ const evade: SceneDef = {
     const lit = f >= me && f < me + 40 ? Math.floor((f - me) / 5) : -1;
     const mgX = lerp(1030, 1270, prog(f, gn + 4, 40));
     const pfH = Math.min(100, 128 / ar(CHAM));
-    const pk = prog(f, gh - 26, 24);
+    const pk = prog(f, gh - 32, 24);
     const cDx = 270 * (1 - pk), cSc = 1.25 - 0.25 * pk;
     return (
       <>
@@ -722,7 +722,7 @@ const evade: SceneDef = {
         {sOp > 0 && <Im src={L('mon_masked')} x={sx} y={850 + stepY(f, zr, 104, 7)} bottom h={150} op={sOp} filter="brightness(0)" />}
         <Bubble f={f} at={zr + 6} out={zr + 100} x={sx + 10} y={690 + stepY(f, zr, 104, 7)} text="?" size={46} tail="down-left" />
         {/* phase B: polymorphic | fileless */}
-        {f >= gh - 26 && <Svg><line x1={960} y1={330} x2={960} y2={lerp(330, 840, prog(f, gh - 26, 14))} stroke={NAVY} strokeOpacity={0.4} strokeWidth={5} strokeDasharray="14 12" /></Svg>}
+        {f >= gh - 6 && <Svg><line x1={960} y1={330} x2={960} y2={lerp(330, 840, prog(f, gh - 6, 14))} stroke={NAVY} strokeOpacity={0.4} strokeWidth={5} strokeDasharray="14 12" /></Svg>}
         <Grp ox={690} oy={560} sc={cSc} dx={cDx}>
         {f >= ch + 8 && (
           <Grp dx={pfShake} op={fadeIn(f, ch + 8, 6)}>
@@ -1441,7 +1441,7 @@ const boot: SceneDef = {
             </Svg>
           </>
         )}
-        <TC f={f} a={sb} out={mb - 6} term="Secure Boot" def="Ensures a device boots using trusted software: firmware checks each boot piece's signature." hl={['boots using trusted software', 'signature']} ru="стартует только ПО с подписью производителя" />
+        <TC f={f} a={sb} out={mb - 6} term="Secure Boot" def="Ensures a device boots using trusted software; firmware checks each signature." hl={['boots using trusted software', 'signature']} ru="стартует только ПО с подписью производителя" />
         <TC f={f} a={mb} out={ef - 6} term="Measured Boot" def="Stronger than Secure Boot: measures each component into a log in the TPM chip, spots untrusted apps, lets antimalware load earlier." hl={['Stronger', 'antimalware load earlier']} ru="пишет каждый шаг в журнал, замечает чужаков, антивирус стартует раньше" />
         <TC f={f} a={ef} term="EFS" def="Windows Encrypting File System: encrypts files, folders or an entire hard drive." hl={['Encrypting File System']} ru="шифрует файлы, папки или весь диск" />
       </>
@@ -1568,7 +1568,7 @@ const surface: SceneDef = {
                   if (f < a) return null;
                   const p = pop(f, a, 260, 12);
                   const off = offBadge(i);
-                  return off >= 1 ? null : <g key={i} opacity={1 - off}><Badge x={DBX + dx + (i === 0 ? -40 : 40) * off} y={DBY + dy + 260 * off} k={SECT_K[i]} sc={(1.5 - 0.5 * p) * (1 - 0.3 * off)} ringK={Math.max(pulse(f, as, 3, 14), 0)} /></g>;
+                  return off >= 1 ? null : <g key={i} opacity={1 - off}><Badge x={DBX + dx + (i === 0 ? -40 : 40) * off} y={DBY + dy + 260 * off} k={SECT_K[i]} sc={(1.5 - 0.5 * p) * (1 - 0.3 * off)} ringK={Math.max(pulse(f, as, 3, 14), pulse(f, as + 56 + 10 * i, 1, 18))} /></g>;
                 })}
                 {SECT2.map(([dx, dy], i) => (f >= gr + 8 + 6 * i ? <Badge key={'n' + i} x={DBX + dx} y={DBY + dy} k={i ? 'phone' : 'oven'} sc={pop(f, gr + 8 + 6 * i, 220, 12)} ringK={pulse(f, gr + 14 + 6 * i, 2, 12)} ring={COL.yellow} /> : null))}
               </Svg>
@@ -1586,6 +1586,12 @@ const surface: SceneDef = {
             const [x, y] = arcPt(t, 1360, 720, tx2, ty2, 60);
             return <Im key={i} src={L('dart')} x={x + 50} y={y} h={40} rot={-10} ox="0% 50%" />;
           })}
+          {(() => {
+            const l0 = as + 56, k = Math.min(4, Math.floor((f - l0) / 10)), lop = vis(f, l0, l0 + 72, 6);
+            if (lop <= 0 || k < 0) return null;
+            const [tx, ty] = toAbs(SECT[k]);
+            return <Svg op={lop * 0.85}><line x1={1345} y1={738} x2={tx} y2={ty} stroke={COL.red} strokeWidth={5} strokeDasharray="10 8" strokeDashoffset={-f * 1.5} strokeLinecap="round" /><circle cx={tx} cy={ty} r={10} fill={COL.red} opacity={0.75} /></Svg>;
+          })()}
           {hk > 0 && <Im src={K('hacker')} x={1400} y={850 + throwK(dt + 6) + throwK(ez) + throwK(ez + 9) + throwK(ez + 18)} bottom h={240} flip op={hk} sx={pop(f, dt)} sy={pop(f, dt)} />}
         </div>
         {([[s0, s1, 'Open ports', 'открытые порты'], [s1, s2, 'Internet-facing software', 'программы в интернете'], [s2, s3, 'Wireless', 'вайфай'], [s3, s4, 'Remote devices', 'удалённые устройства'], [s4, as + 40, 'Users', 'люди']] as [number, number, string, string][]).map(([a, b, en, ru], i) => <Chip key={'sl' + i} f={f} a={a + 2} out={b - 6} x={1290} y={440} w={450} size={27} en={en} ru={ru} dot={COL.coral} />)}
@@ -1816,7 +1822,8 @@ const cvss: SceneDef = {
     const cX = f < en ? lerp(1060, 1000, prog(f, sc, 20)) : lerp(lerp(1000, 600, envP), 1230, moveShed);
     const cY = f < en ? 440 : lerp(lerp(440, 345, envP), 405, moveShed);
     const light = shrinkP > 0 && f < en ? `brightness(${1 + 0.25 * shrinkP}) saturate(${1 - 0.3 * shrinkP})` : undefined;
-    const flash = Math.max(pulse(f, sc + 10, 1, 8), pulse(f, hi + 4, 2, 8), pulse(f, im + 4, 1, 8));
+    const lt = f >= sc + 20 ? (f - sc - 20) % 75 : 99;
+    const flash = Math.max(pulse(f, sc + 10, 1, 8), pulse(f, hi + 4, 2, 8), pulse(f, im + 4, 1, 8), lt < 10 ? 0.7 * Math.sin((lt / 10) * Math.PI) : 0);
     const calOp = vis(f, te, en, 8);
     const flips = Math.min(3, Math.floor(Math.max(0, f - te - 8) / 10));
     const aidT = prog(f, pa, 16);
