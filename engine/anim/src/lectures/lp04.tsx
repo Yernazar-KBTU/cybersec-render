@@ -199,7 +199,7 @@ const Spark: React.FC<{x: number; y: number; r: number; op?: number}> = ({x, y, 
   op <= 0 || r <= 0 ? null : <path d={`M ${x} ${y - r} L ${x + r * 0.25} ${y - r * 0.25} L ${x + r} ${y} L ${x + r * 0.25} ${y + r * 0.25} L ${x} ${y + r} L ${x - r * 0.25} ${y + r * 0.25} L ${x - r} ${y} L ${x - r * 0.25} ${y - r * 0.25} Z`} fill="#fff" stroke={NAVY} strokeWidth={2.5} opacity={op} />;
 
 /* =================================================================== 1 INTRO: the network is guarded, but the attack began on Olga's Windows PC */
-const SH: P2 = [700, 500];
+const SH: P2 = [720, 490];
 const OLX = 800, DK = {x0: 930, x1: 1290, y: 790}, MONC: P2 = [1110, 666];
 const intro: SceneDef = {
   id: 'intro',
@@ -217,15 +217,15 @@ const intro: SceneDef = {
             const a = nt + 10 + i * 9, t = (f - a) / 16;
             if (t < 0 || t > 1.6) return null;
             const y0 = [430, 520, 470, 560][i];
-            const x = t < 1 ? lerp(420, 548, t) : lerp(548, 470, (t - 1) / 0.6);
+            const x = t < 1 ? lerp(410, 545, t) : lerp(545, 455, (t - 1) / 0.6);
             return <Packet key={i} x={x} y={y0 + (t > 1 ? (t - 1) * 40 : 0)} bad s={1.1} op={t < 1 ? 1 : 1 - (t - 1) / 0.6} />;
           })}
-          {[0, 1, 2, 3].map((i) => <Burst key={i} f={f} at={nt + 26 + i * 9} x={560} y={[430, 520, 470, 560][i]} r={30} color={COL.red} n={6} />)}
+          {[0, 1, 2, 3].map((i) => <Burst key={i} f={f} at={nt + 26 + i * 9} x={556} y={[430, 520, 470, 560][i]} r={30} color={COL.red} n={6} />)}
           <div style={{position: 'absolute', left: 0, top: osc(f, 2.4, 3), width: 1920, height: 1080}}>
-            <Ic n="shield" x={SH[0]} y={SH[1]} s={250} sc={shP} />
-            <Check f={f} at={nt + 10} x={SH[0]} y={SH[1] + 6} size={86} />
+            <Ic n="shield" x={SH[0]} y={SH[1]} s={330} sc={shP} />
+            <Check f={f} at={nt + 10} x={SH[0]} y={SH[1] + 8} size={110} />
           </div>
-          <Chip f={f} a={nt + 6} x={SH[0]} y={700} en="Network guarded" ru="сеть под охраной" />
+          <Chip f={f} a={nt + 6} x={SH[0]} y={715} en="Network guarded" ru="сеть под охраной" />
         </Grp>
         {/* Olga at her Windows PC */}
         <Im src={K('olga')} x={OLX} y={850 + hop(f, atk + 2, 14, 18)} h={300} op={fadeIn(f, ol, 10)} />
@@ -555,10 +555,10 @@ const kitchen: SceneDef = {
 /* =================================================================== 3 BOOT: power-on = pre-flight check: BIOS wakes, POST checks the devices, Windows loads; NTFS; shut down properly */
 const PLANE: P2 = [640, 440], PILOT_X = 500, LISTC: P2 = [730, 720];
 const TOWER = {x0: 930, x1: 1070, y0: 600};
-const BIOSC: P2 = [1130, 420], POSTC: P2 = [1400, 455], MON3: P2 = [1330, 700];
-const POST_ROWS = [398, 455, 512];
-const DISK: P2 = [700, 590];
-const FOLD: P2[] = [[640, 472], [700, 472], [760, 472], [640, 430], [700, 430], [760, 430]];
+const BIOSC: P2 = [1125, 430], POSTC: P2 = [1415, 470], MON3: P2 = [1345, 718];
+const POST_ROWS = [410, 470, 530];
+const DISK: P2 = [720, 580];
+const FOLD: P2[] = [[660, 433], [720, 433], [780, 433], [660, 391], [720, 391], [780, 391]];
 const OLB = 1080, SOCK: P2 = [1290, 800], MENU: P2 = [1400, 520];
 /** small folder icon centred at (x, y) */
 const Folder: React.FC<{x: number; y: number; w?: number; col?: string; rot?: number; glow?: number}> = ({x, y, w = 50, col = COL.yellow, rot = 0, glow = 0}) => {
@@ -639,14 +639,14 @@ const boot: SceneDef = {
           {f >= bi && (
             <>
               <Svg op={fadeIn(f, bi + 4, 8)}>
-                <line x1={1012} y1={596} x2={1092} y2={500} stroke="#9AA6C2" strokeWidth={4} strokeDasharray="8 9" strokeLinecap="round" />
+                <line x1={1012} y1={596} x2={1078} y2={522} stroke="#9AA6C2" strokeWidth={4} strokeDasharray="8 9" strokeLinecap="round" />
                 {[0, 1, 2].map((k) => {
                   const t = (f - bi - 6 - k * 9) / 30;
                   if (t < 0 || t > 1) return null;
-                  return <text key={k} x={1190 + 26 * t + k * 6} y={372 - 70 * t} fontFamily={FONT} fontWeight={900} fontSize={26 + k * 4} fill="#8796B8" opacity={1 - t}>z</text>;
+                  return <text key={k} x={1200 + 26 * t + k * 6} y={368 - 60 * t} fontFamily={FONT} fontWeight={900} fontSize={26 + k * 4} fill="#8796B8" opacity={1 - t}>z</text>;
                 })}
               </Svg>
-              <Im src={L('chip_wake')} x={BIOSC[0]} y={BIOSC[1] + osc(f, 1.4, 3)} h={140} mid sc={pop(f, bi, 190, 11) * (1 + 0.1 * stretch)} sx={1 - 0.16 * stretch} />
+              <Im src={L('chip_wake')} x={BIOSC[0]} y={BIOSC[1] + osc(f, 1.4, 3)} h={175} mid sc={pop(f, bi, 190, 11) * (1 + 0.1 * stretch)} sx={1 - 0.16 * stretch} />
             </>
           )}
           <Chip f={f} a={bi + 8} x={BIOSC[0]} y={290} en="BIOS" ru="первая программа" />
@@ -655,32 +655,32 @@ const boot: SceneDef = {
             <>
               {beamRow >= 0 && (
                 <Svg>
-                  <path d={`M 1204 ${BIOSC[1] - 18} L 1292 ${POST_ROWS[beamRow] - 24} L 1292 ${POST_ROWS[beamRow] + 24} L 1204 ${BIOSC[1] + 18} Z`} fill={COL.yellow} opacity={0.45} />
+                  <path d={`M 1215 ${BIOSC[1] - 20} L 1296 ${POST_ROWS[beamRow] - 26} L 1296 ${POST_ROWS[beamRow] + 26} L 1215 ${BIOSC[1] + 20} Z`} fill={COL.yellow} opacity={0.45} />
                 </Svg>
               )}
               <Svg op={fadeIn(f, po, 6)}>
                 <g transform={`translate(${POSTC[0]} ${POSTC[1]}) scale(${pop(f, po, 180, 12)}) translate(${-POSTC[0]} ${-POSTC[1]})`}>
-                  <rect x={1285} y={355} width={230} height={200} rx={16} fill="#fff" stroke={NAVY} strokeWidth={4} />
+                  <rect x={1290} y={360} width={250} height={220} rx={16} fill="#fff" stroke={NAVY} strokeWidth={4} />
                   {POST_ROWS.map((y, i) => (
                     <g key={i}>
-                      {i === 1 && <g><rect x={1310} y={y - 12} width={50} height={24} rx={3} fill={COL.green} stroke={NAVY} strokeWidth={3} />{[0, 1, 2, 3].map((k) => <rect key={k} x={1316 + k * 11} y={y - 6} width={7} height={10} fill="#245B2A" />)}</g>}
-                      <rect x={1374} y={y - 6} width={62} height={12} rx={5} fill="#D3DBE8" />
-                      <rect x={1452} y={y - 17} width={34} height={34} rx={6} fill="#fff" stroke={NAVY} strokeWidth={3.5} />
-                      {f >= tick(i) && <path d={`M ${1459} ${y + 1} L ${1466} ${y + 9} L ${1480} ${y - 8}`} stroke={COL.green} strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" strokeDasharray={40} strokeDashoffset={40 * (1 - prog(f, tick(i), 6))} />}
+                      {i === 1 && <g><rect x={1318} y={y - 13} width={56} height={26} rx={3} fill={COL.green} stroke={NAVY} strokeWidth={3} />{[0, 1, 2, 3].map((k) => <rect key={k} x={1325 + k * 12} y={y - 6} width={8} height={11} fill="#245B2A" />)}</g>}
+                      <rect x={1392} y={y - 6} width={68} height={12} rx={5} fill="#D3DBE8" />
+                      <rect x={1478} y={y - 18} width={36} height={36} rx={6} fill="#fff" stroke={NAVY} strokeWidth={3.5} />
+                      {f >= tick(i) && <path d={`M ${1486} ${y + 1} L ${1493} ${y + 9} L ${1507} ${y - 8}`} stroke={COL.green} strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" strokeDasharray={40} strokeDashoffset={40 * (1 - prog(f, tick(i), 6))} />}
                     </g>
                   ))}
                 </g>
               </Svg>
-              {f >= po + 2 && <Ic n="keyb" x={1335} y={POST_ROWS[0]} s={58} sc={pop(f, po + 2)} />}
-              {f >= po + 2 && <Ic n="hdd" x={1335} y={POST_ROWS[2]} s={50} sc={pop(f, po + 2)} />}
+              {f >= po + 2 && <Ic n="keyb" x={1346} y={POST_ROWS[0]} s={64} sc={pop(f, po + 2)} />}
+              {f >= po + 2 && <Ic n="hdd" x={1346} y={POST_ROWS[2]} s={54} sc={pop(f, po + 2)} />}
             </>
           )}
           <Chip f={f} a={po + 4} x={POSTC[0]} y={290} en="POST" ru="самопроверка" />
           {/* monitor: Windows loads */}
           {f >= ld && (
-            <Mon x={MON3[0]} y={MON3[1]} w={250} h={160} stand={58} scr="#1F2740" sc={pop(f, ld, 180, 12)}>
+            <Mon x={MON3[0]} y={MON3[1]} w={270} h={170} stand={35} scr="#1F2740" sc={pop(f, ld, 180, 12)}>
               {!winOn && (
-                <div style={{position: 'absolute', left: 34, top: 66, width: 170, height: 20, border: '3px solid #fff', borderRadius: 8, boxSizing: 'border-box'}}>
+                <div style={{position: 'absolute', left: 39, top: 70, width: 180, height: 20, border: '3px solid #fff', borderRadius: 8, boxSizing: 'border-box'}}>
                   <div style={{width: `${bar * 100}%`, height: '100%', background: COL.blue, borderRadius: 4}} />
                 </div>
               )}
@@ -691,7 +691,7 @@ const boot: SceneDef = {
         {/* ---------- part 2: the disk (NTFS) and a proper shutdown */}
         {f >= nt + 6 && (
           <>
-            <Ic n="hdd" x={DISK[0]} y={DISK[1]} s={230} sc={pop(f, nt + 6, 170, 12)} />
+            <Ic n="hdd" x={DISK[0]} y={DISK[1]} s={300} sc={pop(f, nt + 6, 170, 12)} />
             <Svg>
               {FOLD.map(([x, y], i) => {
                 const a = nt + 14 + i * 4;
@@ -703,7 +703,7 @@ const boot: SceneDef = {
             </Svg>
           </>
         )}
-        <Chip f={f} a={nt + 12} x={DISK[0]} y={752} en="NTFS" ru="файловая система Windows" />
+        <Chip f={f} a={nt + 12} x={DISK[0]} y={768} en="NTFS" ru="файловая система Windows" />
         {f >= of && <Im src={K('olga')} x={OLB} y={850} h={280} op={fadeIn(f, of, 8)} rot={lean} />}
         {f >= of + 2 && <Im src={PO('l04_10')} x={SOCK[0]} y={SOCK[1]} h={100} mid sc={pop(f, of + 2)} />}
         <Burst f={f} at={of + 8} x={1352} y={790} r={40} color={COL.yellow} n={8} />
@@ -723,7 +723,7 @@ const boot: SceneDef = {
           </div>
         )}
         <Arrow f={f} at={of + 30} x1={1172} y1={612} x2={1278} y2={575} color={COL.green} width={8} head={18} bend={-0.15} />
-        <Check f={f} at={sf + 4} x={880} y={590} size={80} />
+        <Check f={f} at={sf + 4} x={922} y={580} size={80} />
         {/* term cards */}
         <TC f={f} a={bi} out={po} term="BIOS" def="Boot code stored in the hardware; it runs first at power-on. Newer PCs use UEFI instead." ru="первая программа при включении; в новых компьютерах — UEFI" hl={['first', 'UEFI']} />
         <TC f={f} a={po} out={nt} term="POST" def="Power-On Self-Test: BIOS checks that all devices work, then locates and loads Windows." ru="самопроверка устройств, потом запуск Windows" hl={['Power-On Self-Test', 'locates and loads Windows']} />
@@ -769,7 +769,7 @@ const registry: SceneDef = {
     const thud = f >= cb + 8 && f < cb + 30;
     const chain = 1 - prog(f, hk, 10);
     const hiveOut = ck;
-    const flyIcon: [string, number, number][] = [['chip', 420, 2], ['sw', 520, 0], ['User', 620, 1]];
+    const flyIcon: [string, number, number][] = [['chip', 420, 2], ['sw', 520, 0], ['user', 620, 1]];
     const iconA = (i: number) => al + 18 + i * 8;
     const glowD = (d: number) => {
       let g = 0;
@@ -1082,13 +1082,13 @@ const keys: SceneDef = {
           const up = soft(f, a);
           return (
             <div key={i} style={{position: 'absolute', left: 0, top: (1 - up) * 70, width: 1920, height: 1080, opacity: clamp01(up * 1.5)}}>
-              <Door x={x} f={f} open={openTo(i)} lock={Math.max(lockOf(i), i === 0 ? lockGuest : 0)} shakeA={shakeOf(i)} plaque={['User', 'server', 'db'][i]} plA={a + 6} />
+              <Door x={x} f={f} open={openTo(i)} lock={Math.max(lockOf(i), i === 0 ? lockGuest : 0)} shakeA={shakeOf(i)} plaque={['user', 'server', 'db'][i]} plA={a + 6} />
             </div>
           );
         })}
         {/* admin password prompt when the office key bounces off the system door */}
         {f >= arriveAt(fl2, 1) + 2 && f < gu && (
-          <div style={{position: 'absolute', left: DX[1] - 125, top: 470, width: 250, transform: `scale(${pop(f, arriveAt(fl2, 1) + 2, 200, 12)})`, opacity: outF(f, gu - 8, 8), background: '#fff', border: `4px solid ${NAVY}`, borderRadius: 14, overflow: 'hidden', fontFamily: FONT, textAlign: 'center', boxShadow: '0 6px 0 rgba(33,41,63,0.10)'}}>
+          <div style={{position: 'absolute', left: DX[1] - 125, top: 452, width: 250, transform: `scale(${pop(f, arriveAt(fl2, 1) + 2, 200, 12)})`, opacity: outF(f, gu - 8, 8), background: '#fff', border: `4px solid ${NAVY}`, borderRadius: 14, overflow: 'hidden', fontFamily: FONT, textAlign: 'center', boxShadow: '0 6px 0 rgba(33,41,63,0.10)'}}>
             <div style={{height: 14, background: COL.blue, borderBottom: `3px solid ${NAVY}`}} />
             <div style={{fontSize: 26, fontWeight: 800, color: NAVY, padding: '4px 10px 0', whiteSpace: 'nowrap'}}>Admin password?</div>
             <div style={{margin: '4px auto 8px', width: 150, height: 26, border: `3px solid ${NAVY}`, borderRadius: 7, fontSize: 20, lineHeight: '22px', color: NAVY, letterSpacing: 3}}>••••</div>
@@ -1228,22 +1228,6 @@ const least: SceneDef = {
           <BigText f={f} at={ru + 10} out={mn + 30} x={770} y={572} text="6" size={90} color={COL.coral} />
           <BigText f={f} at={mn + 30} x={770} y={572} text="2" size={90} color={COL.green} />
         </Grp>
-        {/* Olga (bent, then straight; later smaller at the left) */}
-        {f >= ru && <Im src={K('olga')} x={olX} y={850 + 8 * bent / 7 + hop(f, keyA(3) + 10, 14, 15)} h={olH} rot={bent} op={fadeIn(f, ru, 8)} />}
-        {f >= ru && light < 1 && (
-          <Im src={PO('l12_1')} x={BUNCH[0]} y={BUNCH[1]} h={150} mid op={(1 - light) * fadeIn(f, ru, 8)} rot={Math.sin((f - ru) * 0.12) * 6} org="45% 12%" />
-        )}
-        {light > 0 && ringGone < 1 && (
-          <>
-            <Svg op={light * (1 - ringGone)}><circle cx={ringP[0]} cy={ringP[1]} r={22} fill="none" stroke="#9AA6C2" strokeWidth={7} /><circle cx={ringP[0]} cy={ringP[1]} r={22} fill="none" stroke={NAVY} strokeWidth={2} /></Svg>
-            {[0, 1].map((i) => {
-              const t = toBox(i);
-              const [x, y] = t > 0 ? arcPt(t, ringP[0] + (i ? 14 : -14), ringP[1] + 38, GHOOK[i][0], GHOOK[i][1] + 28, 110) : [ringP[0] + (i ? 14 : -14), ringP[1] + 38];
-              return <Im key={i} src={L('office_key')} x={x} y={y} h={64} mid rot={t > 0 ? 0 : (i ? -12 : 12) + Math.sin(f * 0.1 + i) * 3} org="50% 0%" op={light} filter={i ? undefined : GOLD} />;
-            })}
-          </>
-        )}
-        {ringGone >= 1 && GHOOK.map(([x, y], i) => <Im key={i} src={L('office_key')} x={x} y={y + 28} h={64} mid rot={swing(boxA + 24 + i * 5)} org="50% 0%" filter={i ? undefined : GOLD} />)}
         {/* ---------- part 2: the group "Accounting" */}
         {f >= boxA && (
           <div style={{position: 'absolute', left: GB.x - GB.w / 2, top: GB.y - GB.h / 2, width: GB.w, height: GB.h, transform: `scale(${pop(f, boxA, 180, 12)})`, background: '#fff', border: `5px solid ${NAVY}`, borderRadius: 22, boxSizing: 'border-box', boxShadow: '0 8px 0 rgba(33,41,63,0.10)', fontFamily: FONT, textAlign: 'center'}}>
@@ -1263,6 +1247,22 @@ const least: SceneDef = {
             {f >= boxA + 14 && f < boxA + 44 && <path d={qPathD(OLH(520), AV1)} fill="none" stroke={COL.blue} strokeWidth={5} strokeDasharray="12 10" strokeDashoffset={-f * 2} opacity={1 - prog(f, boxA + 34, 10)} />}
           </Svg>
         )}
+        {/* Olga (bent, then straight; later smaller at the left) */}
+        {f >= ru && <Im src={K('olga')} x={olX} y={850 + 8 * bent / 7 + hop(f, keyA(3) + 10, 14, 15)} h={olH} rot={bent} op={fadeIn(f, ru, 8)} />}
+        {f >= ru && light < 1 && (
+          <Im src={PO('l12_1')} x={BUNCH[0]} y={BUNCH[1]} h={150} mid op={(1 - light) * fadeIn(f, ru, 8)} rot={Math.sin((f - ru) * 0.12) * 6} org="45% 12%" />
+        )}
+        {light > 0 && ringGone < 1 && (
+          <>
+            <Svg op={light * (1 - ringGone)}><circle cx={ringP[0]} cy={ringP[1]} r={22} fill="none" stroke="#9AA6C2" strokeWidth={7} /><circle cx={ringP[0]} cy={ringP[1]} r={22} fill="none" stroke={NAVY} strokeWidth={2} /></Svg>
+            {[0, 1].map((i) => {
+              const t = toBox(i);
+              const [x, y] = t > 0 ? arcPt(t, ringP[0] + (i ? 14 : -14), ringP[1] + 38, GHOOK[i][0], GHOOK[i][1] + 28, 110) : [ringP[0] + (i ? 14 : -14), ringP[1] + 38];
+              return <Im key={i} src={L('office_key')} x={x} y={y} h={64} mid rot={t > 0 ? 0 : (i ? -12 : 12) + Math.sin(f * 0.1 + i) * 3} org="50% 0%" op={light} filter={i ? undefined : GOLD} />;
+            })}
+          </>
+        )}
+        {ringGone >= 1 && GHOOK.map(([x, y], i) => <Im key={i} src={L('office_key')} x={x} y={y + 28} h={64} mid rot={swing(boxA + 24 + i * 5)} org="50% 0%" filter={i ? undefined : GOLD} />)}
         {/* the new accountant joins the group */}
         {f >= ac && <Im src={L('new_worker')} x={nwX} y={850 - Math.abs(Math.sin((f - ac) * 0.45)) * (walk < 1 ? 8 : 0)} h={250} op={fadeIn(f, ac, 8)} />}
         {f >= ac + 14 && (
@@ -1529,7 +1529,7 @@ const Sticker: React.FC<{x: number; y: number; k: number; s?: number}> = ({x, y,
   </g>
 );
 const Moon: React.FC<{x: number; y: number; r: number}> = ({x, y, r}) => (
-  <path d={`M ${x + r * 0.35} ${y - r} A ${r} ${r} 0 1 0 ${x + r * 0.35} ${y + r} A ${r * 0.78} ${r * 0.78} 0 1 1 ${x + r * 0.35} ${y - r} Z`} fill={COL.yellow} stroke={NAVY} strokeWidth={4} strokeLinejoin="round" />
+  <path d={`M ${x + r * 0.35} ${y - r} A ${r} ${r} 0 1 0 ${x + r * 0.35} ${y + r} A ${r * 1.3} ${r * 1.3} 0 0 1 ${x + r * 0.35} ${y - r} Z`} fill={COL.yellow} stroke={NAVY} strokeWidth={4} strokeLinejoin="round" />
 );
 const tasks: SceneDef = {
   id: 'tasks',
@@ -1846,7 +1846,7 @@ const CImg: React.FC<{src: string; x: number; y: number; h: number; rot?: number
 const CARDS: {pics: [string, number, number, number][]; en: string[]; ru: string[]}[] = [
   {pics: [[L('chef'), 72, 112, 150], [L('guest_globe'), 150, 205, 78]], en: ['User mode: programs', 'Kernel mode: the kernel'], ru: ['гости в зале,', 'ядро на кухне']},
   {pics: [[L('filing_cabinet'), 100, 135, 205]], en: ['Registry =', 'all settings'], ru: ['реестр хранит', 'все настройки']},
-  {pics: [[L('office_key'), 100, 135, 160]], en: ['Least privilege:', 'minimum rights'], ru: ['каждому — минимум', 'прав']},
+  {pics: [[L('office_key'), 100, 135, 160]], en: ['Least privilege:', 'minimum rights'], ru: ['каждому — минимум прав']},
   {pics: [[L('intercom_panel'), 100, 135, 200]], en: ['netstat →', 'open ports'], ru: ['открытые порты', 'и чьи они']},
 ];
 const recap: SceneDef = {
