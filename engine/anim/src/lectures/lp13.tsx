@@ -684,7 +684,7 @@ const duties: SceneDef = {
             <Burst f={f} at={fd} x={drawer[0]} y={drawer[1]} r={80} color={COL.red} />
           </>
         )}
-        <TC f={f} a={sod} out={ask - 6} term="Separation of duties" def="A task is split between people so that one person alone cannot commit fraud." hl={['one person alone cannot commit fraud']} ru="разделение обязанностей: одному не открыть и не украсть" />
+        <TC f={f} a={sod} out={ask + 12} term="Separation of duties" def="A task is split between people so that one person alone cannot commit fraud." hl={['one person alone cannot commit fraud']} ru="разделение обязанностей: одному не открыть и не украсть" />
         <TC f={f} a={vac} term="Mandatory vacations · Job rotation" def="Someone else takes over the job for a while — and notices hidden fraud." hl={['takes over the job']} ru="обязательный отпуск и смена мест: коллега замечает обман" />
       </>
     );
@@ -1586,7 +1586,7 @@ const matrix: SceneDef = {
           );
         })}
         {f >= rep + 8 && f < qual + 40 && (
-          <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, opacity: outF(f, qual + 2, 8)}}>
+          <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, opacity: outF(f, qual - 12, 8)}}>
             <Ic n="coin" x={1320} y={560} s={190} sc={pop(f, rep + 8)} />
             <NoSign f={f} at={rep + 18} x={1320} y={560} size={210} />
           </div>
@@ -1886,8 +1886,8 @@ const prevent: SceneDef = {
         {f >= nt + 6 && <Ic n="wall" x={960} y={425} s={90} sc={pop(f, nt + 6)} />}
         {f >= nt + 12 && <Ic n="eye" x={1360} y={425 + osc(f, 1.5, 2)} s={90} sc={pop(f, nt + 12)} />}
         <StepsRow f={f} at={[de, pv, dt]} labels={[['Deterrent', 'отпугивает'], ['Preventive', 'не пускает'], ['Detective', 'замечает']]} y={305} xs={[560, 960, 1360]} w={330} extra={['e.g. login banner', 'e.g. firewall', 'e.g. IDS']} extraAt={nt} />
-        <TC f={f} a={bk} out={de - 6} term="Security controls" def="Safeguards that avoid, detect, counteract or minimize risks. By type: administrative, technical, physical (part 8)." hl={['avoid, detect, counteract or minimize']} ru="меры защиты: по виду — из части 8, теперь — по задаче" />
-        <TC f={f} a={de} out={pv - 6} term="Deterrent" def="Discourages an attack, but cannot stop it completely." hl={['Discourages']} ru="отпугивает" />
+        <TC f={f} a={bk - 8} out={de + 14} term="Security controls" def="Safeguards that avoid, detect, counteract or minimize risks. By type: administrative, technical, physical." hl={['avoid, detect, counteract or minimize']} ru="меры защиты: по виду — из части 8, теперь — по задаче" />
+        <TC f={f} a={de + 22} out={pv - 6} term="Deterrent" def="Discourages an attack, but cannot stop it completely." hl={['Discourages']} ru="отпугивает" />
         <TC f={f} a={pv} out={dt - 6} term="Preventive" def="Stops unauthorized activity from happening." hl={['Stops']} ru="не пускает" />
         <TC f={f} a={dt} term="Detective" def="Discovers a breach after it has happened." hl={['Discovers']} ru="замечает случившееся" />
       </>
@@ -2582,8 +2582,8 @@ const intel: SceneDef = {
         <Chip f={f} a={sd + 20} x={640} y={815} en="CVE · kept by MITRE" ru="каталог дыр ведёт MITRE" dot={COL.coral} />
         <TC f={f} a={io} out={sv - 6} term="IOC · Indicator of compromise" def="Evidence of a breach: malware file signatures, IP addresses of attack servers, domain names." hl={['Evidence of a breach']} ru="приметы взлома" />
         <TC f={f} a={sv} out={ai - 6} term="Threat intelligence services" def="Share IOCs and send firewall rules to subscribed devices automatically." hl={['send firewall rules to subscribed devices']} ru="службы обмена приметами" />
-        <TC f={f} a={ai} out={sd - 6} term="AIS · Automated Indicator Sharing" def="Free US service: real-time exchange of threat indicators between the government and companies." hl={['Free US service']} ru="бесплатный обмен приметами в США" />
-        <TC f={f} a={sd} term="STIX · TAXII · CybOX" def="Open standards to share threat intelligence in one machine-readable format (TAXII carries it over HTTPS)." hl={['in one machine-readable format']} ru="общий язык примет для машин" />
+        <TC f={f} a={ai} out={sd + 8} term="AIS · Automated Indicator Sharing" def="Free US service: real-time exchange of threat indicators between the government and companies." hl={['Free US service']} ru="бесплатный обмен приметами в США" />
+        <TC f={f} a={sd + 16} term="STIX · TAXII · CybOX" def="Open standards to share threat intelligence in one machine-readable format (TAXII carries it over HTTPS)." hl={['in one machine-readable format']} ru="общий язык примет для машин" />
       </>
     );
   },
@@ -2894,9 +2894,9 @@ const drill: SceneDef = {
           )}
         </Cam0>
         <StepsRow f={f} at={[tb, fn, fu]} labels={[['Tabletop', 'обсуждение'], ['Functional', 'часть плана'], ['Full operational', 'всерьёз']]} y={290} xs={[640, 960, 1280]} w={300} />
-        <TC f={f} a={pl} out={tb - 6} term="Exercising the plan" def="Tabletop → Functional test → Full operational exercise" hl={[['Tabletop', tb], ['Functional test', fn], ['Full operational exercise', fu]]} ru="от разговора до настоящего отключения" />
-        <TC f={f} a={tb} out={fn - 6} term="Tabletop exercise" def="Participants discuss a scenario at a table; nothing is actually run." hl={['discuss']} ru="читка за столом: только обсуждают" />
-        <TC f={f} a={fn} out={fu - 6} term="Functional test" def="Certain parts of the plan are tested to see how well they work." hl={['Certain parts']} ru="репетиция части плана" />
+        <TC f={f} a={pl} out={tb - 6} term="Exercising the plan" def="Tabletop · Functional · Full operational" hl={[['Tabletop', tb], ['Functional', fn], ['Full operational', fu]]} ru="от разговора до настоящего отключения" />
+        <TC f={f} a={tb} out={fn - 6} term="Tabletop exercise" def="Participants discuss a scenario at a table." hl={['discuss']} ru="читка за столом: только обсуждают" />
+        <TC f={f} a={fn} out={fu - 6} term="Functional test" def="Parts of the plan are tested." hl={['Parts of the plan']} ru="репетиция части плана" />
         <TC f={f} a={fu} term="Full operational exercise" def="Services are interrupted to verify the whole plan." hl={['Services are interrupted']} ru="генеральная: службы правда отключают" />
       </>
     );
