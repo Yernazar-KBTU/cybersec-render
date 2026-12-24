@@ -952,7 +952,7 @@ const nines: SceneDef = {
             <Chip f={f} a={fr + 30} x={1005} y={800} w={300} en="Off-site" ru="в другом здании" />
           </Grp>
         )}
-        <TC f={f} a={gl} out={rd - 6} term="Five nines" def="High availability goal: 99.999% — downtime less than 5.26 minutes a year." hl={['99.999%', 'less than 5.26 minutes a year']} ru="пять девяток: простой — около пяти минут в год" />
+        <TC f={f} a={gl} out={rd - 6} term="Five nines" def="High availability goal: 99.999% — downtime less than 5.26 minutes a year." hl={['99.999%', 'less than 5.26 minutes a year']} ru="простой — около пяти минут в год" />
         <TC f={f} a={rd} out={fr - 6} term="RAID" def="Spreads data across several drives: lose one disk — recover from the others." hl={['across several drives']} ru="данные на нескольких дисках: один сгорел — данные целы" />
         <TC f={f} a={fr} term="Backups" def="Stored off-site, protected with passwords, validated regularly." hl={['off-site', 'validated']} ru="копии — в другом здании, их регулярно проверяют" />
       </>
@@ -1106,7 +1106,7 @@ const states: SceneDef = {
         <Chip f={f} a={rs + 6} x={560} y={480} w={300} en="Data at rest" ru="данные в покое" dot={COL.blue} g={Math.max(pulse(f, no + 36, 2, 12), pulse(f, all, 2, 14))} />
         <Chip f={f} a={tr + 6} x={960} y={480} w={300} en="Data in transit" ru="данные в пути" dot={COL.yellow} g={pulse(f, all, 2, 14)} />
         <Chip f={f} a={pc + 6} x={1380} y={480} w={320} en="Data in process" ru="данные в работе" dot={COL.green} g={pulse(f, all, 2, 14)} />
-        <TC f={f} a={rs} out={tr - 6} term="Data at rest" def="Data in storage: no user or process is using it — disks, NAS, SAN, cloud, backups." hl={['storage', 'backups']} ru="данные в покое: лежат на дисках и серверах" />
+        <TC f={f} a={rs} out={tr - 6} term="Data at rest" def="Data in storage: no user or process is using it — disks, NAS, SAN, cloud, backups." hl={['storage', 'backups']} ru="данные в покое: лежат на дисках" />
         <TC f={f} a={tr} out={pc - 6} term="Data in transit" def="Data being transmitted over a network; protect it with encryption (VPN)." hl={['being transmitted', 'encryption']} ru="данные в пути: по сети" />
         <TC f={f} a={pc} term="Data in process" def="Data during input, modification, computation or output." hl={['input, modification, computation or output']} ru="данные в работе: ввод, изменение, вывод" />
       </>
@@ -1351,8 +1351,8 @@ const cube: SceneDef = {
         {f >= sap && (
           <>
             <Svg op={fadeIn(f, sap, 6)}>
-              <line x1={1150} y1={575} x2={1130} y2={640} stroke={NAVY} strokeWidth={6} strokeLinecap="round" />
-              <line x1={1370} y1={575} x2={1390} y2={640} stroke={NAVY} strokeWidth={6} strokeLinecap="round" />
+              <line x1={1150} y1={575} x2={1133} y2={622} stroke={NAVY} strokeWidth={6} strokeLinecap="round" />
+              <line x1={1370} y1={575} x2={1387} y2={622} stroke={NAVY} strokeWidth={6} strokeLinecap="round" />
             </Svg>
             <div style={{position: 'absolute', left: 1100, top: 365, width: 320, height: 210, background: '#fff', border: `5px solid ${NAVY}`, borderRadius: 16, boxSizing: 'border-box', transform: `scale(${pop(f, sap)})`, boxShadow: '0 6px 0 rgba(33,41,63,0.10)'}}>
               <Ic n="hook" x={88} y={100} s={96} />
@@ -1768,10 +1768,10 @@ const assets: SceneDef = {
                 return <Ic key={j} n="doc" x={STN[2] - 50 + j * 50} y={575 - t * 50} s={46} op={(1 - t) * fadeIn(f, use + 10, 6)} />;
               })}
             {f >= end && <Pc src={L('shredder')} x={STN[4]} y={760} h={200} bottom sc={pop(f, end, 170, 12)} rot={f >= end + 40 && f < end + 70 ? osc(f, 0.15, 2) : 0} />}
-            <Chip f={f} a={buy + 2} out={tag - 8} x={STN[0]} y={540} w={260} en="Procurement" ru="купили" size={27} />
-            <Chip f={f} a={tag + 2} out={use - 8} x={STN[1]} y={540} w={260} en="Deployment" ru="выдали в работу" size={27} />
-            <Chip f={f} a={use + 2} out={fix - 8} x={STN[2]} y={540} w={260} en="Utilization" ru="работает" size={27} />
-            <Chip f={f} a={fix + 2} out={end - 8} x={STN[3]} y={540} w={260} en="Maintenance" ru="ремонт" size={27} />
+            <Chip f={f} a={buy + 2} out={tag} x={STN[0]} y={440} w={260} en="Procurement" ru="купили" size={27} />
+            <Chip f={f} a={tag + 2} out={use} x={STN[1]} y={440} w={260} en="Deployment" ru="выдали в работу" size={27} />
+            <Chip f={f} a={use + 2} out={fix} x={STN[2]} y={440} w={260} en="Utilization" ru="работает" size={27} />
+            <Chip f={f} a={fix + 2} out={end - 2} x={STN[3]} y={440} w={260} en="Maintenance" ru="ремонт" size={27} />
             <Chip f={f} a={end + 46} x={1430} y={500} w={240} en="Disposal" ru="стёрли и списали" size={27} />
             <Thought f={f} a={ask + 2} out={cfg} x={1430} y={360} w={230} h={140} tx={1655} ty={470} ring={pulse(f, tr + 10, 2, 12)}>
               <Pc src={PO('l04_5')} x={1400} y={372} h={76} />
