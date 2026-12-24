@@ -360,7 +360,7 @@ const LapSvg: React.FC<{x: number; y: number; w?: number; scr?: string; op?: num
 };
 
 /** framed window x 395–1545, y 255–845: the camera zooms the art inside; the border stays */
-const FX0 = 395, FX1 = 1545, FY0 = 255, FY1 = 845;
+const FX0 = 418, FX1 = 1545, FY0 = 255, FY1 = 845;
 function Frame({f, a, s = 1, ox = 960, oy = 560, children}: {f: number; a: number; s?: number; ox?: number; oy?: number; children: React.ReactNode}) {
   const op = fadeIn(f, a, 10);
   if (op <= 0) return null;
@@ -440,7 +440,7 @@ const join: SceneDef = {
     const cu = soft(f, cl + 10, 140);
     const hb: P2 = [JHX - wOf(L('host'), JHH) / 2 + wOf(L('host'), JHH) * HO_BOOK[0], JG - JHH + JHH * HO_BOOK[1]];
     // the laptop (guest)
-    const lx = f < cd ? lerp(474, 490, prog(f, ask, 22)) : lerp(490, 566, prog(f, cd, 16));
+    const lx = f < cd ? lerp(494, 508, prog(f, ask, 22)) : lerp(508, 570, prog(f, cd, 16));
     const walking = (f >= ask && f < ask + 22) || (f >= cd && f < cd + 16);
     const ly = JG + walkBob(f, walking) + hop(f, on + 2, 12, 24) + hop(f, on + 15, 12, 16);
     // the sign: dark, then flickers on
@@ -587,7 +587,8 @@ const air: SceneDef = {
     const wY = wIdx <= 0 ? FLOORS[0] : lerp(FLOORS[wIdx - 1], FLOORS[wIdx], wT);
     const wHop = wIdx <= 0 ? 0 : -26 * Math.sin(Math.PI * wT);
     const rh = 200, rx = 650, ry = 640, rw = wOf(L('remote_hand'), rh);
-    const tip: P2 = [rx + rw * 0.46, ry - rh * 0.12];
+    const tip: P2 = [rx - rw / 2 + rw * 0.95, ry - rh / 2 + rh * 0.12];
+    const btn: P2 = [rx - rw / 2 + rw * 0.64, ry - rh / 2 + rh * 0.38];
     return (
       <>
         {/* phase 1: the shared channel */}
@@ -648,10 +649,10 @@ const air: SceneDef = {
         {f >= sl && f < wl + 8 && <Wrench x={1272} y={wY + wHop} s={56} op={outF(f, wl, 8)} sc={pop(f, sl)} rot={-40 + 30 * Math.sin(f / 3)} />}
         {f >= wl + 14 && FLOORS.map((y, i) => <Gear key={i} x={1256} y={y} s={34} rot={f * 9 + i * 20} sc={pop(f, wl + 14 + i * 2)} />)}
         {f >= wl && <P src={L('remote_hand')} x={rx} y={ry + osc(f, 1.6, 2)} h={rh} sc={pop(f, wl)} />}
-        {f >= wl + 4 && f < wl + 20 && <Svg><circle cx={tip[0] - rw * 0.22} cy={tip[1] + 8} r={16 + 10 * pulse(f, wl + 4, 2, 8)} fill={COL.yellow} opacity={0.55 * pulse(f, wl + 4, 2, 8)} /></Svg>}
+        {f >= wl + 4 && f < wl + 20 && <Svg><circle cx={btn[0]} cy={btn[1]} r={16 + 10 * pulse(f, wl + 4, 2, 8)} fill={COL.yellow} opacity={0.55 * pulse(f, wl + 4, 2, 8)} /></Svg>}
         <Chip f={f} a={sl} out={wl + 12} x={650} y={420} en="one by one" ru="по одной" size={27} strike={prog(f, wl + 2, 8)} />
         <Chip f={f} a={wl + 12} x={650} y={420} en="all at once" ru="все сразу" size={27} bg="#E6F7E0" />
-        <TC f={f} a={cs} out={ask + 6} term="CSMA/CA" def="Carrier sense multiple access with collision avoidance: listen first, send when the channel is idle." hl={['collision avoidance', 'listen']} ru="сначала слушай эфир, потом передавай — без столкновений" />
+        <TC f={f} a={cs} out={ask + 6} term="CSMA/CA" def="Carrier sense multiple access with collision avoidance: listen first, send when idle." hl={['collision avoidance', 'listen']} ru="сначала слушай эфир, потом передавай — без столкновений" />
         <TC f={f} a={wl + 6} term="WLC" def="Wireless LAN Controller: one place to configure and monitor many APs." hl={['one place', 'many APs']} ru="один пульт для всех точек доступа" />
       </>
     );
@@ -676,8 +677,8 @@ const air: SceneDef = {
 };
 
 /* =================================================================== 3 ROGUE: the walls do not stop radio; a router nobody allowed */
-const RO_AP: P2 = [700, 340], RO_RT: P2 = [785, 680], RO_SOCK: P2 = [800, 566], RO_SRV: P2 = [985, 830], RO_HK: P2 = [1400, 830];
-const RO_PATH: P2[] = [[1330, 690], [1160, 600], [900, 600], [850, 650]];
+const RO_AP: P2 = [715, 340], RO_RT: P2 = [802, 680], RO_SOCK: P2 = [817, 566], RO_SRV: P2 = [992, 830], RO_HK: P2 = [1400, 830];
+const RO_PATH: P2[] = [[1330, 690], [1160, 600], [910, 600], [866, 650]];
 const rogue: SceneDef = {
   id: 'rogue',
   tint: ['#FFF4E6', '#F6DFC0'],
@@ -689,15 +690,15 @@ const rogue: SceneDef = {
     const hLap: P2 = [RO_HK[0] - hw * 0.22, RO_HK[1] - 270 * 0.53];
     const gA = ca + 18; // ghost copy leaves
     const gT = prog(f, gA, 46, (x) => x);
-    const gP = along([[700, 420], [960, 470], [1240, 480], [hLap[0], hLap[1] - 30]], gT);
+    const gP = along([[716, 420], [960, 470], [1240, 480], [hLap[0], hLap[1] - 30]], gT);
     const gOp = gT <= 0 || gT >= 1 ? 0 : 0.75 * (gP[0] > 1080 && gP[0] < 1150 ? 0.4 : 1);
     const drop = prog(f, pl + 4, 12, (x) => x * x);
     const rtY = RO_RT[1] - 100 * (1 - drop) + hop(f, pl + 16, 8, 8);
     const plugT = prog(f, pl + 18, 14);
-    const cab = cubicTo([836, 694], [870, 684], [846, 600], [RO_SOCK[0], RO_SOCK[1] + 8], plugT);
+    const cab = cubicTo([RO_RT[0] + 51, 694], [RO_RT[0] + 85, 684], [RO_RT[0] + 61, 600], [RO_SOCK[0], RO_SOCK[1] + 8], plugT);
     const pathP = prog(f, ho + 6, 16);
     const pk = prog(f, inn, 40, (x) => x);
-    const pkPath: P2[] = [...RO_PATH, [RO_RT[0] + 20, RO_RT[1] - 6], [870, 700], [935, 712]];
+    const pkPath: P2[] = [...RO_PATH, [RO_RT[0] + 20, RO_RT[1] - 6], [882, 700], [945, 712]];
     const pkP = along(pkPath, pk);
     const hit = inn + 40;
     const srvRed = Math.max(pulse(f, hit, 2, 10));
@@ -733,9 +734,9 @@ const rogue: SceneDef = {
           </Svg>
           {/* desk with Olga's laptop, socket, server */}
           <Svg>
-            <rect x={560} y={714} width={300} height={14} rx={4} fill="#C98B55" stroke={NAVY} strokeWidth={4} />
-            <rect x={580} y={728} width={12} height={102} fill="#A86F40" stroke={NAVY} strokeWidth={3} />
-            <rect x={828} y={728} width={12} height={102} fill="#A86F40" stroke={NAVY} strokeWidth={3} />
+            <rect x={574} y={714} width={300} height={14} rx={4} fill="#C98B55" stroke={NAVY} strokeWidth={4} />
+            <rect x={594} y={728} width={12} height={102} fill="#A86F40" stroke={NAVY} strokeWidth={3} />
+            <rect x={842} y={728} width={12} height={102} fill="#A86F40" stroke={NAVY} strokeWidth={3} />
             <rect x={RO_SOCK[0] - 18} y={RO_SOCK[1] - 18} width={36} height={36} rx={7} fill="#fff" stroke={NAVY} strokeWidth={3.5} />
             <circle cx={RO_SOCK[0] - 6} cy={RO_SOCK[1]} r={3.5} fill={NAVY} />
             <circle cx={RO_SOCK[0] + 6} cy={RO_SOCK[1]} r={3.5} fill={NAVY} />
@@ -743,15 +744,15 @@ const rogue: SceneDef = {
             {f >= pl + 18 && <path d={cab.d} stroke="#3D7BE0" strokeWidth={4} fill="none" strokeLinecap="round" />}
             {f >= pl + 18 && <rect x={cab.e[0] - 8} y={cab.e[1] - 2} width={16} height={14} rx={3} fill="#5D6A85" stroke={NAVY} strokeWidth={2.5} />}
           </Svg>
-          <LapSvg x={630} y={681} w={118} f={f} type={f >= wl ? 1 : 0} scr="#CFE3FF" />
-          <P src={K('olga')} x={470} y={830} h={250} bottom rot={osc(f, 2.2, 1)} />
+          <LapSvg x={646} y={681} w={118} f={f} type={f >= wl ? 1 : 0} scr="#CFE3FF" />
+          <P src={K('olga')} x={492} y={830} h={250} bottom rot={osc(f, 2.2, 1)} />
           <P src={PO('l13_3')} x={RO_SRV[0] + shk(f, hit, 16, 7)} y={RO_SRV[1]} h={200} bottom style={{filter: glowF(COL.red, srvRed)}} />
           <P src={L('ap')} x={RO_AP[0]} y={RO_AP[1]} h={70} />
           <LockBadge x={RO_AP[0] + 75} y={RO_AP[1] - 5} s={30} sc={1 + 0.25 * pulse(f, ho, 2, 12)} />
           {/* packets: Olga -> AP; a copy flies through the wall to the hacker */}
           {f >= ca && f < pl + 6 && [0, 1].map((i) => {
             const q = ((((f - ca) / 40 + i / 2) % 1) + 1) % 1;
-            return <WEnv key={i} x={lerp(640, RO_AP[0] - 10, q)} y={lerp(640, RO_AP[1] + 40, q)} h={40} op={Math.min(1, (1 - q) * 5, q * 5) * outF(f, pl, 6)} />;
+            return <WEnv key={i} x={lerp(656, RO_AP[0] - 10, q)} y={lerp(640, RO_AP[1] + 40, q)} h={40} op={Math.min(1, (1 - q) * 5, q * 5) * outF(f, pl, 6)} />;
           })}
           {gOp > 0 && <WEnv x={gP[0]} y={gP[1]} h={42} op={gOp} />}
           {f >= pl + 4 && <P src={L('home_router')} x={RO_RT[0]} y={rtY + 40} h={80} bottom style={{clipPath: 'inset(0 12% 0 0)', filter: glowF(COL.red, f >= rg ? 0.6 + 0.4 * pulse(f, rg, 2, 12) : 0)}} />}
@@ -768,7 +769,7 @@ const rogue: SceneDef = {
           <P src={K('hacker')} x={RO_HK[0]} y={RO_HK[1]} h={270} bottom flip rot={osc(f, 2, 1)} />
           <BigText f={f} at={gA + 46} x={RO_HK[0]} y={505} text="!" size={60} color={COL.red} />
         </Frame>
-        <Chip f={f} a={rg + 4} x={800} y={470} en="Rogue AP" ru="без разрешения" size={28} dot={COL.red} />
+        <Chip f={f} a={rg + 4} x={817} y={470} en="Rogue AP" ru="без разрешения" size={28} dot={COL.red} />
         <TC f={f} a={ca} out={rg - 6} term="Interception" def="Wireless data can be read by eavesdroppers, so it should be encrypted." hl={['read by eavesdroppers', 'encrypted']} ru="перехват: чужой рядом читает данные из эфира" />
         <TC f={f} a={rg} term="Rogue AP" def="An AP or wireless router connected to the network without authorization." hl={['without authorization']} ru="чужая точка доступа: подключили без разрешения" />
       </>
@@ -816,7 +817,7 @@ function VSt({f, a, left, right, y = 290, x = 960, gl = 0, gr = 0, out, y1 = 840
 }
 
 /* =================================================================== 4 TWIN: the club's evil twin */
-const TW_Y = 665, TW_H = 280, TW_RX = 560, TW_TX = 1160, TW_HX = 860, TW_LA: P2 = [560, 1060], TW_LB: P2 = [740, 1250];
+const TW_Y = 665, TW_H = 280, TW_RX = 585, TW_TX = 1175, TW_HX = 878, TW_LA: P2 = [578, 1078], TW_LB: P2 = [758, 1265];
 const twin: SceneDef = {
   id: 'twin',
   tint: ['#F3EEFB', '#DDD1F2'],
@@ -869,11 +870,11 @@ const twin: SceneDef = {
         <P src={L('laptop_walk')} x={lA} y={830 + walkBob(f, walking)} h={130} bottom op={fadeIn(f, st + 4, 8)} rot={walkRot(f, walking)} />
         <P src={L('laptop_b')} x={lB} y={830 + walkBob(f, walking, 5)} h={130} bottom op={fadeIn(f, st + 8, 8)} rot={walkRot(f, walking)} />
         {/* defence: a radar finds the stranger */}
-        <Radar f={f} x={860} y={772} r={56} sc={pop(f, sc)} blip={prog(f, sc + 12, 8)} />
+        <Radar f={f} x={878} y={772} r={56} sc={pop(f, sc)} blip={prog(f, sc + 12, 8)} />
         <Chip f={f} a={tw + 12} out={md} x={TW_HX} y={330} en="same SSID" ru="то же имя" size={27} dot={COL.purple} />
         <Chip f={f} a={sm + 4} x={TW_RX} y={335} en="Rogue AP" ru="чужая точка внутри" size={27} g={pulse(f, ys, 1, 16)} icon={<Img src={staticFile(L('home_router') + '.png')} style={{width: 32 * ar(L('home_router')), height: 32}} />} />
         <Chip f={f} a={sm + 30} x={TW_TX} y={335} en="Evil twin" ru="подделка снаружи" size={27} g={pulse(f, ys, 1, 16)} dot={COL.purple} />
-        <Chip f={f} a={sc + 8} x={590} y={772} en="WLC + scanners" ru="ищут чужие точки" size={27} dot={COL.green} />
+        <Chip f={f} a={sc + 8} x={612} y={772} en="WLC + scanners" ru="ищут чужие точки" size={27} dot={COL.green} />
         <TC f={f} a={ev} term="Evil twin" def="The attacker's AP with the same SSID as the real one: a man-in-the-middle attack." hl={['same SSID', 'man-in-the-middle']} ru="точка хакера с тем же именем: он посередине" />
       </>
     );
@@ -990,7 +991,7 @@ const jam: SceneDef = {
         {[780, 1140].map((x, i) => <WiFi key={i} x={x} y={658} s={40} col={COL.blue} n={blast || off ? 1 : 3} slash={blast ? prog(f, nz + 14 + i * 4, 6) : 0} sc={pop(f, st + 14 + i * 4)} />)}
         {f >= nz && <P src={L('jammer')} x={1430 + (blast ? Math.sin(f * 1.7) * 3 : 0)} y={830 - 100 * (1 - jDrop)} h={260} bottom op={jOp} />}
         <Dust f={f} a={nz + 12} x={1430} y={830} spread={110} />
-        <Chip f={f} a={jm + 4} x={1430} y={522} en="on purpose" ru="нарочно" size={27} dot={COL.red} />
+        <Chip f={f} a={jm + 4} x={1430} y={514} en="on purpose" ru="нарочно" size={27} dot={COL.red} />
         <Settings x={540} y={400} flip={flipT} sc={pop(f, oo + 2)} op={fadeIn(f, oo + 2, 6)} />
         {f >= oo + 8 && <Cursor x={curP[0]} y={curP[1]} sc={1 - 0.18 * pulse(f, oo + 22, 1, 8)} op={outF(f, oo + 50, 8)} />}
         <Chip f={f} a={oo + 30} x={540} y={532} en="bad configuration" ru="ошибка настройки" size={27} dot={COL.yellow} />
@@ -1111,7 +1112,7 @@ const blue: SceneDef = {
           </Phone>
         )}
         {f >= nt + 20 && nT >= 0.25 && !landed && <PaperBall x={nP[0]} y={nP[1]} rot={nT * 720} />}
-        <Ic n="bt" x={BL_PH[0]} y={562} s={40} sc={pop(f, nt + 14)} />
+        <Ic n="bt" x={BL_PH[0]} y={556} s={40} sc={pop(f, nt + 14)} />
         <BigText f={f} at={gt + 4} x={BL_PH[0] + 52} y={548} text="?!" size={40} color={COL.red} />
         {/* right: the thief copies the notebook */}
         {f >= cp && (
@@ -1122,7 +1123,7 @@ const blue: SceneDef = {
           </Svg>
         )}
         {f >= cp && <P src={L('notebook')} x={1160} y={714 + hop(f, cp + 20, 6, 3) + hop(f, cp + 34, 6, 3) + hop(f, cp + 48, 6, 3)} h={130} bottom sc={pop(f, cp + 2)} />}
-        <Ic n="bt" x={1160} y={548} s={40} sc={pop(f, cp + 8)} />
+        <Ic n="bt" x={1160} y={538} s={40} sc={pop(f, cp + 8)} />
         {f >= cp + 4 && <P src={K('hacker')} x={1450} y={830} h={250} bottom flip sc={pop(f, cp + 4)} />}
         {[0, 1, 2].map((i) => {
           const a0 = cp + 20 + i * 14, t = prog(f, a0, 22, (x) => x);
@@ -1132,7 +1133,7 @@ const blue: SceneDef = {
         })}
         {f >= gt + 4 && (
           <Svg op={fadeIn(f, gt + 4, 6)}>
-            <g transform={`translate(1206 532) scale(${pop(f, gt + 4)})`}>
+            <g transform={`translate(1222 538) scale(${pop(f, gt + 4)})`}>
               <rect x={-6} y={-12} width={22} height={28} rx={3} fill="#fff" stroke={NAVY} strokeWidth={2.5} />
               <rect x={-12} y={-18} width={22} height={28} rx={3} fill="#fff" stroke={NAVY} strokeWidth={2.5} />
             </g>
@@ -1310,7 +1311,7 @@ const wpa: SceneDef = {
               <Svg>
                 <rect x={420} y={SH_Y + dip} width={1120 * shelfP} height={24} rx={6} fill="#C98B55" stroke={NAVY} strokeWidth={4} />
                 <line x1={430} y1={SH_Y + 7 + dip} x2={410 + 1120 * shelfP} y2={SH_Y + 7 + dip} stroke="#E0A46E" strokeWidth={4} />
-                {[500, 1460].map((x) => x <= 420 + 1120 * shelfP && <path key={x} d={`M ${x - 14} ${SH_Y + 24 + dip} L ${x + 14} ${SH_Y + 24 + dip} L ${x} ${SH_Y + 64 + dip} Z`} fill="#A86F40" stroke={NAVY} strokeWidth={4} strokeLinejoin="round" />)}
+                {[446, 1514].map((x) => x <= 420 + 1120 * shelfP && <path key={x} d={`M ${x - 14} ${SH_Y + 24 + dip} L ${x + 14} ${SH_Y + 24 + dip} L ${x} ${SH_Y + 64 + dip} Z`} fill="#A86F40" stroke={NAVY} strokeWidth={4} strokeLinejoin="round" />)}
               </Svg>
             )}
             {LOCKS.map((k, i) => {
@@ -1330,8 +1331,8 @@ const wpa: SceneDef = {
             {/* envelope with a note that scrambles */}
             {f >= ys + 4 && f < wp + 20 && (
               <Grp op={outF(f, wp + 6, 10)} dx={120 * prog(f, wp, 16)} dy={-60 * prog(f, wp, 16)}>
-                <div style={{position: 'absolute', left: 960 - 56, top: 300, width: 112, height: 54, background: '#fff', border: `3px solid ${NAVY}`, borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: f < ys + 20 ? FONT : 'Menlo, "DejaVu Sans Mono", monospace', fontWeight: 900, fontSize: 27, color: f < ys + 20 ? NAVY : COL.red, transform: `scale(${pop(f, ys + 4)})`}}>{hello}</div>
-                <WEnv x={960} y={385} h={70} />
+                <div style={{position: 'absolute', left: 960 - 80, top: 286, width: 160, height: 70, background: '#fff', border: `4px solid ${NAVY}`, borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: f < ys + 20 ? FONT : 'Menlo, "DejaVu Sans Mono", monospace', fontWeight: 900, fontSize: 36, color: f < ys + 20 ? NAVY : COL.red, transform: `scale(${pop(f, ys + 4)}) rotate(${f >= ys + 20 && f < ys + 30 ? Math.sin(f * 2) * 6 : 0}deg)`}}>{hello}</div>
+                <WEnv x={960} y={404} h={104} />
               </Grp>
             )}
             <Ear f={f} x={earP[0]} y={earP[1]} s={80} op={earOp} sc={pop(f, li)} />
@@ -1425,23 +1426,23 @@ const keys: SceneDef = {
           {/* left: one key copied for everybody */}
           <P src={PO('l12_3')} x={650} y={420 + osc(f, 1.6, 3)} h={110} sc={pop(f, hm + 4)} style={{filter: glowF(COL.yellow, 0.4 + 0.3 * Math.sin(f / 8))}} rot={-20} />
           {f >= hm + 8 && <P src={PO('l02_4')} x={600} y={830} h={160} bottom sc={pop(f, hm + 8)} />}
-          {[[528, 772], [600, 758], [672, 772]].map(([tx, ty], i) => {
+          {[[530, 628], [600, 614], [670, 628]].map(([tx, ty], i) => {
             const a0 = hm + 24 + i * 8, t = prog(f, a0, 18);
             if (f < a0) return null;
             const [x, y] = t < 1 ? arcPt(t, 650, 430, tx, ty, 40) : [tx, ty];
-            return <P key={i} src={PO('l12_3')} x={x} y={y} h={38} rot={-20 + 30 * t} style={{filter: glowF(COL.red, i === 1 ? 0 : 0)}} />;
+            return <P key={i} src={PO('l12_3')} x={x} y={y + (t >= 1 ? osc(f, 1.4, 2, i) : 0)} h={46} rot={-20 + 30 * t} />;
           })}
           {f >= fi && <P src={L('leaver')} x={lvX} y={830 + walkBob(f, lvWalk, 4)} h={190} bottom op={fadeIn(f, fi, 8)} rot={walkRot(f, lvWalk, 2)} />}
           {f >= fi + 10 && <P src={PO('l12_3')} x={lvX - lvW / 2 + lvW * 0.62} y={830 - 190 * 0.5} h={34} rot={-30} style={{filter: glowF(COL.red, 0.5 + 0.5 * pulse(f, fi + 30, 3, 14))}} />}
           {/* right: own login, checked by RADIUS */}
           {f >= en && <P src={PO('l02_4')} x={1130} y={830 + hop(f, ak, 12, 16)} h={160} bottom flip sc={pop(f, en + 2)} />}
-          {cards.map(([x, c], i) => <IDCard key={i} x={x} y={632 + hop(f, ak + i * 2, 12, 16)} c={c} sc={pop(f, ow + i * 6)} glow={f >= ra + 16 + i * 10 ? 0.7 : 0} />)}
+          {cards.map(([x, c], i) => <IDCard key={i} x={x} y={626 + hop(f, ak + i * 2, 12, 16)} c={c} sc={pop(f, ow + i * 6)} glow={f >= ra + 16 + i * 10 ? 0.7 : 0} />)}
           {f >= ra && <P src={PO('l14_1')} x={KY_SRV[0]} y={KY_SRV[1] + 70 * (1 - ru)} h={230} bottom op={clamp01(ru * 2)} style={{filter: glowF(COL.green, pulse(f, ra + 26, 3, 10))}} />}
           {f >= ra + 16 && (
             <Svg>
               {cards.map(([x], i) => {
                 const p = prog(f, ra + 16 + i * 10, 10);
-                return <line key={i} x1={x + 30} y1={632} x2={lerp(x + 30, srvIn[0], p)} y2={lerp(632, srvIn[1], p)} stroke={COL.green} strokeWidth={5} strokeDasharray="10 8" strokeDashoffset={-f * 1.5} strokeLinecap="round" />;
+                return <line key={i} x1={x + 30} y1={626} x2={lerp(x + 30, srvIn[0], p)} y2={lerp(626, srvIn[1], p)} stroke={COL.green} strokeWidth={5} strokeDasharray="10 8" strokeDashoffset={-f * 1.5} strokeLinecap="round" />;
               })}
             </Svg>
           )}
@@ -1455,7 +1456,7 @@ const keys: SceneDef = {
         {f >= df && <P src={L('home_router')} x={750} y={560 + osc(f, 2, 2)} h={120} sc={pop(f, df)} />}
         <Sticky x={740} y={706} txt={f < df + 34 ? 'admin / admin' : '••••••••'} strike={f < df + 34 ? strike : 0} sc={pop(f, df + 8)} />
         {f >= df + 4 && <P src={K('max')} x={480} y={830} h={260} bottom sc={pop(f, df + 4)} />}
-        <Check f={f} at={df + 36} x={872} y={700} size={52} />
+        <Check f={f} at={df + 36} x={884} y={700} size={52} />
         <TC f={f} a={pe} out={ra - 6} term="WPA2 Personal" def="Users authenticate with a pre-shared key (PSK); no special server is needed." hl={['pre-shared key']} ru="один общий пароль на всех, сервер не нужен" />
         <TC f={f} a={ra} out={gu + 4} term="WPA2 Enterprise" def="Each user is checked by an AAA RADIUS server: harder to set up, more secure." hl={['AAA RADIUS server', 'more secure']} ru="каждого проверяет сервер RADIUS: сложнее, но надёжнее" />
       </>
@@ -1546,7 +1547,7 @@ const guards: SceneDef = {
     const push = prog(f, gr + 2, 8);
     const fall = prog(f, gr + 14, 14, (x) => x * x);
     const s2x = s2 - 30 * push + (CAN_X - (GUARD_X - gWd / 2 - 88)) * fall;
-    const s2y = AG_Y - 50 * Math.sin(Math.PI * fall) + 70 * fall;
+    const s2y = AG_Y - 90 * Math.sin(Math.PI * fall) - 26 * fall;
     const ghosts: React.ReactNode[] = [];
     if (f >= cm + 4 && f < gd + 20) {
       for (let s = cm + 4; s <= f; s += 26) {
@@ -1628,8 +1629,8 @@ const guards: SceneDef = {
           </Grp>
           {ws.map(drawWalker)}
           {/* the guard (IPS) and the bin */}
+          {f >= sus2.s && fall < 1 && <P src={L('suspect')} x={s2x} y={s2y} h={150} bottom sc={1 - 0.5 * fall} op={1 - clamp01((fall - 0.75) * 4)} rot={-14 * push - 50 * fall} />}
           {f >= gr + 4 && <P src={PO('l04_5')} x={CAN_X} y={830} h={90} bottom sc={pop(f, gr + 4)} />}
-          {f >= sus2.s && fall < 1 && <P src={L('suspect')} x={s2x} y={s2y} h={150} bottom sc={1 - 0.6 * fall} op={1 - clamp01((fall - 0.7) * 3.3)} rot={-14 * push - 40 * fall} />}
           <Burst f={f} at={gr + 26} x={CAN_X} y={748} r={36} color={COL.yellow} />
           {f >= gd && <P src={L('guard')} x={GUARD_X} y={830 - 100 * (1 - guardT) + hop(f, gd + 12, 8, 8)} h={gH} bottom rot={f >= gd + 20 && f < gr ? osc(f, 1.2, 2) : shk(f, gr, 12, 3)} />}
           <Dust f={f} a={gd + 12} x={GUARD_X} y={830} spread={120} />
@@ -1676,7 +1677,7 @@ const MiniRouter: React.FC<{x: number; y: number; op?: number; sc?: number}> = (
       {[0, 1, 2, 3].map((i) => <circle key={i} cx={34 + i * 14} cy={43} r={4} fill="#7CFC9A" />)}
     </svg>
   );
-const IS_LAPS: P2[] = [[1410, 640], [1410, 725], [1410, 810]];
+const IS_LAPS: P2[] = [[1440, 640], [1440, 725], [1440, 810]];
 const idsips: SceneDef = {
   id: 'idsips',
   tint: ['#F4F1EA', '#E4DDCC'],
@@ -1684,7 +1685,7 @@ const idsips: SceneDef = {
     const gs = C('s09.guess'), sl = C('b36.slow'), cp = C('b36.copy'), ho = C('b37.host'), ne = C('b37.net');
     const ph1 = 1 - prog(f, ho, 10);
     const jerk = f >= sl ? Math.floor((f - sl) / 14) % 2 : 0;
-    const qx = (i: number) => (f < sl ? 1030 + i * 44 : 1062 + i * 30 + (jerk ? 6 : 0));
+    const qx = (i: number) => (f < sl ? 1010 + i * 40 : 1050 + i * 28 + (jerk ? 5 : 0));
     const flowIn = (f2: number, a: number, pts: P2[], per: number, n: number, col: string, key: string) =>
       f2 < a ? null : Array.from({length: n}, (_, i) => {
         const q = (((f2 - a) / per + i / n) % 1 + 1) % 1;
@@ -1712,25 +1713,21 @@ const idsips: SceneDef = {
         </Grp>
         {/* phase 2: on one computer or for the whole network */}
         {f >= ho + 4 && <Svg op={fadeIn(f, ho + 4, 10)}><line x1={960} y1={300} x2={960} y2={lerp(300, 840, prog(f, ho + 4, 16))} stroke={NAVY} strokeOpacity={0.35} strokeWidth={5} strokeDasharray="14 12" /></Svg>}
-        {f >= ho + 8 && (
-          <Svg>
-            {flowIn(f, ho + 16, [[430, 520], [600, 690]], 34, 2, COL.blue, 'h')}
-          </Svg>
-        )}
         {f >= ho + 6 && <P src={L('laptop_b')} x={560} y={810} h={200} bottom sc={pop(f, ho + 6)} />}
         {f >= ho + 12 && <P src={L('guard')} x={780} y={810} h={150} bottom sc={pop(f, ho + 12)} rot={osc(f, 1.4, 1.5)} />}
         <Chip f={f} a={ho + 14} x={640} y={545} en="host-based" ru="на одном компьютере" size={27} />
         {f >= ne && (
           <Svg>
-            {IS_LAPS.map(([x, y], i) => <line key={i} x1={1205} y1={725} x2={lerp(1205, x - 40, prog(f, ne + 8 + i * 4, 10))} y2={lerp(725, y, prog(f, ne + 8 + i * 4, 10))} stroke={NAVY} strokeWidth={5} />)}
-            <line x1={985} y1={735} x2={lerp(985, 1150, prog(f, ne + 4, 10))} y2={725} stroke={NAVY} strokeWidth={5} strokeDasharray="12 9" />
-            {flowIn(f, ne + 24, [[985, 735], [1150, 725], [1205, 725], [1370, 640]], 50, 2, COL.blue, 'n1')}
-            {flowIn(f, ne + 30, [[985, 735], [1150, 725], [1205, 725], [1370, 810]], 50, 2, COL.blue, 'n2')}
+            {IS_LAPS.map(([x, y], i) => <line key={i} x1={1230} y1={725} x2={lerp(1230, x - 42, prog(f, ne + 8 + i * 4, 10))} y2={lerp(725, y, prog(f, ne + 8 + i * 4, 10))} stroke={NAVY} strokeWidth={5} />)}
+            <line x1={978} y1={736} x2={1012} y2={736} stroke={NAVY} strokeWidth={5} strokeDasharray="10 7" opacity={fadeIn(f, ne + 4, 6)} />
+            <line x1={1128} y1={730} x2={lerp(1128, 1180, prog(f, ne + 6, 8))} y2={727} stroke={NAVY} strokeWidth={5} />
+            {flowIn(f, ne + 24, [[1180, 727], [1230, 725], [1398, 640]], 40, 2, COL.blue, 'n1')}
+            {flowIn(f, ne + 30, [[1180, 727], [1230, 725], [1398, 810]], 40, 2, COL.blue, 'n2')}
           </Svg>
         )}
-        <MiniRouter x={1205} y={725} sc={pop(f, ne + 2)} />
+        <MiniRouter x={1230} y={725} sc={pop(f, ne + 2)} />
         {IS_LAPS.map(([x, y], i) => <LapSvg key={i} x={x} y={y} w={84} sc={pop(f, ne + 10 + i * 4)} />)}
-        {f >= ne + 6 && <P src={L('guard')} x={1050} y={810} h={150} bottom sc={pop(f, ne + 6)} rot={osc(f, 1.4, 1.5, 2)} />}
+        {f >= ne + 6 && <P src={L('guard')} x={1070} y={810} h={150} bottom sc={pop(f, ne + 6)} rot={osc(f, 1.4, 1.5, 2)} />}
         <Chip f={f} a={ne + 10} x={1230} y={545} en="network-based" ru="на всю сеть" size={27} />
         <TC f={f} a={gs} out={ho - 6} term="IDS vs IPS" def="IDS: offline, detects and alerts. IPS: inline, detects and stops the traffic." hl={['offline', 'inline', 'stops']} ru="IDS сообщает, IPS останавливает — их ставят вместе" />
         <TC f={f} a={ho} term="Host-based vs network-based" def="IDS/IPS software on one host, or a sensor for the whole network." hl={['on one host', 'whole network']} ru="на одном компьютере или на всю сеть" />
@@ -1757,7 +1754,7 @@ const idsips: SceneDef = {
 };
 
 /* =================================================================== 12 VPN: a sealed pipe over a busy street */
-const VP_X0 = 548, VP_X1 = 1432, VP_Y = 480, VP_N = 6;
+const VP_X0 = 576, VP_X1 = 1246, VP_Y = 480, VP_N = 5, VP_WALL: P2 = [1290, 742];
 const vpn: SceneDef = {
   id: 'vpn',
   tint: ['#EAF6F0', '#CDEBDD'],
@@ -1766,9 +1763,9 @@ const vpn: SceneDef = {
     const segW = (VP_X1 - VP_X0) / VP_N, segH = segW / ar(L('pipe'));
     const reveal = prog(f, pp, 24, (x) => x);
     const cafeK = prog(f, sm, 12);
-    const elbowL = lerp(668, 628, cafeK);
+    const elbowL = lerp(668, 630, cafeK);
     const hw = wOf(K('hacker'), 200);
-    const hLap: P2 = [1150 + hw * 0.22, 830 - 200 * 0.53];
+    const hLap: P2 = [1140 + hw * 0.22, 830 - 200 * 0.53];
     const envT = f >= sr + 14 && f < pp ? (((f - sr - 14) / 50) % 1) : -1;
     const ghostT = prog(f, sr + 40, 20);
     const ghostP = arcPt(ghostT, 1100, 580, hLap[0], hLap[1], 20);
@@ -1778,31 +1775,33 @@ const vpn: SceneDef = {
         {/* street */}
         {f >= hm + 6 && (
           <Svg>
-            <rect x={800} y={790} width={lerp(0, 470, prog(f, hm + 6, 14))} height={40} fill="#8C96AB" />
-            <line x1={812} y1={810} x2={800 + lerp(0, 458, prog(f, hm + 6, 14))} y2={810} stroke="#fff" strokeWidth={4} strokeDasharray="26 18" strokeDashoffset={-f * 0.8} />
+            <rect x={814} y={790} width={lerp(0, 456, prog(f, hm + 6, 14))} height={40} fill="#8C96AB" />
+            <line x1={826} y1={810} x2={814 + lerp(0, 444, prog(f, hm + 6, 14))} y2={810} stroke="#fff" strokeWidth={4} strokeDasharray="26 18" strokeDashoffset={-f * 0.8} />
           </Svg>
         )}
-        {f >= hm && <P src={K('olga')} x={430} y={830} h={200} bottom sc={pop(f, hm)} />}
-        {f >= hm + 4 && <P src={L('home')} x={650} y={830} h={280} bottom sc={pop(f, hm + 4)} op={1 - cafeK} />}
-        {cafeK > 0 && <P src={L('cafe')} x={650} y={830} h={280} bottom op={cafeK} />}
+        {f >= hm && <P src={K('olga')} x={462} y={830} h={200} bottom sc={pop(f, hm)} />}
+        {f >= hm + 4 && <P src={L('home')} x={672} y={830} h={280} bottom sc={pop(f, hm + 4)} op={1 - cafeK} />}
+        {cafeK > 0 && <P src={L('cafe')} x={672} y={830} h={280} bottom op={cafeK} />}
         {f >= hm + 8 && <P src={K('factory')} x={1400} y={830} h={300} bottom sc={pop(f, hm + 8)} />}
         {f >= sr && <P src={PO('l02_4')} x={930} y={830} h={120} bottom sc={pop(f, sr)} />}
-        {f >= sr + 4 && <P src={K('hacker')} x={1150} y={830 + hop(f, lk + 6, 14, 30)} h={200} bottom sc={pop(f, sr + 4)} />}
+        {f >= sr + 4 && <P src={K('hacker')} x={1140} y={830 + hop(f, lk + 6, 14, 30)} h={200} bottom sc={pop(f, sr + 4)} />}
         {/* without the pipe: letters fly in the open, a copy drops to the hacker */}
-        {envT >= 0 && <WEnv x={lerp(800, 1265, envT)} y={580 - 30 * Math.sin(Math.PI * envT)} h={36} op={Math.min(1, envT * 8, (1 - envT) * 8) * outF(f, pp - 6, 6)} />}
+        {envT >= 0 && <WEnv x={lerp(820, 1262, envT)} y={580 - 30 * Math.sin(Math.PI * envT)} h={36} op={Math.min(1, envT * 8, (1 - envT) * 8) * outF(f, pp - 6, 6)} />}
         {ghostT > 0 && ghostT < 1 && <WEnv x={ghostP[0]} y={ghostP[1]} h={34} op={0.7} />}
         {ghostT >= 1 && f < pp && <Svg><path d={`M ${hLap[0] + 22} ${hLap[1] - 40} l 6 -12 l 6 12 l -6 12 Z`} fill={COL.yellow} stroke={NAVY} strokeWidth={2} opacity={0.5 + 0.5 * Math.sin(f / 3)} /></Svg>}
         {/* the pipe: elbows into both roofs, armoured segments */}
         {reveal > 0 && (
-          <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, clipPath: `inset(0 ${1920 - lerp(VP_X0 - 30, VP_X1 + 30, reveal)}px 0 0)`}}>
+          <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, clipPath: `inset(0 ${1920 - lerp(VP_X0 - 30, VP_WALL[0] + 24, reveal)}px 0 0)`}}>
             <Svg>
-              {[[VP_X0, elbowL], [VP_X1, 640]].map(([x, yb], i) => (
+              {[`M ${VP_X0} ${VP_Y} L ${VP_X0} ${elbowL}`, `M ${VP_X1} ${VP_Y} L ${VP_X1} ${VP_WALL[1] - 30} Q ${VP_X1} ${VP_WALL[1]} ${VP_X1 + 30} ${VP_WALL[1]} L ${VP_WALL[0]} ${VP_WALL[1]}`].map((d, i) => (
                 <g key={i}>
-                  <rect x={x - bodyH / 2} y={VP_Y} width={bodyH} height={yb - VP_Y} fill="#8E99AE" stroke={NAVY} strokeWidth={4} />
-                  <rect x={x - bodyH / 2 + 6} y={VP_Y} width={6} height={yb - VP_Y - 4} fill="#C3CBDA" />
-                  <rect x={x - bodyH / 2 - 7} y={yb - 14} width={bodyH + 14} height={16} rx={4} fill="#6B768C" stroke={NAVY} strokeWidth={4} />
+                  <path d={d} stroke={NAVY} strokeWidth={bodyH + 8} fill="none" strokeLinejoin="round" />
+                  <path d={d} stroke="#8E99AE" strokeWidth={bodyH} fill="none" strokeLinejoin="round" />
+                  <path d={d} stroke="#C3CBDA" strokeWidth={5} fill="none" strokeLinejoin="round" transform="translate(-8 -2)" />
                 </g>
               ))}
+              <rect x={VP_X0 - bodyH / 2 - 7} y={elbowL - 14} width={bodyH + 14} height={16} rx={4} fill="#6B768C" stroke={NAVY} strokeWidth={4} />
+              <rect x={VP_WALL[0] - 16} y={VP_WALL[1] - bodyH / 2 - 7} width={16} height={bodyH + 14} rx={4} fill="#6B768C" stroke={NAVY} strokeWidth={4} />
             </Svg>
             {Array.from({length: VP_N}, (_, i) => <P key={i} src={L('pipe')} x={VP_X0 + segW * (i + 0.5)} y={VP_Y} h={segH} />)}
             {f >= lk && Array.from({length: 3}, (_, i) => {
@@ -1813,8 +1812,8 @@ const vpn: SceneDef = {
           </div>
         )}
         <Ic n="lock" x={(VP_X0 + VP_X1) / 2} y={VP_Y + 2} s={54} sc={pop(f, lk, 240, 12)} />
-        <Chip f={f} a={sr + 8} x={1015} y={392} en="Internet" ru="чужая сеть" size={27} dot={COL.coral} />
-        <SBub f={f} a={lk + 10} x={1150} y={575} w={70} h={64} lines={['?']} tx={1150} ty={628} size={40} />
+        <Chip f={f} a={sr + 8} x={1030} y={392} en="Internet" ru="чужая сеть" size={27} dot={COL.coral} />
+        <SBub f={f} a={lk + 10} x={1140} y={575} w={70} h={64} lines={['?']} tx={1140} ty={628} size={40} />
         <TC f={f} a={vp} term="VPN" def="A private network created between two endpoints across a public network; the traffic is encrypted." hl={['private network', 'public network', 'encrypted']} ru="частная сеть между двумя точками поверх интернета, всё зашифровано" />
       </>
     );
@@ -1839,7 +1838,7 @@ const vpn: SceneDef = {
 };
 
 /* =================================================================== 13 RECAP: four cards */
-const RX = [520, 820, 1120, 1420], RW = 280, RH = 340, RY = 560;
+const RX = [550, 837, 1124, 1411], RW = 268, RH = 340, RY = 560;
 const RCARDS: {en: string[]; ru: string[]}[] = [
   {en: ['Wi-Fi goes', 'through walls'], ru: ['вайфай слышно', 'за стенами']},
   {en: ['Rogue AP inside,', 'Evil twin', 'outside'], ru: ['чужая точка внутри,', 'подделка снаружи']},
