@@ -95,7 +95,7 @@ function Chip({f, a, out, x, y, en, ru, g = 0, gc = COL.yellow, w, size = 28, bg
 function TC({f, a, out, term, def, ru, hl = [], small}: {f: number; a: number; out?: number; term: string; def?: string; ru?: string; hl?: string[]; small?: boolean}) {
   if (f < a - 1) return null;
   const pin = pop(f, a, 150, 15);
-  const op = Math.min(fadeIn(f, a, 7), out !== undefined ? outF(f, out, 7) : 1);
+  const op = Math.min(fadeIn(f, a, 7), out !== undefined ? outF(f, out - 5, 4) : 1); // the old card is gone before the next one comes
   if (op <= 0) return null;
   const H: HL[] = hl.map((s) => [s, a + 12]);
   return (
@@ -1246,7 +1246,7 @@ const hostany: SceneDef = {
   tint: ['#EEF0FB', '#D7DBF4'],
   Stage: ({f}) => {
     const two = C('b33.two'), host = C('b33.host'), one = C('b33.one'), any = C('b34.any'), all = C('b34.all'), ask = C('s06.ask'), sub = C('b35.sub'), rev = C('b35.rev'), minus = C('b36.minus'), res = C('b36.res');
-    const ph1 = 1 - prog(f, ask, 14);
+    const ph1 = 1 - prog(f, sub - 16, 16);
     const card = (cx: number, a: number, fill: number, kind: 'host' | 'any') => {
       if (f < a) return null;
       const p = pop(f, a, 170, 12);
