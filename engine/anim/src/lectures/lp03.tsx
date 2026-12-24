@@ -1329,8 +1329,8 @@ const wpa: SceneDef = {
             <Burst f={f} at={li + 84} x={600} y={575} r={34} color={COL.red} />
             <Dust f={f} a={w2 + 14} x={1120} y={SH_Y} spread={90} />
             {/* envelope with a note that scrambles */}
-            {f >= ys + 4 && f < wp + 20 && (
-              <Grp op={outF(f, wp + 6, 10)} dx={120 * prog(f, wp, 16)} dy={-60 * prog(f, wp, 16)}>
+            {f >= ys + 4 && f < wp + 14 && (
+              <Grp op={outF(f, wp + 2, 9)} dx={170 * prog(f, wp, 14)} dy={12 * prog(f, wp, 14)}>
                 <div style={{position: 'absolute', left: 960 - 80, top: 286, width: 160, height: 70, background: '#fff', border: `4px solid ${NAVY}`, borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: f < ys + 20 ? FONT : 'Menlo, "DejaVu Sans Mono", monospace', fontWeight: 900, fontSize: 36, color: f < ys + 20 ? NAVY : COL.red, transform: `scale(${pop(f, ys + 4)}) rotate(${f >= ys + 20 && f < ys + 30 ? Math.sin(f * 2) * 6 : 0}deg)`}}>{hello}</div>
                 <WEnv x={960} y={404} h={104} />
               </Grp>
