@@ -651,7 +651,7 @@ const controls: SceneDef = {
         )}
 
         <TCs f={f} cards={[
-          {a: ph, term: 'Physical access controls', def: 'Actual barriers that prevent physical contact with systems: guards, fences, cameras, motion detectors, mantraps, RFID tags.', ru: 'физическая защита — то, что можно потрогать', hl: ['Actual barriers']},
+          {a: ph, term: 'Physical access controls', def: 'Actual barriers that prevent physical contact: guards, fences, cameras, motion detectors, mantraps, RFID tags.', ru: 'физическая защита — то, что можно потрогать', hl: ['Actual barriers']},
           {a: lo, term: 'Logical (technical) controls', def: 'Hardware and software that manage access: passwords, encryption, firewalls, ACLs, IDS.', ru: 'логическая защита — техника и программы в компьютере', hl: ['Hardware and software']},
           {a: ad, term: 'Administrative controls', def: 'Policies and procedures for people: hiring, background checks, training.', ru: 'административная защита — правила для персонала', hl: ['Policies and procedures']},
           {a: no, term: 'Three kinds of controls', def: 'Physical · Logical (technical) · Administrative', ru: 'потрогать · в компьютере · на бумаге', hl: ['Physical']},
@@ -827,7 +827,7 @@ const biometrics: SceneDef = {
           {a: bi, term: 'Biometrics', def: 'Physiological or behavioral characteristics: face, fingerprint, hand geometry, iris, retina, voice, signature.', ru: 'проверка по телу и поведению', hl: ['Physiological or behavioral']},
           {a: rj, term: 'Type I error — False rejection', def: 'The system rejects an authorized user.', ru: 'не пустил своего', hl: ['rejects an authorized user']},
           {a: ac, term: 'Type II error — False acceptance', def: 'The system lets in someone who should not enter — the most important error for access control.', ru: 'пустил чужого — опаснее всего', hl: ['lets in someone who should not enter']},
-          {a: ce, term: 'CER — Crossover Error Rate', def: 'The most common measure of overall accuracy: the point where both error rates are equal. Lower is better.', ru: 'где две ошибки равны; чем ниже, тем точнее', hl: ['overall accuracy', 'Lower is better.']},
+          {a: ce, term: 'CER — Crossover Error Rate', def: 'Where both error rates are equal: the most common measure of accuracy. Lower is better.', ru: 'где две ошибки равны; чем ниже, тем точнее', hl: ['most common measure', 'Lower is better.']},
         ]} />
       </>
     );
@@ -981,7 +981,7 @@ const ports: SceneDef = {
         <Chip f={f} a={cl + 8} x={1180} y={330} w={400} en="Only needed ports open" ru="открыто только нужное" />
         <TCs f={f} cards={[
           {a: sc, term: 'Port scanner', def: 'Sends a message to each port and waits for the response: is the port open, and how is it used?', ru: 'стучит в каждый порт и смотрит, кто ответит', hl: ['each port']},
-          {a: cl, term: 'Securing network services', def: 'Only necessary ports are exposed. Attackers use port scanners too.', ru: 'открыто только то, что нужно', hl: ['necessary ports']},
+          {a: cl - 55, term: 'Securing network services', def: 'Only necessary ports are exposed. Attackers use port scanners too.', ru: 'открыто только то, что нужно', hl: ['necessary ports']},
         ]} />
       </>
     );
@@ -1228,7 +1228,7 @@ const dhcp: SceneDef = {
         {f >= on && <Pic src={PO('l04_5')} x={1150} y={850} h={110} bottom sc={pop(f, on, 190, 12)} rot={f >= on + 22 ? shake(f, on + 22, 12, 4) : 0} />}
         <TCs f={f} cards={[
           {a: de, term: 'DHCP', def: 'A server assigns an IP address and other settings — default gateway, DNS server — to network devices.', ru: 'справочное бюро сети: адрес и выход наружу', hl: ['assigns an IP address']},
-          {a: sp, term: 'DHCP spoofing', def: 'A rogue DHCP server gives false settings: wrong gateway → attacker in the middle; wrong DNS → fake sites; wrong IP → DoS.', ru: 'фальшивое бюро: выход — через хакера', hl: ['rogue DHCP server']},
+          {a: sp - 110, term: 'DHCP spoofing', def: 'A rogue DHCP server gives false settings: wrong gateway → attacker in the middle; wrong DNS → fake sites; wrong IP → DoS.', ru: 'фальшивое бюро: выход — через хакера', hl: ['rogue DHCP server']},
           {a: sn, term: 'DHCP snooping', def: 'Stops rogue DHCP servers by validating messages from untrusted sources.', ru: 'ответы — только от настоящего сервера', hl: ['validating messages from untrusted sources']},
         ]} />
       </>
@@ -1361,7 +1361,7 @@ const vlan: SceneDef = {
         <Chip f={f} a={gl + 4} x={960} y={268} w={330} en="VLAN" ru="логические группы" ru2="логика · группы" ruAt={ru + 6} g={pulse(f, ru + 6, 2, 14)} />
         <Chip f={f} a={tr + 6} x={1390} y={268} w={330} en="Trunk" ru="лифт для всех VLAN" />
         <TCs f={f} cards={[
-          {a: ln, term: 'LAN', def: 'A local network built from physical connections: the cables of all computers meet in a switch.', ru: 'локальная сеть: провода и switch', hl: ['physical']},
+          {a: ln - 62, term: 'LAN', def: 'Built from physical connections: all cables meet in a switch.', ru: 'локальная сеть: провода и switch', hl: ['physical']},
           {a: gl, term: 'VLAN', def: 'Groups devices by logical connections: each switch port is assigned to a VLAN; each VLAN acts as its own network.', ru: 'логические группы внутри одной сети', hl: ['logical']},
           {a: tr, term: 'Trunk', def: 'A link that interconnects switches and carries the traffic of many VLANs.', ru: 'лифт между switch: возит все VLAN', hl: ['interconnects switches']},
           {a: sf, term: 'Why VLANs', def: 'Separate groups with sensitive data (HR, accounting) from the rest: fewer breaches.', ru: 'гость не видит бухгалтерию', hl: ['sensitive data']},
@@ -1469,10 +1469,10 @@ const scada: SceneDef = {
         {hitMid && <Lock x={900} y={418} s={40} open={1} sc={pop(f, sh + 13, 200, 12)} />}
         <Chip f={f} a={sh + 8} x={565} y={440} w={330} en="Shodan" ru="поиск уязвимых устройств" />
         <TCs f={f} cards={[
-          {a: sc, term: 'SCADA', def: 'Systems that control and monitor industrial processes: manufacturing, energy, factories.', ru: 'компьютерное управление производством', hl: ['control and monitor industrial processes']},
-          {a: st, term: 'Stuxnet', def: 'A worm that proved malware can destroy or interrupt industrial systems.', ru: 'червь, который ломал настоящие заводы', hl: ['destroy or interrupt']},
+          {a: sc - 91, term: 'SCADA', def: 'Systems that control and monitor industrial processes: manufacturing, energy, factories.', ru: 'компьютерное управление производством', hl: ['control and monitor industrial processes']},
+          {a: st, term: 'Stuxnet', def: 'Proof that malware can destroy or interrupt industrial systems.', ru: 'червь, который ломал настоящие заводы', hl: ['destroy or interrupt']},
           {a: cu, term: 'Separate the networks', def: 'Segregate the SCADA network from the organization’s LAN.', ru: 'сеть фабрики — отдельно от офиса', hl: ['SCADA network']},
-          {a: sh, term: 'IoT and Shodan', def: 'IoT devices are often weak; Shodan shows which are vulnerable. Change default passwords, update firmware.', ru: 'умные устройства часто слабые; Shodan находит уязвимые', hl: ['Shodan', 'Change default passwords']},
+          {a: sh - 84, term: 'IoT and Shodan', def: 'IoT devices are often weak; Shodan shows which are vulnerable. Change default passwords, update firmware.', ru: 'умные устройства часто слабые; Shodan находит уязвимые', hl: ['Shodan', 'Change default passwords']},
         ]} />
       </>
     );
@@ -1736,7 +1736,7 @@ const aaa: SceneDef = {
           {a: an, term: 'Authentication', def: 'Users prove their identity: who are you?', ru: 'проверка личности', hl: ['prove their identity']},
           {a: az, term: 'Authorization', def: 'What a user can and cannot do on the network after authentication.', ru: 'что тебе можно после входа', hl: ['can and cannot do']},
           {a: ac, term: 'Accounting', def: 'Records what the user does: what was accessed, for how long, what was changed.', ru: 'журнал действий, не бухгалтерия', hl: ['what the user does']},
-          {a: aa, term: 'AAA', def: 'Authentication · Authorization · Accounting: who you are, what you may do, what you did.', ru: 'кто ты · что можно · что сделал', hl: ['who', 'what', 'did']},
+          {a: aa - 20, term: 'AAA', def: 'Who you are, what you may do, what you did.', ru: 'кто ты · что можно · что сделал', hl: ['Who', 'what', 'did']},
         ]} />
       </>
     );
@@ -1893,9 +1893,9 @@ const central: SceneDef = {
         <Chip f={f} a={pr + 4} x={688} y={790} w={230} en="RADIUS" ru="UDP 1812/1813" />
         <Chip f={f} a={pr + 10} x={1232} y={790} w={230} en="TACACS+" ru="TCP 49" />
         <TCs f={f} cards={[
-          {a: ea, term: 'Local AAA', def: 'Each device checks users against its own local list — fine for small networks.', ru: 'свой список в каждом устройстве', hl: ['its own local list']},
-          {a: sv, term: 'Server-based AAA', def: 'One central AAA server for all devices: more scalable and manageable — preferred. Can use Active Directory or LDAP.', ru: 'один общий сервер — удобнее', hl: ['One central AAA server']},
-          {a: pr, term: 'RADIUS vs TACACS+', def: 'TACACS+: TCP 49, encrypts the whole packet. RADIUS: UDP 1812/1813, encrypts only the password.', ru: 'так устройства говорят с сервером AAA', hl: ['whole packet', 'only the password']},
+          {a: ea - 12, term: 'Local AAA', def: 'Each device has its own list.', ru: 'свой список в каждом устройстве', hl: ['its own list']},
+          {a: sv, term: 'Server-based AAA', def: 'One central server for all devices: scalable, manageable.', ru: 'один общий сервер — удобнее', hl: ['One central server']},
+          {a: pr, term: 'RADIUS vs TACACS+', def: 'TACACS+: TCP 49, encrypts the whole packet. RADIUS: UDP 1812/1813, only the password.', ru: 'так устройства говорят с сервером AAA', hl: ['whole packet', 'only the password']},
         ]} />
       </>
     );
@@ -1999,7 +1999,7 @@ const models: SceneDef = {
         <TCs f={f} cards={[
           {a: da, term: 'DAC — Discretionary access control', def: 'The owner of the data decides who may access it. The least restrictive model.', ru: 'решает владелец', hl: ['owner']},
           {a: ma, term: 'MAC — Mandatory access control', def: 'Security labels on data and users’ clearance decide; nobody can override. The strictest, used by the military.', ru: 'решают метки и допуск', hl: ['Security labels', 'clearance']},
-          {a: rb, term: 'RBAC — Role-based access control', def: 'Rights come with the user’s role or job. Also called non-discretionary.', ru: 'права даёт роль, а не имя', hl: ['role or job']},
+          {a: rb, term: 'RBAC — Role-based access control', def: 'Rights come with the user’s role or job. Also non-discretionary.', ru: 'права даёт роль, а не имя', hl: ['role or job']},
         ]} />
       </>
     );
@@ -2123,7 +2123,7 @@ const rules: SceneDef = {
         <Check f={f} at={ys + 6} x={960} y={318} size={60} />
         <TCs f={f} cards={[
           {a: at0, term: 'ABAC — Attribute-based access control', def: 'Access based on attributes of the user, the resource and the environment, such as time of day.', ru: 'решают признаки: кто, что, при каких условиях', hl: ['attributes']},
-          {a: ru, term: 'Rule-based access control', def: 'Security staff set rules that users cannot change — e.g. no access to the payroll file on weekends.', ru: 'правила админа для всех', hl: ['rules']},
+          {a: ru, term: 'Rule-based access control', def: 'Admin-set rules that users cannot change, e.g. no payroll access on weekends.', ru: 'правила админа для всех', hl: ['rules']},
           {a: ti, term: 'Time-based access control (TAC)', def: 'Access to network resources based on time and day.', ru: 'доступ только в своё время', hl: ['time and day']},
           {a: s9[0], term: 'Access control models', ru: 'шесть моделей доступа', small: true},
         ]} />
@@ -2264,9 +2264,9 @@ const escalation: SceneDef = {
           </>
         )}
         <TCs f={f} cards={[
-          {a: pe, term: 'Privilege escalation', def: 'A vulnerability is exploited to give a user or process higher privileges than they should have.', ru: 'повышение прав через дыру', hl: ['higher privileges']},
+          {a: pe - 15, term: 'Privilege escalation', def: 'A vulnerability gives a user or process higher privileges than allowed.', ru: 'повышение прав через дыру', hl: ['higher privileges']},
           {a: ta, term: 'Privileged accounts', def: 'Admin accounts with elevated, unrestricted access — the main target of attackers.', ru: 'админские учётки — главная цель', hl: ['main target']},
-          {a: ne, term: 'Need to know', def: 'Access to information only when the job needs it — closely connected to least privilege.', ru: 'видишь только нужное для работы', hl: ['only when the job needs it']},
+          {a: ne - 10, term: 'Need to know', def: 'Access only to the information the job needs.', ru: 'видишь только нужное для работы', hl: ['the job needs']},
           {a: ss, term: 'SSO — Single sign-on', def: 'One set of login credentials for many applications.', ru: 'один вход — во все программы', hl: ['One set of login credentials']},
         ]} />
       </>
@@ -2372,7 +2372,7 @@ const zerotrust: SceneDef = {
         ))}
         <TCs f={f} cards={[
           {a: zt, term: 'Zero trust', def: 'Never trust, always verify: every place where an access decision is made is a perimeter.', ru: 'никогда не доверяй, всегда проверяй', hl: ['Never trust, always verify']},
-          {a: al, term: 'Zero trust', def: 'All users are monitored constantly, whatever their status or role. Pillars: workforce, workloads, workplace.', ru: 'проверяют всех, даже директора', hl: ['monitored constantly']},
+          {a: al - 10, term: 'Zero trust', def: 'All users are monitored constantly, whatever their status or role.', ru: 'проверяют всех, даже директора', hl: ['monitored constantly']},
         ]} />
       </>
     );
@@ -2519,8 +2519,8 @@ const mobile: SceneDef = {
         )}
         <List f={f} a={lk + 4} x={1240} y={560} w={420} rows={[['Screen lock', 'блокировка экрана'], ['Full device encryption', 'шифрование всего'], ['Biometrics', 'отпечаток, лицо'], ['Remote wipe', 'стереть издалека']]} />
         <TCs f={f} cards={[
-          {a: co, term: 'Containerization (storage segmentation)', def: 'An authenticated, encrypted area that separates company data from personal data.', ru: 'рабочее — в отдельном запертом отсеке', hl: ['authenticated, encrypted area']},
-          {a: wi, term: 'Remote wipe', def: 'Deletes the device’s data remotely if it is lost or stolen.', ru: 'стереть данные издалека', hl: ['remotely']},
+          {a: co - 30, term: 'Containerization (storage segmentation)', def: 'Authenticated, encrypted area: company data apart from personal data.', ru: 'рабочее — в отдельном запертом отсеке', hl: ['Authenticated, encrypted area']},
+          {a: wi - 40, term: 'Remote wipe', def: 'Deletes the device’s data remotely if it is lost or stolen.', ru: 'стереть данные издалека', hl: ['remotely']},
           {a: ja, term: 'Jailbreaking · Rooting · Sideloading', def: 'Ways of bypassing the device’s limits; sideloading installs unapproved apps.', ru: 'снять ограничения телефона; программы мимо магазина', hl: ['bypassing the device’s limits', 'unapproved apps']},
           {a: lk, term: 'Mobile safeguards', def: 'Screen lock, biometrics, remote wiping, full device encryption.', ru: 'блокировка, отпечаток, стирание, шифрование', hl: ['full device encryption']},
         ]} />
