@@ -653,7 +653,7 @@ const air: SceneDef = {
         <Chip f={f} a={sl} out={wl + 12} x={650} y={420} en="one by one" ru="по одной" size={27} strike={prog(f, wl + 2, 8)} />
         <Chip f={f} a={wl + 12} x={650} y={420} en="all at once" ru="все сразу" size={27} bg="#E6F7E0" />
         <TC f={f} a={cs} out={ask + 6} term="CSMA/CA" def="Carrier sense multiple access with collision avoidance: listen first, send when idle." hl={['collision avoidance', 'listen']} ru="сначала слушай эфир, потом передавай — без столкновений" />
-        <TC f={f} a={wl + 6} term="WLC" def="Wireless LAN Controller: one place to configure and monitor many APs." hl={['one place', 'many APs']} ru="один пульт для всех точек доступа" />
+        <TC f={f} a={wl - 10} term="WLC" def="Wireless LAN Controller: one place to set up and monitor many APs." hl={['one place', 'many APs']} ru="один пульт для всех точек доступа" />
       </>
     );
   },
@@ -1457,8 +1457,8 @@ const keys: SceneDef = {
         <Sticky x={740} y={706} txt={f < df + 34 ? 'admin / admin' : '••••••••'} strike={f < df + 34 ? strike : 0} sc={pop(f, df + 8)} />
         {f >= df + 4 && <P src={K('max')} x={480} y={830} h={260} bottom sc={pop(f, df + 4)} />}
         <Check f={f} at={df + 36} x={884} y={700} size={52} />
-        <TC f={f} a={pe} out={ra - 6} term="WPA2 Personal" def="Users authenticate with a pre-shared key (PSK); no special server is needed." hl={['pre-shared key']} ru="один общий пароль на всех, сервер не нужен" />
-        <TC f={f} a={ra} out={gu + 4} term="WPA2 Enterprise" def="Each user is checked by an AAA RADIUS server: harder to set up, more secure." hl={['AAA RADIUS server', 'more secure']} ru="каждого проверяет сервер RADIUS: сложнее, но надёжнее" />
+        <TC f={f} a={pe} out={en - 6} term="WPA2 Personal" def="Users authenticate with a pre-shared key (PSK); no special server is needed." hl={['pre-shared key']} ru="один общий пароль на всех, сервер не нужен" />
+        <TC f={f} a={en} out={gu + 4} term="WPA2 Enterprise" def="Each user is checked by an AAA RADIUS server: harder to set up, more secure." hl={['AAA RADIUS server', 'more secure']} ru="каждого проверяет сервер RADIUS: сложнее, но надёжнее" />
       </>
     );
   },
@@ -1643,8 +1643,8 @@ const guards: SceneDef = {
         <Chip f={f} a={ip + 2} x={GUARD_X} y={505} en="IPS" ru="блокирует" size={28} dot={COL.red} />
         <TC f={f} a={fw} out={id - 6} term="Firewall" def="Permits or denies traffic based on the source, the destination and the type of traffic." hl={['source', 'destination', 'type']} ru="пускать или нет: откуда, куда и что за трафик" />
         <TC f={f} a={id} out={pm - 6} term="IDS (Intrusion Detection System)" def="Works offline on a copy of the traffic: detects and alerts, but cannot stop it." hl={['copy', 'alerts']} ru="смотрит копию и поднимает тревогу, но не останавливает" />
-        <TC f={f} a={pm} out={ip - 6} term="Port mirroring" def="The switch makes duplicate copies of the traffic and sends them to a monitor port." hl={['duplicate copies', 'monitor']} ru="коммутатор делает копию трафика для IDS" />
-        <TC f={f} a={ip} term="IPS (Intrusion Prevention System)" def="Sits inline: traffic passes through it, and it drops malicious packets." hl={['inline', 'drops']} ru="стоит на пути и сам блокирует опасное" />
+        <TC f={f} a={pm} out={gr - 6} term="Port mirroring" def="The switch sends duplicate copies of the traffic to a monitor port." hl={['duplicate copies', 'monitor port']} ru="коммутатор делает копию трафика для IDS" />
+        <TC f={f} a={gr} term="IPS (Intrusion Prevention System)" def="Sits inline: traffic passes through it, and it drops malicious packets." hl={['inline', 'drops']} ru="стоит на пути и сам блокирует опасное" />
       </>
     );
   },
