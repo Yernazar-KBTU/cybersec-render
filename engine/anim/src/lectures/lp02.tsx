@@ -1710,7 +1710,7 @@ const dns: SceneDef = {
     const poisoned = f >= splat && f < sig + 12;
     const upG = f >= sign + 4 && !poisoned ? 0.7 + 0.3 * osc(f, 1, 1) : 0;
     const dnG = poisoned ? 0.7 + 0.3 * osc(f, 1, 1) : 0;
-    const push = f < drive ? prog(f, lie + 4, 12) : 1 - prog(f, drive, 12);
+    const push = 0;
     // car 1: first trip to the fake shop, rewind, then via the sign to the real shop
     let car: React.ReactNode = null;
     if (f >= typ && f < fk + 6) car = <Car x={640} y={588} sc={pop(f, typ)} />;
@@ -2183,12 +2183,12 @@ const overflow: SceneDef = {
 };
 
 /* =================================================================== 14 WORM: an epidemic in the city */
-const CXS = [530, 790, 1050], CYS = [320, 535, 750];
+const CXS = [530, 790, 1050], CYS = [330, 545, 760];
 const HS = 1.25;
 const HOUSES: P2[] = CYS.flatMap((y) => CXS.map((x) => [x, y] as P2));
 const SICK = [0, 1, 3]; // (520,330) (740,330) (520,530)
 const ROADS: [number, number][] = [[0, 1], [1, 2], [3, 4], [4, 5], [6, 7], [7, 8], [0, 3], [3, 6], [1, 4], [4, 7], [2, 5], [5, 8]];
-const BARRIERS: P2[] = [[920, 320], [790, 428], [660, 535], [530, 643]];
+const BARRIERS: P2[] = [[920, 330], [790, 438], [660, 545], [530, 653]];
 const House: React.FC<{x: number; y: number; sick: number; scaffold?: number; patch?: number; spark?: number}> = ({x, y, sick, scaffold = 0, patch = 0, spark = 0}) => {
   const body = sick > 0.5 ? '#C8EE9A' : '#FFF1DA', roof = sick > 0.5 ? '#6DBE45' : COL.coral;
   return (
@@ -2213,7 +2213,7 @@ const worm: SceneDef = {
     const sick = C('b64.sick'), quar = C('b64.quar'), treat = C('b65.treat'), tr = C('b65.tr'), ask = C('s10.ask'), fast = C('b66.fast'), ten = C('b66.ten');
     const zoomOut = prog(f, city, 24);
     // the mole's path: A -> B, back to A, down to D, then bumps into the barrier
-    const pts: [number, number, number][] = [[530, 320, 0], [790, 320, wo + 6], [530, 320, city + 4], [530, 535, city + 28], [620, 535, cont + 2], [560, 535, cont + 14]];
+    const pts: [number, number, number][] = [[530, 330, 0], [790, 330, wo + 6], [530, 330, city + 4], [530, 545, city + 28], [620, 545, cont + 2], [560, 545, cont + 14]];
     const [mx, my] = (() => {
       let x = pts[0][0], y = pts[0][1];
       for (let i = 1; i < pts.length; i++) { const t = prog(f, pts[i][2], 20); if (t <= 0) break; x = lerp(x, pts[i][0], t); y = lerp(y, pts[i][1], t); }
@@ -2227,21 +2227,21 @@ const worm: SceneDef = {
     const barUp = replay ? prog(f, fast, 8) * (1 - prog(f, ten, 8)) : 0;
     const roadFade = prog(f, quar, 14) * (1 - prog(f, treat + 30, 14));
     const sickV = (i: number) => {
-      if (replay && i !== 0) { const d = Math.hypot(HOUSES[i][0] - 790, HOUSES[i][1] - 320); return f >= fast + 8 + d / 14 ? 1 : 0; }
+      if (replay && i !== 0) { const d = Math.hypot(HOUSES[i][0] - 790, HOUSES[i][1] - 330); return f >= fast + 8 + d / 14 ? 1 : 0; }
       if (!SICK.includes(i) || f < sickAt[SICK.indexOf(i) === 2 ? 3 : SICK.indexOf(i)]) return 0;
       return 1 - healed(i);
     };
     const stepGlow = (i: number) => (f >= ask + 8 * i && f < ask + 8 * i + 14 ? 1 : 0) + (i === 0 && f >= ten ? pulse(f, ten, 3, 20) : 0);
     return (
       <>
-        <Clip s={1.25 - 0.25 * zoomOut} ox={530} oy={320} x2={1150}>
+        <Clip s={1.25 - 0.25 * zoomOut} ox={530} oy={330} x2={1150}>
           <Svg>
             {ROADS.map(([u, v], k) => {
               const [x1, y1] = HOUSES[u], [x2, y2] = HOUSES[v];
               const touch = SICK.includes(u) || SICK.includes(v);
               const op = touch ? 1 - 0.85 * roadFade : 1;
               const hor = y1 === y2;
-              const lit = replay && f >= fast + 8 + (Math.hypot(x1 - 790, y1 - 320) / 14);
+              const lit = replay && f >= fast + 8 + (Math.hypot(x1 - 790, y1 - 330) / 14);
               return (
                 <g key={k} opacity={op}>
                   {hor ? <rect x={x1 + 66} y={y1 + 20} width={x2 - x1 - 132} height={24} rx={5} fill={lit ? '#9FE07A' : '#AEB7C9'} stroke={NAVY} strokeWidth={3} />
@@ -2256,7 +2256,7 @@ const worm: SceneDef = {
               const p = prog(f, sick + 4 * SICK.indexOf(i), 14) * (1 - prog(f, treat + 30, 12));
               if (p <= 0) return null;
               const [x, y] = HOUSES[i];
-              return <circle key={i} cx={x} cy={y} r={88} fill="none" stroke={COL.red} strokeWidth={5} strokeDasharray={`${553 * p} 553`} transform={`rotate(-90 ${x} ${y})`} style={{filter: glowF(COL.red, 0.3)}} />;
+              return <circle key={i} cx={x} cy={y} r={80} fill="none" stroke={COL.red} strokeWidth={5} strokeDasharray={`${503 * p} 503`} transform={`rotate(-90 ${x} ${y})`} style={{filter: glowF(COL.red, 0.3)}} />;
             })}
           </Svg>
           {/* band-aids on the healthy roofs */}
@@ -2274,7 +2274,7 @@ const worm: SceneDef = {
           {/* the worm */}
           <Pic src={'lp01/mole'} x={mx} y={my + 40 + osc(f, 0.5, 2)} h={70} bottom flip={moleFlip} op={moleOp} />
           {f >= tr && f < tr + 20 && <Svg><Puff x={mx} y={my + 10} r={14 + 16 * prog(f, tr, 18)} op={1 - prog(f, tr, 20)} col="#E9ECF2" /></Svg>}
-          {replay && f < ten && [0, 1, 2].map((k) => { const t = ((f - fast) / 24 + k / 3) % 1; const [x, y] = [lerp(860, 980, t), 320]; return <Svg key={k}><circle cx={x} cy={y + 32} r={9} fill={COL.green} stroke={NAVY} strokeWidth={2.5} /></Svg>; })}
+          {replay && f < ten && [0, 1, 2].map((k) => { const t = ((f - fast) / 24 + k / 3) % 1; const [x, y] = [lerp(860, 980, t), 330]; return <Svg key={k}><circle cx={x} cy={y + 32} r={9} fill={COL.green} stroke={NAVY} strokeWidth={2.5} /></Svg>; })}
         </Clip>
         {/* the four steps */}
         <StepsVx f={f} at={[cont, inoc, quar, tr]} glow={[0, 1, 2, 3].map(stepGlow)} labels={[['Containment', 'отрезать заражённых'], ['Inoculation', 'заплатки здоровым'], ['Quarantine', 'найти и отключить'], ['Treatment', 'лечить или переустановить']]} />
