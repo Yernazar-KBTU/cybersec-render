@@ -609,7 +609,7 @@ const guard: SceneDef = {
           <>
             <PriceDoc x={640} y={470} sc={1.17 * pop(f, hs + 4)} />
             <Finger x={640} y={730} s={150} col={COL.blue} seed={1} sq={f < hs + 22 ? 1 + 0.25 * Math.sin(((f - hs - 14) / 8) * Math.PI) * (f >= hs + 14 ? 1 : 0) : 1} op={clamp01((f - hs - 14) / 3)} />
-            {f >= hs + 26 && <PriceDoc x={bx} y={470} sc={1.17} price="120" border={flash > 0.05 ? COL.red : NAVY} scrib={prog(f, chg + 2, 10)} newPrice={pop(f, chg + 12)} />}
+            {f >= hs + 26 && <PriceDoc x={bx} y={470 + 75 * Math.sin(Math.PI * bT)} sc={1.17} price="120" border={flash > 0.05 ? COL.red : NAVY} scrib={prog(f, chg + 2, 10)} newPrice={pop(f, chg + 12)} />}
             {f >= hs + 44 && (f < chg + 16 ? <Finger x={1220} y={730} s={150} col={COL.blue} seed={1} op={clamp01((f - hs - 44) / 3)} /> : <Finger x={1220} y={730} s={150} col={COL.red} seed={4} sq={f < chg + 24 ? 1 + 0.25 * Math.sin(((f - chg - 16) / 8) * Math.PI) : 1} />)}
             <BigText f={f} at={hs + 52} x={930} y={725} text="=" size={110} color={COL.green} out={chg + 20} />
             <BigText f={f} at={chg + 22} x={930} y={725} text="≠" size={110} color={COL.red} />
@@ -1852,11 +1852,11 @@ const castle: SceneDef = {
     const swim = prog(f, br + 4, 16);
     const bounce = prog(f, stp + 4, 14);
     const sink = prog(f, stp + 16, 14);
-    const hx2 = lerp(500, 662, swim) - 70 * bounce;
+    const hx2 = lerp(500, 625, swim) - 70 * bounce;
     const hy2 = 850 - 20 * swim + (swim > 0 && swim < 1 ? osc(f, 0.35, 5) : 0) + 50 * sink - 40 * Math.sin(Math.PI * bounce) * (bounce < 1 ? 1 : 0);
     const hole = prog(f, br + 20, 6);
     const step = soft(f, stp, 150);
-    const holeP = caP(0.31, 0.6);
+    const holeP = caP(0.2, 0.5);
     return (
       <>
         {/* part 1: one wall, one hole */}
@@ -1891,7 +1891,7 @@ const castle: SceneDef = {
                 {wallK > 0.02 && <rect x={caP(0.1, 0)[0]} y={caP(0, 0.47)[1]} width={CAW * 0.8} height={CAH * 0.3} rx={14} fill="#FF8A3D" fillOpacity={0.15 * wallK} stroke="#FF8A3D" strokeWidth={6} opacity={wallK} />}
                 {keepK > 0.02 && <rect x={caP(0.35, 0)[0]} y={caP(0, 0.04)[1]} width={CAW * 0.32} height={CAH * 0.42} rx={16} fill={COL.yellow} fillOpacity={0.12 * keepK} stroke={COL.yellow} strokeWidth={6} opacity={keepK} />}
                 {hole > 0 && (
-                  <g transform={`translate(${holeP[0]} ${holeP[1]}) scale(${hole})`}>
+                  <g transform={`translate(${holeP[0]} ${holeP[1]}) scale(${0.85 * hole})`}>
                     <path d="M -34 -38 L -10 -44 L 8 -34 L 30 -40 L 36 -10 L 28 12 L 36 36 L 6 42 L -16 34 L -36 40 L -30 10 L -40 -12 Z" fill="#2B3350" stroke={NAVY} strokeWidth={4} strokeLinejoin="round" />
                   </g>
                 )}
@@ -1904,7 +1904,7 @@ const castle: SceneDef = {
               {f >= kp && <Pc src={L('chest_cards')} x={caP(0.515, 0)[0]} y={caP(0, 0.4)[1]} h={56} sc={pop(f, kp)} filter={glowF(COL.yellow, keepK)} />}
               {f >= gu &&
                 [0, 1].map((k) => {
-                  const bx = k === 0 ? lerp(822, 770, step) : lerp(978, 860, step);
+                  const bx = k === 0 ? lerp(822, 742, step) : lerp(978, 846, step);
                   return <Pc key={k} src={L('castle_guard')} x={bx} y={768} h={120} bottom flip={k === 1} sc={pop(f, gu + k * 4)} rot={f >= stp ? (k === 0 ? 14 : -14) * step : 0} filter={glowF(COL.green, guardK)} />;
                 })}
               {f >= cs + 14 && <Pc src={K('hacker')} x={hx2 + shake(f, stp + 4, 12, 8)} y={hy2} h={200} bottom op={fadeIn(f, cs + 14, 8) * (1 - prog(f, stp + 24, 8))} rot={-20 * bounce} />}
