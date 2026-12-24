@@ -821,6 +821,7 @@ const killchain: SceneDef = {
     return (
       <>
         <div style={{position: 'absolute', left: 390, top: 250, width: 1160, height: 600, borderRadius: 30, overflow: 'hidden', background: 'linear-gradient(180deg, #F6FAFF 0%, #DDEBFA 100%)'}}>
+          <div style={{position: 'absolute', left: 0, top: 0, width: 1160, height: 600, WebkitMaskImage: `linear-gradient(90deg, transparent 0px, #000 ${90 * (1 - zt)}px, #000 ${1160 - 90 * (1 - zt)}px, transparent 1160px)`, maskImage: `linear-gradient(90deg, transparent 0px, #000 ${90 * (1 - zt)}px, #000 ${1160 - 90 * (1 - zt)}px, transparent 1160px)`}}>
           <div style={{position: 'absolute', left: -cam, top, width: 2520, height: 600, transform: `scale(${z})`, transformOrigin: '0 0'}}>
             <WSvg>
               <rect x={-40} y={560} width={2600} height={60} fill="#D7E6C8" />
@@ -937,6 +938,7 @@ const killchain: SceneDef = {
             {[210, 275, 340].map((y, k) => f >= enc + 8 + 4 * k && <Doc key={k} x={2455} y={y} sc={pop(f, enc + 8 + 4 * k)} lock={f >= enc + 20 + 6 * k ? pop(f, enc + 20 + 6 * k, 260, 12) : 0} />)}
             {/* station chips */}
             {KCH.map(([en, ru], i) => <Chip key={'c' + i} f={f} a={l[i]} out={chipOut(i)} x={KCX[i]} y={540} en={en} ru={ru} />)}
+          </div>
           </div>
         </div>
         <Svg><rect x={390} y={250} width={1160} height={600} rx={30} fill="none" stroke={NAVY} strokeWidth={5} /></Svg>
@@ -1314,7 +1316,7 @@ const diamond: SceneDef = {
     const bOn = f >= dm + 12;
     const rd = prog(f, dm + 12, 18), rf = prog(f, dm + 28, 14);
     const sT = prog(f, thr + 4, 18);
-    const rhX = lerp(0, 958 - 960, sT), rhY = lerp(0, 630 - 580, sT), rhS = lerp(1, 0.128, sT);
+    const rhX = lerp(0, 958 - 960, sT), rhY = lerp(0, 622 - 580, sT), rhS = lerp(1, 0.151, sT);
     const pOut = thr;
     const dot = (a: number, p0: P2, p1: P2) => {
       if (f < a) return null;
@@ -1387,6 +1389,7 @@ const diamond: SceneDef = {
               </div>
             )}
             {f >= thr + 8 && (
+              <Grp sc={1.18} ox={958} oy={675}>
               <Svg>
                 {Array.from({length: 6}, (_, i) => <Conn key={'c' + i} x={520 + 146 * i + 73} y={720} w={52} h={12} sc={fadeIn(f, thr + 10 + 3 * i, 6)} col={STEEL} />)}
                 {Array.from({length: 7}, (_, i) => <Link key={'r' + i} x={520 + 146 * i} y={720} w={60} h={36} sw={9} sc={pop(f, thr + 8 + 3 * i)} glow={glowF(COL.yellow, f >= kc && thrX >= 520 + 146 * i ? 0.6 : 0)} />)}
@@ -1397,6 +1400,7 @@ const diamond: SceneDef = {
                   return f >= a ? <MiniRh key={i} x={520 + 146 * i} y={630} sc={pop(f, a)} glow={f >= kc && thrX >= 520 + 146 * i ? 0.5 : 0} /> : null;
                 })}
               </Svg>
+              </Grp>
             )}
           </>
         )}
@@ -1843,50 +1847,51 @@ function Pic7({f, q}: {f: number; q: RQ}) {
   );
 }
 function Pic8({f, q}: {f: number; q: RQ}) {
-  const sc = (f * 0.7) % 26;
-  const base = Math.floor((f * 0.7) / 26);
-  const flagId = Math.floor(((q.r8 + 16) * 0.7) / 26) + 3;
-  const widths = [54, 66, 44, 60, 50, 68, 46, 58];
+  const sc = (f * 0.8) % 30;
+  const base = Math.floor((f * 0.8) / 30);
+  const flagId = Math.floor(((q.r8 + 16) * 0.8) / 30) + 3;
+  const widths = [68, 82, 56, 76, 62, 86, 58, 72];
   const sirenOn = f >= q.r8 + 12;
   return (
     <>
-      <Sv w={420}>
-        <defs><clipPath id="p14logclip"><rect x={26} y={78} width={84} height={154} rx={4} /></clipPath></defs>
-        <rect x={22} y={72} width={92} height={166} rx={10} fill="#fff" stroke={NAVY} strokeWidth={4} />
+      <Sv w={540}>
+        <defs><clipPath id="p14logclip"><rect x={36} y={86} width={104} height={178} rx={4} /></clipPath></defs>
+        <rect x={30} y={78} width={116} height={196} rx={12} fill="#fff" stroke={NAVY} strokeWidth={4} />
         <g clipPath="url(#p14logclip)">
           {Array.from({length: 8}, (_, j) => {
             const id = base + j;
-            const y = 90 + j * 26 - sc;
+            const y = 98 + j * 30 - sc;
             const red = id === flagId && f >= q.r8 + 16;
-            return <rect key={id} x={34} y={y} width={red ? 62 : widths[((id % 8) + 8) % 8]} height={9} rx={4.5} fill={red ? COL.red : '#C2CCDC'} />;
+            return <rect key={id} x={46} y={y} width={red ? 80 : widths[((id % 8) + 8) % 8]} height={11} rx={5.5} fill={red ? COL.red : '#C2CCDC'} />;
           })}
         </g>
+        {sirenOn && <circle cx={462} cy={176} r={74} fill={COL.red} opacity={0.18 * (0.5 + 0.5 * Math.sin(f / 2.6))} />}
       </Sv>
-      <P src={PO('l14_8')} x={212} y={160} h={150} />
-      {f >= q.r8 && <Ic n="siren" x={346} y={170} s={90} sc={pop(f, q.r8, 190, 12)} rot={sirenOn ? 8 * Math.sin(f / 3) : 0} />}
-      {sirenOn && <svg width={420} height={RC_H} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}><circle cx={346} cy={160} r={52} fill={COL.red} opacity={0.18 * (0.5 + 0.5 * Math.sin(f / 2.6))} /></svg>}
+      <P src={PO('l14_8')} x={272} y={172} h={208} />
+      {f >= q.r8 && <Ic n="siren" x={462} y={182} s={124} sc={pop(f, q.r8, 190, 12)} rot={sirenOn ? 8 * Math.sin(f / 3) : 0} />}
     </>
   );
 }
 function Pic9({f, q}: {f: number; q: RQ}) {
   const cut = prog(f, q.r9 + 10, 10);
   const flick = f >= q.r9b ? 0.35 + 0.65 * (Math.floor(f / 5) % 2) : 0;
+  const cc = cut > 0.01 ? ORANGE : STEEL;
   return (
     <>
-      <Sv w={420}>
+      <Sv w={540}>
         <defs>
-          <clipPath id="p14rc_l"><rect x={-70} y={-70} width={70} height={140} /></clipPath>
-          <clipPath id="p14rc_r"><rect x={0} y={-70} width={70} height={140} /></clipPath>
+          <clipPath id="p14rc_l"><rect x={-110} y={-80} width={110} height={160} /></clipPath>
+          <clipPath id="p14rc_r"><rect x={0} y={-80} width={110} height={160} /></clipPath>
         </defs>
-        <Link x={102} y={112} w={80} h={54} sw={14} />
-        <Conn x={156} y={112} w={46} h={17} />
-        <g transform={`translate(${210 - 8 * cut} ${112 + 12 * cut * cut}) rotate(${-14 * cut})`}><g clipPath="url(#p14rc_l)"><Link x={0} y={0} w={80} h={54} sw={14} col={cut > 0.01 ? ORANGE : STEEL} /></g></g>
-        <g transform={`translate(${210 + 8 * cut} ${112 + 12 * cut * cut}) rotate(${14 * cut})`}><g clipPath="url(#p14rc_r)"><Link x={0} y={0} w={80} h={54} sw={14} col={cut > 0.01 ? ORANGE : STEEL} /></g></g>
-        <Conn x={264} y={112} w={46} h={17} />
-        <Link x={318} y={112} w={80} h={54} sw={14} />
-        {f >= q.r9 + 10 && f < q.r9 + 28 && <Spark x={210} y={112} s={26 * Math.sin(Math.PI * prog(f, q.r9 + 10, 18))} col="#FFE08A" />}
+        <Link x={130} y={112} w={104} h={70} sw={18} />
+        <Conn x={200} y={112} w={60} h={22} />
+        <g transform={`translate(${270 - 10 * cut} ${112 + 16 * cut * cut}) rotate(${-14 * cut})`}><g clipPath="url(#p14rc_l)"><Link x={0} y={0} w={104} h={70} sw={18} col={cc} /></g></g>
+        <g transform={`translate(${270 + 10 * cut} ${112 + 16 * cut * cut}) rotate(${14 * cut})`}><g clipPath="url(#p14rc_r)"><Link x={0} y={0} w={104} h={70} sw={18} col={cc} /></g></g>
+        <Conn x={340} y={112} w={60} h={22} />
+        <Link x={410} y={112} w={104} h={70} sw={18} />
+        {f >= q.r9 + 10 && f < q.r9 + 28 && <Spark x={270} y={112} s={34 * Math.sin(Math.PI * prog(f, q.r9 + 10, 18))} col="#FFE08A" />}
       </Sv>
-      {f >= q.r9b && <P src={L('fire_truck')} x={210} y={262} h={92} bottom sc={pop(f, q.r9b, 190, 12)} filter={glowF(COL.red, flick)} />}
+      {f >= q.r9b && <P src={L('fire_truck')} x={270} y={286} h={118} bottom sc={pop(f, q.r9b, 190, 12)} filter={glowF(COL.red, flick)} />}
     </>
   );
 }
@@ -1901,7 +1906,7 @@ const recap: SceneDef = {
     /* the ending: the factory rises from the floor line, donuts roll out, confetti */
     const fy = 850 + (1 - soft(f, lk + 4)) * 320;
     const smoke = [0, 1, 2].map((i) => prog(f, lk + 24 + i * 16, 44));
-    const DON: [number, number, number, number][] = [[-1, 330, 0, 52], [1, 330, 8, 52], [-1, 420, 16, 46], [1, 420, 24, 46]];
+    const DON: [number, number, number][] = [[520, 0, 64], [610, 8, 54], [1310, 4, 64], [1400, 12, 54], [440, 16, 46], [1480, 20, 46]];
     return (
       <>
         <TC f={f} a={q.all} out={p1out} term="Remember: how they attack" ru="запомни: как нападают" small />
@@ -1917,23 +1922,24 @@ const recap: SceneDef = {
         <RCard f={f} x={1125} w={270} n={6} rise={p2rise + 8} flip={q.r6} out={p2out} fs={26} glow={f >= q.r6 && f < q.r7} rows={[{en: 'IDS alerts', ru: 'сообщает', at: q.r6}, {en: 'IPS blocks', ru: 'блокирует', at: q.r6b}]}><Pic6 f={f} q={q} /></RCard>
         <RCard f={f} x={1415} w={270} n={7} rise={p2rise + 12} flip={q.r7} out={p2out} fs={26} glow={f >= q.r7} rows={[{en: 'Symmetric', ru: 'один ключ', at: q.r7}, {en: 'Asymmetric', ru: 'пара ключей', at: q.r7b}]}><Pic7 f={f} q={q} /></RCard>
         {/* page 3 */}
-        <RCard f={f} x={730} w={420} n={8} rise={p3rise} flip={q.r8} out={lk} fly bump={q.got} glow={f >= q.r8 && f < q.r9} rows={[{en: 'Logs + SIEM\nspot the attack', ru: 'логи и SIEM замечают атаку', at: q.r8}]}><Pic8 f={f} q={q} /></RCard>
-        <RCard f={f} x={1190} w={420} n={9} rise={p3rise + 4} flip={q.r9} out={lk} fly bump={q.got + 4} glow={f >= q.r9} rows={[{en: 'Break the chain early', ru: 'рвём пораньше', at: q.r9}, {en: 'Respond by NIST', ru: 'отвечаем по NIST', at: q.r9b}]}><Pic9 f={f} q={q} /></RCard>
+        <RCard f={f} x={670} w={540} n={8} rise={p3rise} flip={q.r8} out={lk} fly bump={q.got} glow={f >= q.r8 && f < q.r9} rows={[{en: 'Logs + SIEM\nspot the attack', ru: 'логи и SIEM замечают атаку', at: q.r8}]}><Pic8 f={f} q={q} /></RCard>
+        <RCard f={f} x={1250} w={540} n={9} rise={p3rise + 4} flip={q.r9} out={lk} fly bump={q.got + 4} glow={f >= q.r9} rows={[{en: 'Break the chain early', ru: 'рвём пораньше', at: q.r9}, {en: 'Respond by NIST', ru: 'отвечаем по NIST', at: q.r9b}]}><Pic9 f={f} q={q} /></RCard>
         {/* the ending: «Good luck on the exam!» is drawn by the lecture end card above this area (y 285 to 515) */}
         {f >= lk + 4 && (
           <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 851, overflow: 'hidden'}}>
             <P src={K('factory')} x={960} y={fy} h={285} bottom />
           </div>
         )}
+        {f >= lk + 8 && <P src={K('olga')} x={760} y={850 + hop(f, lk + 22, 12, 20) + hop(f, lk + 70, 12, 20)} h={230} bottom sc={pop(f, lk + 8, 190, 12)} />}
+        {f >= lk + 10 && <P src={K('max')} x={1175} y={850 + hop(f, lk + 34, 12, 20) + hop(f, lk + 82, 12, 20)} h={240} bottom sc={pop(f, lk + 10, 190, 12)} />}
         <Svg>
           {smoke.map((t, i) => t > 0 && t < 1 && <Puff key={i} x={1068 + 60 * t} y={582 - 34 * t} r={9 + 8 * t} op={0.95 * (1 - t)} />)}
-          {f >= lk + 30 && [[826, 600, 0], [1104, 648, 7], [905, 566, 14]].map(([sx, sy, d], i) => <Spark key={i} x={sx} y={sy} s={17 * Math.max(0, Math.sin(((f - lk - 30 - d) / 16) * Math.PI))} col="#FFE08A" />)}
         </Svg>
-        {DON.map(([dir, dist, dl, sz], i) => {
-          const a0 = lk + 30 + dl;
+        {DON.map(([dx, dl, sz], i) => {
+          const a0 = lk + 26 + dl;
           if (f < a0) return null;
-          const t = prog(f, a0, 46);
-          return <P key={i} src={K('donut')} x={960 + dir * (128 + dist * t)} y={850 - sz / 2} h={sz} rot={(dir * dist * t) / (Math.PI * sz) * 360} op={fadeIn(f, a0, 4)} />;
+          const y = 850 - sz / 2 + dropY(f, a0, 850 - sz / 2 - 575, 14) + (f >= a0 + 14 ? hop(f, a0 + 14, 12, 26) : 0);
+          return <P key={i} src={K('donut')} x={dx} y={y} h={sz} rot={f < a0 + 14 ? (f - a0) * 6 * (i % 2 ? 1 : -1) : 0} sc={pop(f, a0, 200, 12)} />;
         })}
         {[[lk + 14, COL.coral], [lk + 20, COL.yellow], [lk + 34, COL.teal], [lk + 40, COL.purple]].map(([a, c], i) => (
           <React.Fragment key={i}>
