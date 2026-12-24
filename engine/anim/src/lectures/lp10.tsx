@@ -66,15 +66,15 @@ function Chip({f, a, out, x, y, en, ru, g = 0, gc = COL.yellow, w, size = 28, bg
 }
 
 /** compact term card at the top (y 18 to at most ~213): term, slide definition, RU line */
-function TC({f, a, out, term, def, ru, hl = [], small}: {f: number; a: number; out?: number; term: string; def?: string; ru?: string; hl?: string[]; small?: boolean}) {
+function TC({f, a, out, term, def, ru, hl = [], small, wide}: {f: number; a: number; out?: number; term: string; def?: string; ru?: string; hl?: string[]; small?: boolean; wide?: boolean}) {
   if (f < a - 1) return null;
   const pin = pop(f, a, 150, 15);
   const op = Math.min(fadeIn(f, a, 7), out !== undefined ? outF(f, out, 7) : 1);
   if (op <= 0) return null;
   const H: HL[] = hl.map((s) => [s, a + 12]);
   return (
-    <div style={{position: 'absolute', left: 260, top: 18, width: 1400, display: 'flex', justifyContent: 'center', opacity: op, transform: `translateY(${(1 - pin) * 22}px) scale(${0.96 + 0.04 * pin})`, transformOrigin: '50% 0%'}}>
-      <div style={{background: 'rgba(255,255,255,0.95)', border: `4px solid ${NAVY}`, borderRadius: 24, padding: small ? '9px 30px 10px' : '11px 34px 12px', boxShadow: '0 8px 0 rgba(33,41,63,0.10)', fontFamily: FONT, color: NAVY, textAlign: 'center', maxWidth: 1360}}>
+    <div style={{position: 'absolute', left: wide ? 140 : 260, top: 18, width: wide ? 1640 : 1400, display: 'flex', justifyContent: 'center', opacity: op, transform: `translateY(${(1 - pin) * 22}px) scale(${0.96 + 0.04 * pin})`, transformOrigin: '50% 0%'}}>
+      <div style={{background: 'rgba(255,255,255,0.95)', border: `4px solid ${NAVY}`, borderRadius: 24, padding: small ? '9px 30px 10px' : '11px 34px 12px', boxShadow: '0 8px 0 rgba(33,41,63,0.10)', fontFamily: FONT, color: NAVY, textAlign: 'center', maxWidth: wide ? 1600 : 1360}}>
         <div style={{fontSize: small ? 38 : 46, fontWeight: 800, lineHeight: 1.08, letterSpacing: -0.5}}>{term}</div>
         {def && (
           <div style={{fontSize: 29, fontWeight: 500, lineHeight: 1.25, marginTop: 5}}>
@@ -1029,7 +1029,7 @@ const threats: SceneDef = {
         <TC f={f} a={opn + 20} out={ky - 2} term="Cloud misconfiguration" def="A cloud resource is set up incorrectly, which makes it vulnerable to attacks." ru="неверная настройка: например, хранилище открыто всем" hl={['set up incorrectly']} />
         <TC f={f} a={ky + 30} out={api - 2} term="Compromised account credentials" def="A hijacked account with high privileges can control all cloud resources." ru="украли пароль главного аккаунта — у хакера всё облако" hl={['high privileges', 'all cloud resources']} />
         <TC f={f} a={api} out={hit + 18} term="Insecure UI or API" def="The interfaces customers use with the cloud are the most exposed points to the internet." ru="окошко для команд облаку — его атакуют первым" hl={['most exposed points to the internet']} />
-        <TC f={f} a={hit + 20} term="Other cloud threats" def="Data breaches, insider threats, poor cloud security architecture." ru="утечки данных, свои сотрудники, непонятая общая ответственность" hl={['Data breaches', 'insider threats']} />
+        <TC f={f} a={hit + 20} term="Other cloud threats" def="Data breaches, insider threats, poor cloud security architecture." ru="утечки данных, свои сотрудники, путаница в ответственности" hl={['Data breaches', 'insider threats']} />
         {redK > 0 && <AbsoluteFill style={{background: COL.red, opacity: redK}} />}
         <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transform: `scale(${zoom})`, transformOrigin: '960px 440px'}}>
           {/* warm light from the open storage */}
@@ -1192,7 +1192,7 @@ const sprawl: SceneDef = {
     const move = prog(f, fx + 34, 18);
     return (
       <>
-        <TC f={f} a={ho} out={fx - 2} term="VM sprawl" def="Many VM instances not properly managed: left running, they become outdated and vulnerable." ru="расползание: забытые машины работают без обновлений" hl={['not properly managed', 'outdated and vulnerable']} />
+        <TC f={f} a={ho} out={fx - 2} wide term="VM sprawl" def="Many VM instances not properly managed: left running, they become outdated and vulnerable." ru="расползание: забытые машины работают без обновлений" hl={['not properly managed', 'outdated and vulnerable']} />
         <TC f={f} a={fx} term="Against VM sprawl" def="Log, monitor and audit the cloud resources; protect the VMs you need." ru="веди учёт: лишние удали, нужные защищай" hl={['Log, monitor and audit']} />
         {dusk > 0 && <AbsoluteFill style={{background: NAVY, opacity: dusk}} />}
         <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transform: `scale(${zoom})`, transformOrigin: '1400px 740px'}}>
@@ -1332,7 +1332,7 @@ const micro: SceneDef = {
     const redW = Math.max(pulse(f, ask + 18, 1, 12), pulse(f, ask + 34, 1, 12));
     return (
       <>
-        <TC f={f} a={mi} term="Microsegmentation" def="Virtual network topologies run multiple, smaller, isolated networks without extra hardware costs." ru="сеть облака режут на много маленьких отдельных сетей — программно" hl={['multiple, smaller, isolated networks']} />
+        <TC f={f} a={mi} wide term="Microsegmentation" def="Virtual network topologies run multiple, smaller, isolated networks without extra hardware costs." ru="сеть облака режут на много маленьких отдельных сетей — программно" hl={['multiple, smaller, isolated networks']} />
         {/* egg carton: one egg cracks, the others stay whole */}
         {f >= eg && (
           <Grp sc={cp} ox={660} oy={610} dy={cHop}>
