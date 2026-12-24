@@ -529,8 +529,8 @@ const doorman: SceneDef = {
           </Svg>
         )}
         <TC f={f} a={acl} out={top - 4} term="ACL — Access Control List" def="A sequential list of permit or deny statements (ACEs) that filter packets by the packet header." hl={['sequential list of permit or deny', 'packet header']} ru="список правил: какой пакет пропустить, какой — нет" />
-        <TC f={f} a={top} out={imp - 4} term="Top-down, first match" def="Each packet is compared with the ACEs in order; after the first match the rest is not checked." hl={['in order', 'first match']} ru="сверху вниз; первое совпадение решает" />
-        <TC f={f} a={imp} term="Implicit deny" def="The hidden last ACE is deny any: traffic that matched nothing is dropped." hl={['deny any']} ru="невидимая последняя строка: всем остальным нельзя" />
+        <TC f={f} a={top} out={all - 4} term="Top-down, first match" def="Each packet is compared with the ACEs in order; after the first match the rest is not checked." hl={['in order', 'first match']} ru="сверху вниз; первое совпадение решает" />
+        <TC f={f} a={all} term="Implicit deny" def="The hidden last ACE is deny any: unmatched traffic is dropped." hl={['deny any']} ru="невидимая последняя строка: всем остальным нельзя" />
       </>
     );
   },
@@ -740,8 +740,8 @@ const order: SceneDef = {
         )}
         <Chip f={f} a={bot + 4} out={inn + 10} x={530} y={470} en="new ACE → bottom" ru="новая строка — в конец" />
         <TC f={f} a={bot} out={rule - 4} term="New ACE → bottom" def="New statements are added to the bottom of an existing ACL." hl={['added to the bottom']} ru="новая строка встаёт в конец списка" />
-        <TC f={f} a={rule} out={need - 4} term="Most specific first" def="Filter from the most specific to the most generic: deny one host, then permit the rest." hl={['most specific', 'most generic']} ru="сначала точное правило, потом общее" />
-        <TC f={f} a={need} term="At least one permit" def="An ACL with no permit statement denies all traffic." hl={['no permit', 'denies all']} ru="без permit не пройдёт никто" />
+        <TC f={f} a={rule} out={hid - 4} term="Most specific first" def="Filter from the most specific to the most generic: deny one host, then permit the rest." hl={['most specific', 'most generic']} ru="сначала точное правило, потом общее" />
+        <TC f={f} a={hid} term="At least one permit" def="An ACL with no permit statement denies all traffic." hl={['no permit', 'denies all']} ru="без permit не пройдёт никто" />
       </>
     );
   },
@@ -923,9 +923,9 @@ const two: SceneDef = {
         {/* numbers, then names */}
         <Chip f={f} a={num} x={670} y={380} en="1–99 · 1300–1999" ru="номера standard" g={Math.max(pulse(f, n1, 2, 12), pulse(f, why, 1, 14))} flipAt={name} en2="NO-HACKER" ru2="имя = назначение" bg2="#FFE27A" op={1} />
         <Chip f={f} a={num + 6} x={1250} y={380} en="100–199 · 2000–2699" ru="номера extended" g={Math.max(pulse(f, n2, 2, 12), pulse(f, why + 4, 1, 14))} flipAt={name + 4} en2="WEB-ONLY" ru2="имя = назначение" bg2="#FFE27A" />
-        <TC f={f} a={s} out={ex - 4} term="Standard ACL" def="Filters at Layer 3 using the source IPv4 address only." hl={['source IPv4 address only']} ru="смотрит только, откуда пакет" />
+        <TC f={f} a={sd + 14} out={ex - 4} term="Standard ACL" def="Filters at Layer 3 using the source IPv4 address only." hl={['source IPv4 address only']} ru="смотрит только, откуда пакет" />
         <TC f={f} a={ex} out={name - 4} term="Extended ACL" def="Filters by source and destination address, protocol and port (Layers 3 and 4)." hl={['source and destination', 'protocol and port']} ru="откуда, куда, протокол и порт" />
-        <TC f={f} a={name} term="Named ACL" def="Preferred: the name shows the purpose. IPv6 ACLs are always named and have no standard type." hl={['name shows the purpose', 'IPv6 ACLs are always named']} ru="имя говорит, зачем список" />
+        <TC f={f} a={name} term="Named ACL" def="Name shows the purpose. IPv6 ACLs are always named, no standard type." hl={['Name shows the purpose', 'always named']} ru="имя говорит, зачем список" />
       </>
     );
   },
@@ -1199,9 +1199,9 @@ const stencil: SceneDef = {
           </Mon>
           {outsider && <Mk x={1470 + 72} y={713} ok={false} d={36} sc={pop(f, office + 6)} />}
         </Zoom>
-        <Chip f={f} a={zero + 10} out={office + 4} x={700} y={655} en="0 = check" ru="проверь" />
-        <Chip f={f} a={full + 16} out={office + 4} x={1230} y={655} en="255 = ignore" ru="не смотри" />
-        <Chip f={f} a={office + 12} out={bits} x={920} y={655} en="access-list 10 permit 192.168.10.0 0.0.0.255" mono size={26} />
+        <Chip f={f} a={zero + 10} out={any + 16} x={700} y={655} en="0 = check" ru="проверь" />
+        <Chip f={f} a={full + 16} out={any + 16} x={1230} y={655} en="255 = ignore" ru="не смотри" />
+        <Chip f={f} a={any + 22} out={bits} x={920} y={655} en="access-list 10 permit 192.168.10.0 0.0.0.255" mono size={26} />
         {f >= bits + 6 && (
           <>
             <div style={{position: 'absolute', left: 640, top: 655, transform: `translate(-50%,-50%) scale(${pop(f, bits + 6)})`, fontFamily: FONT, fontSize: 40, fontWeight: 900, color: '#9A4A0E', whiteSpace: 'nowrap'}}>255 =</div>
@@ -1425,9 +1425,8 @@ const attacks: SceneDef = {
         )}
         <Burst f={f} at={mask + 54} x={1240} y={650} r={60} color={DEN} />
         <Chip f={f} a={fake + 44} out={ask} x={590} y={360} en="spoofing" ru="подделка адреса" flipAt={icmp + 10} en2="ICMP echo · redirect" ru2="снаружи нельзя" />
-        <Chip f={f} a={mask + 48} x={590} y={300} en="false sense of security" ru="ложное чувство безопасности" />
-        <TC f={f} a={help} out={mask - 4} term="ACLs vs attacks" def="Mitigate spoofing and DoS: permit only needed traffic, block inbound ICMP echo and redirect, filter SNMP from unauthorized hosts." hl={['permit only needed traffic', 'ICMP echo and redirect']} ru="пропускать только нужное" />
-        <TC f={f} a={mask} term="Limits of ACLs" def="Attackers learn what ACLs allow and spoof it: ACLs alone give a false sense of security." hl={['learn what ACLs allow', 'false sense of security']} ru="одного списка мало" />
+        <TC f={f} a={help} out={no - 4} term="ACLs vs attacks" def="Mitigate spoofing and DoS: permit only needed traffic, block inbound ICMP echo and redirect, filter SNMP from unauthorized hosts." hl={['permit only needed traffic', 'ICMP echo and redirect']} ru="пропускать только нужное" />
+        <TC f={f} a={no} term="Limits of ACLs" def="Attackers spoof what ACLs allow: ACLs alone give a false sense of security." hl={['spoof what ACLs allow', 'false sense of security']} ru="ложное чувство безопасности: одного списка мало" />
       </>
     );
   },
@@ -1610,7 +1609,7 @@ const concierge: SceneDef = {
             )}
           </div>
         )}
-        <Chip f={f} a={strg + 34} x={600} y={405} en={'established:\nonly replies'} ru="в ACL: только ответы" />
+        <Chip f={f} a={yes + 24} x={600} y={405} en={'established:\nonly replies'} ru="в ACL: только ответы" />
         <TC f={f} a={fw} out={pf - 4} term="Firewall" def="A system that enforces an access control policy between networks." hl={['access control policy']} ru="граница между сетями (часть 3)" />
         <TC f={f} a={pf} out={sf - 4} term="Packet filtering (stateless) firewall" def="Filters at Layer 3 (sometimes 4) by a simple rule table; remembers nothing." hl={['remembers nothing']} ru="сверяет список, ничего не помнит" />
         <TC f={f} a={sf} term="Stateful firewall" def="Allows or blocks traffic by state, port and protocol, using a state table of connections." hl={['state table']} ru="помнит, кто начал разговор; пускает ответы" />
@@ -1816,8 +1815,8 @@ const dmz: SceneDef = {
         <Chip f={f} a={dm + 6} x={950} y={410} en="DMZ" ru="торговый зал" g={outline * 0.5} gc="#FF9F43" />
         <Chip f={f} a={inn + 6} x={1380} y={410} en="Inside" ru="доверенная сеть" />
         <TC f={f} a={inn} out={dm - 4} term="Inside / Outside" def="Inside: private, trusted network. Outside: public, untrusted network." hl={['trusted', 'untrusted']} ru="своя сеть — доверенная, интернет — чужой" />
-        <TC f={f} a={dm} out={wall - 4} term="DMZ" def="A small network between the trusted private network and the internet; web and mail servers live there." hl={['small network between', 'web and mail servers']} ru="демилитаризованная зона — «торговый зал» сети" />
-        <TC f={f} a={wall} term="Zones of risk" def="Most networks have 2–4 zones: trusted LAN, extranet, DMZ, internet. Firewalls in layers guard the borders." hl={['2–4 zones', 'Firewalls in layers']} ru="чем дальше от офиса, тем меньше доверия" />
+        <TC f={f} a={dm} out={stuck - 12} term="DMZ" def="A small network between the trusted private network and the internet; web and mail servers live there." hl={['small network between', 'web and mail servers']} ru="демилитаризованная зона — «торговый зал» сети" />
+        <TC f={f} a={stuck - 8} term="Zones of risk" def="Trust falls as risk grows: LAN, extranet, DMZ, internet; firewalls guard borders." hl={['Trust falls as risk grows', 'firewalls guard borders']} ru="чем дальше от офиса, тем меньше доверия" />
       </>
     );
   },
