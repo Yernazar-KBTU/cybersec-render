@@ -71,7 +71,7 @@ function Cam0({f, k, ox, oy, d = 20, s0 = 1, children}: {f: number; k: [number, 
 }
 
 /** label chip centred at (x, y): EN bold over a small RU line */
-function Chip({f, a, out, x, y, en, ru, ru2, ruAt, dot, check, g = 0, gc = COL.yellow, w, size = 28, bg = '#fff', icon}: {f: number; a: number; out?: number; x: number; y: number; en: string; ru?: string; ru2?: string; ruAt?: number; dot?: string; check?: number; g?: number; gc?: string; w?: number; size?: number; bg?: string; icon?: React.ReactNode}) {
+function Chip({f, a, out, x, y, en, ru, ru2, ruAt, ru2Col = '#3F8F2F', dot, check, g = 0, gc = COL.yellow, w, size = 28, bg = '#fff', icon}: {f: number; a: number; out?: number; x: number; y: number; en: string; ru?: string; ru2?: string; ruAt?: number; ru2Col?: string; dot?: string; check?: number; g?: number; gc?: string; w?: number; size?: number; bg?: string; icon?: React.ReactNode}) {
   if (f < a) return null;
   const p = pop(f, a, 180, 13);
   const op = out !== undefined ? outF(f, out) : 1;
@@ -92,7 +92,7 @@ function Chip({f, a, out, x, y, en, ru, ru2, ruAt, dot, check, g = 0, gc = COL.y
         <div style={{textAlign: 'center'}}>
           <div style={{fontSize: size, fontWeight: 800, color: NAVY, lineHeight: 1.08}}>{en}</div>
           {ru && swap < 1 && <div style={{fontSize: 21, fontWeight: 600, color: GR, lineHeight: 1.15, opacity: 1 - swap, height: swap > 0 ? 24 * (1 - swap) : undefined, overflow: 'hidden'}}>{ru}</div>}
-          {ru2 && swap > 0 && <div style={{fontSize: 21, fontWeight: 700, color: '#3F8F2F', lineHeight: 1.15, opacity: swap}}>{ru2}</div>}
+          {ru2 && swap > 0 && <div style={{fontSize: 21, fontWeight: 700, color: ru2Col, lineHeight: 1.15, opacity: swap}}>{ru2}</div>}
         </div>
       </div>
     </div>
@@ -466,7 +466,7 @@ const controls: SceneDef = {
     const pc = C('b04.pc'), en = C('b04.enc'), fw = C('b04.fw'), lo = C('b04.logic');
     const ru = C('b05.rules'), ad = C('b05.admin');
     const gs = C('s01.guess'), no = C('b06.no'), inpc = C('b06.inpc'), pa = C('b06.paper');
-    const aOut = prog(f, pc, 12), bOut = prog(f, ru, 12), cOut = prog(f, gs, 12);
+    const aOut = prog(f, pc, 8), bOut = prog(f, ru, 8), cOut = prog(f, gs, 8);
     // phase A geometry
     const mW = wOf(L('mantrap'), MU.mantH), mX0 = MU.mant - mW / 2, mY0 = 850 - MU.mantH;
     const vW = wOf(L('vase_case'), MU.vaseH), vX0 = MU.vase - vW / 2, vY0 = 850 - MU.vaseH;
@@ -478,11 +478,11 @@ const controls: SceneDef = {
     const lamp = cyc === 1 && mtT % 8 < 4;
     const sens = f >= ca && Math.floor((f - ca) / 9) % 2 === 0;
     const tag = pulse(f, ph + 4, 2, 10);
-    const dots = Math.min(6, Math.max(0, Math.floor((f - pc - 8) / 4)));
+    const dots = Math.min(6, Math.max(0, Math.floor((f - pc - 14) / 4)));
     const scr = prog(f, en, 10);
     // phase D: the camera picture
     const camFly = prog(f, no + 8, 26);
-    const camP: P2 = f < no + 8 ? [960, 340 + 25 * prog(f, gs + 14, 18) + hop(f, no, 10, 26)] : bq([960, 340], [820, 250], [690, 560], camFly);
+    const camP: P2 = f < no + 8 ? [960, 340 + 25 * prog(f, gs + 20, 18) + hop(f, no, 10, 26)] : bq([960, 340], [820, 250], [690, 560], camFly);
     const camH = lerp(110, 90, camFly);
     return (
       <>
@@ -553,7 +553,7 @@ const controls: SceneDef = {
         <Chip f={f} a={mt + 6} out={pc} x={MU.mant} y={480} w={300} en="Mantrap" ru="шлюз на входе" />
 
         {/* ---------- phase B: the museum's computer */}
-        <Grp sc={(0.85 + 0.15 * pop(f, pc, 170, 12)) * (1 - 0.1 * bOut)} op={vis(f, pc, ru, 12)} ox={960} oy={560}>
+        <Grp sc={(0.85 + 0.15 * pop(f, pc + 8, 170, 12)) * (1 - 0.1 * bOut)} op={vis(f, pc + 8, ru, 8)} ox={960} oy={560}>
           <Mon x={960} y={490} w={460} h={300} stand={70} scr="#DCEBFF">
             <div style={{position: 'absolute', left: 60, top: 26, width: 326, height: 96, background: '#fff', border: `4px solid ${NAVY}`, borderRadius: 14, display: 'flex', alignItems: 'center', gap: 14, padding: '0 16px', boxSizing: 'border-box'}}>
               <svg width={46} height={46} viewBox="0 0 100 100"><circle cx={50} cy={32} r={20} fill="#FFD9B8" stroke={NAVY} strokeWidth={6} /><path d="M14 94 Q14 58 50 58 Q86 58 86 94 Z" fill={COL.blue} stroke={NAVY} strokeWidth={6} /></svg>
@@ -575,23 +575,23 @@ const controls: SceneDef = {
             </div>
           </Mon>
           <Lock x={1148} y={598} s={52} open={1 - prog(f, en + 8, 8)} sc={pop(f, en + 2, 200, 12)} />
-          <Grp sc={pop(f, pc + 6, 190, 12)} ox={560} oy={560}><Ic n="key" x={560} y={560} s={120} rot={osc(f, 2.5, 5)} /></Grp>
-          <Chip f={f} a={pc + 10} x={560} y={690} en="password" ru="пароль" />
+          <Grp sc={pop(f, pc + 12, 190, 12)} ox={560} oy={560}><Ic n="key" x={560} y={555} s={160} rot={osc(f, 2.5, 5)} /></Grp>
+          <Chip f={f} a={pc + 16} x={560} y={705} en="password" ru="пароль" />
           <Chip f={f} a={en + 4} x={960} y={795} en="encryption" ru="шифрование" />
-          <Grp sc={pop(f, fw, 190, 12)} ox={1380} oy={560}><Ic n="wall" x={1380} y={560} s={150} /></Grp>
-          <Chip f={f} a={fw + 4} x={1380} y={690} en="firewall" ru="файрвол" />
+          <Grp sc={pop(f, fw, 190, 12)} ox={1380} oy={560}><Ic n="wall" x={1380} y={555} s={170} /></Grp>
+          <Chip f={f} a={fw + 4} x={1380} y={705} en="firewall" ru="файрвол" />
           {[0, 1, 2].map((i) => {
             const a = fw + 10 + i * 14, t = f - a;
             if (t < 0 || t > 30) return null;
-            const x = t < 9 ? lerp(1545, 1478, t / 9) : lerp(1478, 1530, (t - 9) / 21);
+            const x = t < 9 ? lerp(1538, 1488, t / 9) : lerp(1488, 1532, (t - 9) / 21);
             const y = 560 + (i - 1) * 34 + (t < 9 ? 0 : ((t - 9) / 21) ** 2 * 60);
             return <Packet key={i} x={x} y={y} bad op={t < 9 ? 1 : 1 - (t - 9) / 21} />;
           })}
-          {[0, 1, 2].map((i) => <Burst key={i} f={f} at={fw + 19 + i * 14} x={1468} y={560 + (i - 1) * 34} r={34} color={COL.red} n={6} />)}
+          {[0, 1, 2].map((i) => <Burst key={i} f={f} at={fw + 19 + i * 14} x={1478} y={560 + (i - 1) * 34} r={30} color={COL.red} n={6} />)}
         </Grp>
 
         {/* ---------- phase C: rules for the staff */}
-        <Grp sc={(0.85 + 0.15 * pop(f, ru, 170, 12)) * (1 - 0.1 * cOut)} op={vis(f, ru, gs, 12)} ox={760} oy={560}>
+        <Grp sc={(0.85 + 0.15 * pop(f, ru + 8, 170, 12)) * (1 - 0.1 * cOut)} op={vis(f, ru + 8, gs, 8)} ox={760} oy={560}>
           <Svg>
             <line x1={630} y1={660} x2={596} y2={800} stroke="#A86F40" strokeWidth={12} strokeLinecap="round" />
             <line x1={890} y1={660} x2={924} y2={800} stroke="#A86F40" strokeWidth={12} strokeLinecap="round" />
@@ -600,11 +600,11 @@ const controls: SceneDef = {
             <rect x={576} y={386} width={368} height={268} rx={8} fill="#E2B77E" stroke={NAVY} strokeWidth={3} />
             {[[600, 420], [700, 610], [880, 440], [910, 630], [640, 520]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={3} fill="#C89A5E" />)}
             {[0, 1, 2].map((k) => {
-              const a = ru + 8 + k * 6;
+              const a = ru + 14 + k * 6;
               return <RuleCard key={k} x={650 + k * 110} y={524} k={k} dy={-30 * (1 - prog(f, a, 8))} op={f < a ? 0 : 1} />;
             })}
           </Svg>
-          <List f={f} a={ru + 6} x={1250} y={560} w={460} rows={[['Policies', 'правила'], ['Procedures', 'порядок работы'], ['Hiring, background checks', 'проверка при найме'], ['Training', 'обучение']]} />
+          <List f={f} a={ru + 12} x={1250} y={560} w={460} rows={[['Policies', 'правила'], ['Procedures', 'порядок работы'], ['Hiring, background checks', 'проверка при найме'], ['Training', 'обучение']]} />
         </Grp>
 
         {/* ---------- phase D: the trap and the three cards */}
@@ -615,7 +615,7 @@ const controls: SceneDef = {
               const g = i === 0 ? pulse(f, no + 30, 1, 20) : i === 1 ? pulse(f, inpc, 2, 14) : pulse(f, pa, 2, 14);
               const t = [['Physical', 'можно потрогать'], ['Logical', 'в компьютере'], ['Administrative', 'на бумаге']][i];
               return (
-                <Grp key={i} sc={pop(f, gs + i * 6, 170, 12)} ox={x} oy={640}>
+                <Grp key={i} sc={pop(f, gs + 8 + i * 6, 170, 12)} ox={x} oy={640}>
                   <Box x={x} y={640} w={340} h={380} style={{boxShadow: `0 0 0 ${8 * g}px ${COL.yellow}AA, 0 6px 0 rgba(33,41,63,0.10)`}} />
                   <div style={{position: 'absolute', left: x - 170, top: 738, width: 340, textAlign: 'center', fontFamily: FONT}}>
                     <div style={{fontSize: 30, fontWeight: 800, color: NAVY, lineHeight: 1.1}}>{t[0]}</div>
@@ -624,15 +624,15 @@ const controls: SceneDef = {
                 </Grp>
               );
             })}
-            <Pic src={L('museum_guard')} x={530} y={715} h={220} bottom sc={pop(f, gs + 4, 170, 12)} />
-            <Grp sc={pop(f, gs + 10, 170, 12)} ox={960} oy={600}>
+            <Pic src={L('museum_guard')} x={530} y={715} h={220} bottom sc={pop(f, gs + 12, 170, 12)} />
+            <Grp sc={pop(f, gs + 18, 170, 12)} ox={960} oy={600}>
               <Mon x={960} y={588} w={220} h={140} stand={22} scr="#DCEBFF">
                 <div style={{position: 'absolute', left: 30, top: 34, width: 148, height: 16, borderRadius: 8, background: '#C2CCDC'}} />
                 <div style={{position: 'absolute', left: 30, top: 66, width: 110, height: 16, borderRadius: 8, background: '#C2CCDC'}} />
               </Mon>
               <Lock x={1050} y={650} s={56} open={1 - prog(f, inpc + 6, 8)} />
             </Grp>
-            <Grp sc={pop(f, gs + 16, 170, 12)} rot={f >= pa ? 4 * Math.sin((f - pa) / 3) * Math.exp(-(f - pa) / 20) : 0} ox={1330} oy={700}>
+            <Grp sc={pop(f, gs + 24, 170, 12)} rot={f >= pa ? 4 * Math.sin((f - pa) / 3) * Math.exp(-(f - pa) / 20) : 0} ox={1330} oy={700}>
               <Svg>
                 <path d="M 1262 506 H 1378 L 1402 530 V 700 H 1262 Z" fill="#fff" stroke={NAVY} strokeWidth={5} strokeLinejoin="round" />
                 <path d="M 1378 506 V 530 H 1402" fill="#DCE6F7" stroke={NAVY} strokeWidth={4} strokeLinejoin="round" />
@@ -642,11 +642,11 @@ const controls: SceneDef = {
             </Grp>
             {f >= no + 8 && <Svg><TickG x={702} y={757} r={17} sc={pop(f, no + 34, 220, 12)} /></Svg>}
             {/* the camera: guess (drifts to Logical), then flies into Physical */}
-            <Grp sc={pop(f, gs + 22, 180, 12)} ox={960} oy={340}>
+            <Grp sc={pop(f, gs + 28, 180, 12)} ox={960} oy={340}>
               <Pic src={PO('l10_5')} x={camP[0]} y={camP[1]} h={camH} rot={f < no + 8 ? osc(f, 1.6, 4) : 0} />
             </Grp>
             <Dust f={f} a={no + 34} x={690} y={606} w={90} />
-            <BigText f={f} at={gs + 26} out={no + 4} x={1070} y={330} text="?" size={60} />
+            <BigText f={f} at={gs + 32} out={no + 4} x={1070} y={330} text="?" size={60} />
           </>
         )}
 
@@ -853,7 +853,7 @@ const biometrics: SceneDef = {
 
 
 /* =================================================================== 4 PORTS: the ship and its hatches */
-const SHIP = {x: 940, by: 800, h: 420};
+const SHIP = {x: 940, by: 800, h: 460};
 const HATCH_X = [0.221, 0.35, 0.478, 0.606, 0.732, 0.859], HATCH_Y = 0.723;
 const shipGeo = () => {
   const w = wOf(L('ship'), SHIP.h), x0 = SHIP.x - w / 2, y0 = SHIP.by - SHIP.h;
@@ -861,13 +861,14 @@ const shipGeo = () => {
 };
 /** porthole lid: open 0..1 swings it on its left hinge; lit = warm light inside; bolts 0..1 */
 const Hatch: React.FC<{x: number; y: number; r: number; open: number; lit?: number; bolts?: number; flash?: number}> = ({x, y, r, open, lit = 0, bolts = 0, flash = 0}) => {
-  const R = r * 0.8, th = clamp01(open) * 1.35;
-  const rx = Math.max(2, R * Math.cos(th)), cx = x - R + rx;
+  const R = r * 0.8, th = clamp01(open) * ((130 * Math.PI) / 180);
+  const c = Math.cos(th);
+  const rx = Math.max(2, R * Math.abs(c)), cx = x - R + R * c;
   return (
     <g>
       <circle cx={x} cy={y} r={r * 0.62} fill={lit > 0.02 ? '#FFE08A' : '#9AD3F2'} />
       {lit > 0.02 && <circle cx={x} cy={y} r={r * (0.9 + 0.5 * flash)} fill="#FFE9A8" opacity={0.35 * lit + 0.4 * flash} />}
-      <ellipse cx={cx} cy={y} rx={rx} ry={R} fill="#8E9AB5" stroke={NAVY} strokeWidth={3.5} />
+      <ellipse cx={cx} cy={y} rx={rx} ry={R} fill={c < 0 ? '#6F7C99' : '#8E9AB5'} stroke={NAVY} strokeWidth={3.5} />
       {open < 0.3 && <ellipse cx={cx} cy={y} rx={rx * 0.62} ry={R * 0.62} fill="none" stroke="#B9C3D6" strokeWidth={3} />}
       {bolts > 0.02 && open < 0.3 && [0, 1, 2, 3, 4, 5].map((i) => <circle key={i} cx={x + Math.cos((i / 6) * Math.PI * 2) * R * 0.82} cy={y + Math.sin((i / 6) * Math.PI * 2) * R * 0.82} r={2.6 * bolts} fill={NAVY} />)}
       <circle cx={x - R} cy={y} r={3.5} fill={NAVY} />
@@ -976,7 +977,7 @@ const ports: SceneDef = {
             {f >= ask && <Pic src={PO('l13_2')} x={kx + bump} y={ky + kdip + dropD + bob * (f >= ye ? 1 : 0)} h={70} op={fadeIn(f, ask + 6, 8)} rot={f >= cl + 14 ? 14 * prog(f, cl + 14, 10) : 0} style={{filter: 'grayscale(1) brightness(0.5)'}} />}
           </Cam0>
         </ClipBox>
-        <Chip f={f} a={sc + 2} x={760} y={330} w={320} en="Port scanner" ru="сканер портов" />
+        <Chip f={f} a={sc + 2} x={640} y={330} w={320} en="Port scanner" ru="сканер портов" />
         <Chip f={f} a={cl + 8} x={1180} y={330} w={400} en="Only needed ports open" ru="открыто только нужное" />
         <TCs f={f} cards={[
           {a: sc, term: 'Port scanner', def: 'Sends a message to each port and waits for the response: is the port open, and how is it used?', ru: 'стучит в каждый порт и смотрит, кто ответит', hl: ['each port']},
@@ -1017,11 +1018,11 @@ function SwapChip({f, a, x, y, en, ru, good, lockAt, g = 0}: {f: number; a: numb
   const p = pop(f, a, 180, 13);
   const shut = good ? (lockAt !== undefined ? prog(f, lockAt, 8) : 1) : 0;
   return (
-    <div style={{position: 'absolute', left: x - 190, top: y - 38, width: 380, height: 76, transform: `scale(${p})`, opacity: clamp01(p * 2), boxSizing: 'border-box', background: good ? '#E4F6DC' : '#FDE3E3', border: `3px solid ${NAVY}`, borderRadius: 16, display: 'flex', alignItems: 'center', gap: 12, padding: '0 14px', fontFamily: FONT, boxShadow: `0 0 0 ${8 * g}px ${COL.green}88, 0 5px 0 rgba(33,41,63,0.10)`}}>
+    <div style={{position: 'absolute', left: x - 210, top: y - 44, width: 420, height: 88, transform: `scale(${p})`, opacity: clamp01(p * 2), boxSizing: 'border-box', background: good ? '#E4F6DC' : '#FDE3E3', border: `3px solid ${NAVY}`, borderRadius: 16, display: 'flex', alignItems: 'center', gap: 12, padding: '0 14px', fontFamily: FONT, boxShadow: `0 0 0 ${8 * g}px ${COL.green}88, 0 5px 0 rgba(33,41,63,0.10)`}}>
       <div style={{position: 'relative', width: 44, height: 44, flex: 'none'}}><Lock x={22} y={24} s={44} open={1 - shut} /></div>
       <div style={{textAlign: 'left', whiteSpace: 'nowrap'}}>
-        <div style={{fontSize: 27, fontWeight: 800, color: NAVY, lineHeight: 1.08}}>{en}</div>
-        <div style={{fontSize: 21, fontWeight: 600, color: GR, lineHeight: 1.15}}>{ru}</div>
+        <div style={{fontSize: 30, fontWeight: 800, color: NAVY, lineHeight: 1.08}}>{en}</div>
+        <div style={{fontSize: 22, fontWeight: 600, color: GR, lineHeight: 1.15}}>{ru}</div>
       </div>
     </div>
   );
@@ -1034,22 +1035,24 @@ const secure: SceneDef = {
     const po = C('b17.ports'), scp = C('b18.scp'), ins = C('b18.inside'), sn = C('b18.snmp'), en = C('b18.enc'), ht = C('b19.https');
     const aOut = prog(f, po, 12);
     const pathP = prog(f, ne + 4, 16);
-    const bT = prog(f, te + 4, 54, (x) => x), cT = prog(f, ss + 8, 40, (x) => x);
+    const b1 = prog(f, te + 4, Math.max(20, pl + 10 - te - 4), (x) => x), b2 = prog(f, pl + 10, Math.max(10, rd - pl - 2), (x) => x), b3 = prog(f, rd + 10, 24, (x) => x);
+    const bT = f < pl + 10 ? 0.42 * b1 : f < rd + 10 ? 0.42 + 0.16 * b2 : 0.58 + 0.42 * b3;
+    const cT = prog(f, ss + 8, 40, (x) => x);
     const bX = lerp(650, 1250, bT), cX = lerp(650, 1250, cT);
     const bY = 430 + Math.sin(bT * Math.PI * 4) * 6, cY = 430 + Math.sin(cT * Math.PI * 4) * 4;
     const hk = fadeIn(f, pl + 4, 10);
     const bino = prog(f, pl + 10, 10);
     const sightB = f >= rd && f < ss ? prog(f, rd, 8) : 0;
     const sightC = f >= ss + 14 && f < ss + 40 ? prog(f, ss + 14, 8) : 0;
-    const bottleOp = f < te ? 0 : bT >= 1 ? outF(f, te + 58, 6) : 1;
+    const bottleOp = f < te ? 0 : f >= rd + 34 ? outF(f, rd + 34, 6) : 1;
     return (
       <>
         <Grp sc={1 - 0.1 * aOut} op={1 - aOut} ox={960} oy={560}>
           <Svg op={pathP > 0 ? 1 : 0}>
-            <line x1={590} y1={430} x2={590 + 730 * pathP} y2={430} stroke={NAVY} strokeWidth={5} strokeDasharray="16 12" opacity={0.45} />
+            <line x1={605} y1={430} x2={605 + 705 * pathP} y2={430} stroke={NAVY} strokeWidth={5} strokeDasharray="16 12" opacity={0.45} />
           </Svg>
-          <Grp sc={pop(f, ne, 180, 12)} ox={500} oy={430}><Ic n="laptop" x={500} y={430} s={150} /></Grp>
-          <Pic src={PO('l13_3')} x={1420} y={430} h={220} sc={pop(f, ne + 4, 180, 12)} style={{filter: glowF(COL.green, f >= ne + 10 ? 0.4 + 0.3 * Math.sin(f / 6) : 0)}} />
+          <Grp sc={pop(f, ne, 180, 12)} ox={500} oy={430}><Ic n="laptop" x={500} y={430} s={190} /></Grp>
+          <Pic src={PO('l13_3')} x={1420} y={430} h={260} sc={pop(f, ne + 4, 180, 12)} style={{filter: glowF(COL.green, f >= ne + 10 ? 0.4 + 0.3 * Math.sin(f / 6) : 0)}} />
           {/* the hacker with binoculars */}
           {hk > 0 && (
             <>
@@ -1067,26 +1070,26 @@ const secure: SceneDef = {
           </Svg>
           {bottleOp > 0 && <Pic src={L('glass_bottle')} x={bX} y={bY} w={180} op={bottleOp} sc={pop(f, te, 200, 12)} />}
           {f >= ss + 8 && cT < 1 && <Pic src={L('steel_capsule')} x={cX} y={cY} w={180} sc={pop(f, ss + 8, 200, 12)} />}
-          {f >= ss + 8 && cT >= 1 && <Svg><Ring f={f} a={ss + 48} x={1332} y={430} r0={10} r1={50} d={12} col={COL.green} /></Svg>}
+          {f >= ss + 8 && cT >= 1 && <Svg><Ring f={f} a={ss + 48} x={1318} y={430} r0={10} r1={50} d={12} col={COL.green} /></Svg>}
           <Check f={f} at={ss + 50} x={1260} y={360} size={50} />
-          <SBub f={f} a={rd + 4} out={ss} x={680} y={580} w={300} h={100} lines={['password: 1234']} ru="пароль виден!" tx={862} ty={650} />
+          <SBub f={f} a={rd + 4} out={ss} x={680} y={600} w={300} h={100} lines={['password: 1234']} ru="пароль виден!" tx={862} ty={680} />
           {f >= ss + 22 && (
-            <SBub f={f} a={ss + 22} x={680} y={580} w={300} h={100} tx={862} ty={650}>
-              <BigText f={f} at={ss + 24} x={680} y={580} text="???" size={50} />
+            <SBub f={f} a={ss + 22} x={680} y={600} w={300} h={100} tx={862} ty={680}>
+              <BigText f={f} at={ss + 24} x={680} y={600} text="???" size={50} />
             </SBub>
           )}
         </Grp>
         {/* the swap board */}
         {f >= po && SWAP.map((r, i) => {
           const a = [po, scp, sn, ht][i];
-          const y = 340 + i * 100;
+          const y = 330 + i * 114;
           const ar2 = prog(f, a + 6, 8);
           const gg = i === 1 ? pulse(f, ins, 2, 14) : 0;
           return (
             <React.Fragment key={i}>
-              <SwapChip f={f} a={a} x={720} y={y} en={r[0]} ru={r[1]} good={false} />
-              {ar2 > 0 && <Svg><path d={`M 935 ${y} H ${935 + 56 * ar2}`} stroke={NAVY} strokeWidth={8} strokeLinecap="round" />{ar2 > 0.9 && <path d={`M 990 ${y - 14} L 1006 ${y} L 990 ${y + 14}`} stroke={NAVY} strokeWidth={8} fill="none" strokeLinecap="round" strokeLinejoin="round" />}</Svg>}
-              <SwapChip f={f} a={a + 10} x={1210} y={y} en={r[2]} ru={r[3]} good lockAt={i === 2 ? en : a + 16} g={Math.max(gg, pulse(f, ht + 14, 1, 18))} />
+              <SwapChip f={f} a={a} x={690} y={y} en={r[0]} ru={r[1]} good={false} />
+              {ar2 > 0 && <Svg><path d={`M 924 ${y} H ${924 + 64 * ar2}`} stroke={NAVY} strokeWidth={8} strokeLinecap="round" />{ar2 > 0.9 && <path d={`M 984 ${y - 15} L 1001 ${y} L 984 ${y + 15}`} stroke={NAVY} strokeWidth={8} fill="none" strokeLinecap="round" strokeLinejoin="round" />}</Svg>}
+              <SwapChip f={f} a={a + 10} x={1235} y={y} en={r[2]} ru={r[3]} good lockAt={i === 2 ? en : a + 16} g={Math.max(gg, pulse(f, ht + 14, 1, 18))} />
             </React.Fragment>
           );
         })}
@@ -1197,7 +1200,7 @@ const dhcp: SceneDef = {
         <Chip f={f} a={de + 6} x={560} y={495} w={250} en="DHCP" ru="справочное бюро" />
         {f >= sn && <Grp sc={pop(f, sn, 200, 12)} ox={730} oy={495}><Ic n="shield" x={730} y={495} s={76} /></Grp>}
         {f >= fk && <Pic src={L('fake_booth')} x={BOOTH.x} y={850 + 70 * (1 - bp) + (f >= fk + 20 && f < on ? osc(f, 1.2, 2) : 0)} h={BOOTH.h} bottom op={clamp01(bp * 2)} style={{filter: `grayscale(${0.6 * grey}) ${glowF(COL.red, pulse(f, sp, 2, 14)) ?? ''}`}} />}
-        <Chip f={f} a={fk + 6} x={1330} y={510} w={280} en="Rogue DHCP" ru="фальшивое бюро" ru2="хакер посередине" ruAt={mi} />
+        <Chip f={f} a={fk + 6} x={1330} y={510} w={280} en="Rogue DHCP" ru="фальшивое бюро" ru2="хакер посередине" ruAt={mi} ru2Col={COL.red} />
         <Pic src={L('laptop_tourist')} x={lapX} y={850 + (f >= lp && f < lp + 16 ? Math.abs(Math.sin((f - lp) / 3)) * -6 : 0)} h={LAP.h} bottom op={fadeIn(f, lp, 6)} flip={look} />
         {/* spoofed packets go through the booth */}
         {spoofP > 0.95 && f < on + 8 && [0, 1, 2].map((i) => {
@@ -1207,18 +1210,17 @@ const dhcp: SceneDef = {
           return inBooth ? null : <Packet key={i} x={x} y={y} s={0.6} bad />;
         })}
         {/* question bubble */}
-        <SBub f={f} a={lp + 18} out={mp} x={960} y={560} w={360} h={90} lines={['Who gives me an address?']} ru="кто даст мне адрес?" tx={960} ty={630} size={27} />
-        {f >= fi && f < fi + 22 && <SBub f={f} a={fi} out={fi + 16} x={960} y={560} w={360} h={90} lines={['Who gives me an address?']} ru="кто даст мне адрес?" tx={960} ty={630} size={27} />}
+        <SBub f={f} a={lp + 18} out={mp} x={960} y={560} w={440} h={90} lines={['Who gives me an address?']} ru="кто даст мне адрес?" tx={960} ty={632} size={27} />
         {/* official map flies, unfolds */}
         {f >= mp + 6 && f < mp + 22 && <MiniMap {...(() => { const [x, y] = arcPt(mapFly, 600, 640, 930, 700, 120); return {x, y}; })()} />}
         <MapCard x={800} y={335} w={340} h={190} sc={0.3 + 0.7 * mapBig} op={(f >= mp + 20 ? 1 : 0) * (1 - mapOut)} lit={[prog(f, mp + 24, 8), prog(f, ga, 8), prog(f, ga + 16, 8)]} />
         {/* two maps race to the laptop */}
         {f >= fi + 4 && f < fi + 40 && (() => {
-          const [x, y] = arcPt(offT, 600, 640, 930, 700, 110);
+          const [x, y] = arcPt(offT, 600, 650, 930, 705, 40);
           const fall = prog(f, fi + 30, 12);
           return <MiniMap x={x - 30 * fall} y={y + 120 * fall * fall} op={1 - fall} rot={-30 * fall} />;
         })()}
-        {f >= fi + 4 && f < fi + 18 && (() => { const [x, y] = arcPt(redT, 1300, 700, 1000, 700, 90); return <MiniMap x={x} y={y} bad />; })()}
+        {f >= fi + 4 && f < fi + 18 && (() => { const [x, y] = arcPt(redT, 1300, 705, 1010, 700, 40); return <MiniMap x={x} y={y} bad />; })()}
         {redInHand && <MiniMap x={1010} y={700} bad />}
         {f >= on + 6 && f < on + 24 && (() => { const [x, y] = arcPt(trashT, 1010, 700, 1150, 760, 90); return <MiniMap x={x} y={y} bad sc={1 - 0.6 * trashT} rot={200 * trashT} />; })()}
         <StampX f={f} at={on} out={on + 10} x={1010} y={700} size={90} />
@@ -1310,7 +1312,7 @@ const vlan: SceneDef = {
             {/* desks */}
             {[0, 1].map((fl) => DESK_X.map((x, i) => {
               const a = wi + 6 + (fl ? 0 : 8) + i * 4;
-              return f >= a && <Pic key={fl + '_' + i} src={L('office_desk')} x={x} y={floors[fl]} h={115} bottom sc={pop(f, a, 180, 12)} style={{filter: glowF(GRP_COL[0], fl === 0 && i === 0 ? pulse(f, ask + 6, 3, 12) : 0)}} />;
+              return f >= a && <Pic key={fl + '_' + i} src={L('office_desk')} x={x} y={floors[fl]} h={136} bottom sc={pop(f, a, 180, 12)} style={{filter: glowF(GRP_COL[0], fl === 0 && i === 0 ? pulse(f, ask + 6, 3, 12) : 0)}} />;
             }))}
             {/* switch boxes */}
             {[0, 1].map((fl) => f >= bx && (
@@ -1328,7 +1330,7 @@ const vlan: SceneDef = {
             ))}
             {/* glass walls */}
             {glass > 0 && [625, 835].flatMap((x) => [[340, 575], [590, 850]].map(([y0, y1], k) => (
-              <div key={x + '_' + k} style={{position: 'absolute', left: x - 4, top: y0, width: 8, height: (y1 - y0) * glass, background: 'linear-gradient(90deg, #BFE6FF, #8FCDF2)', border: `2px solid ${NAVY}`, boxSizing: 'border-box', opacity: 0.85, boxShadow: '0 0 10px rgba(143,205,242,0.8)'}} />
+              <div key={x + '_' + k} style={{position: 'absolute', left: x - 7, top: y0, width: 14, height: (y1 - y0) * glass, background: 'linear-gradient(90deg, #BFE6FF, #8FCDF2)', border: `2px solid ${NAVY}`, boxSizing: 'border-box', opacity: 0.85, boxShadow: '0 0 10px rgba(143,205,242,0.8)'}} />
             )))}
             {/* envelopes on floor 1, staying in their group */}
             {e1 && <Packet x={e1[0]} y={e1[1] - 14} s={0.5} />}
@@ -1386,7 +1388,7 @@ const vlan: SceneDef = {
 };
 
 /* =================================================================== 8 SCADA: the factory on a separate wire */
-const CAB: [P2, P2, P2] = [[635, 800], [840, 860], [1044, 790]];
+const CAB: [P2, P2, P2] = [[685, 800], [845, 862], [1003, 790]];
 const scada: SceneDef = {
   id: 'scada',
   tint: ['#FBF0EB', '#F1D5CA'],
@@ -1401,7 +1403,7 @@ const scada: SceneDef = {
     const beam = prog(f, sh, 30, (x) => x);
     const beamX = lerp(560, 1150, beam);
     const hitMid = f >= sh + 13;
-    const facX = 1180, facH = 320, facW = wOf(K('factory'), facH);
+    const facX = 1165, facH = 380, facW = wOf(K('factory'), facH);
     return (
       <>
         {/* cable (splits at the snip) */}
@@ -1410,44 +1412,43 @@ const scada: SceneDef = {
             <path d={qPath(CAB[0][0], CAB[0][1], CAB[1][0], CAB[1][1], CAB[2][0], CAB[2][1], cableP, 40)} stroke="#4A5470" strokeWidth={12} fill="none" strokeLinecap="round" />
           ) : (
             <>
-              <path d={`M 635 800 Q 720 ${838 + 14 * prog(f, snip, 12)} 812 ${826 + 18 * prog(f, snip, 12)}`} stroke="#4A5470" strokeWidth={12} fill="none" strokeLinecap="round" />
-              <path d={`M 1044 790 Q 960 ${838 + 14 * prog(f, snip, 12)} 868 ${826 + 18 * prog(f, snip, 12)}`} stroke="#4A5470" strokeWidth={12} fill="none" strokeLinecap="round" />
-              <circle cx={812} cy={826 + 18 * prog(f, snip, 12)} r={5} fill={COL.yellow} />
-              <circle cx={868} cy={826 + 18 * prog(f, snip, 12)} r={5} fill={COL.yellow} />
+              <path d={`M 685 800 Q 765 ${838 + 14 * prog(f, snip, 12)} 817 ${826 + 18 * prog(f, snip, 12)}`} stroke="#4A5470" strokeWidth={12} fill="none" strokeLinecap="round" />
+              <path d={`M 1003 790 Q 925 ${838 + 14 * prog(f, snip, 12)} 873 ${826 + 18 * prog(f, snip, 12)}`} stroke="#4A5470" strokeWidth={12} fill="none" strokeLinecap="round" />
+              <circle cx={817} cy={826 + 18 * prog(f, snip, 12)} r={5} fill={COL.yellow} />
+              <circle cx={873} cy={826 + 18 * prog(f, snip, 12)} r={5} fill={COL.yellow} />
             </>
           )}
         </Svg>
-        <Pic src={PO('l02_2')} x={520} y={850} h={230} bottom sc={pop(f, ov, 170, 12)} />
+        <Pic src={PO('l02_2')} x={545} y={850} h={280} bottom sc={pop(f, ov, 170, 12)} />
         <Grp dx={broken ? shake(f, br, 40, 6) : 0}>
           <Svg op={broken ? 1 : 0}>
             {[0, 1, 2].map((i) => {
               const q = (((f - br) / 30 + i / 3) % 1 + 1) % 1;
-              return <Puff key={i} x={facX - facW / 2 + facW * 0.8 + 20 * q} y={530 + 20 - 70 * q} r={10 + 14 * q} op={(1 - q) * 0.9} col="#5D6A85" />;
+              return <Puff key={i} x={facX - facW / 2 + facW * 0.8 + 20 * q} y={850 - facH + 30 - 70 * q} r={10 + 14 * q} op={(1 - q) * 0.9} col="#5D6A85" />;
             })}
           </Svg>
-          <Pic src={K('factory')} x={facX} y={850} h={facH} bottom sc={pop(f, ov + 4, 170, 12)} style={{filter: bad ? `sepia(0.6) saturate(2.2) hue-rotate(-30deg) brightness(0.9)` : undefined}} />
-          {broken && <div style={{position: 'absolute', left: facX - facW / 2, top: 530, width: facW, height: facH, background: COL.red, opacity: 0.18 + 0.1 * Math.sin(f / 3), borderRadius: 18}} />}
+          <Pic src={K('factory')} x={facX} y={850} h={facH} bottom sc={pop(f, ov + 4, 170, 12)} style={{filter: bad ? `sepia(0.7) saturate(2.6) hue-rotate(-35deg) brightness(0.92) drop-shadow(0 0 ${10 + 6 * Math.sin(f / 3)}px ${COL.red})` : undefined}} />
         </Grp>
         {/* SCADA terminal */}
         {f >= ov + 6 && (
-          <Grp sc={pop(f, ov + 6, 180, 12)} ox={1430} oy={850}>
+          <Grp sc={pop(f, ov + 6, 180, 12)} ox={1440} oy={850}>
             <Svg>
-              <rect x={1420} y={755} width={20} height={80} fill="#9AA6C2" stroke={NAVY} strokeWidth={4} />
-              <rect x={1395} y={834} width={70} height={14} rx={6} fill="#9AA6C2" stroke={NAVY} strokeWidth={4} />
-              <rect x={1355} y={645} width={150} height={110} rx={12} fill="#3B4766" stroke={NAVY} strokeWidth={5} />
-              <rect x={1364} y={654} width={132} height={92} rx={6} fill={broken ? '#3A1820' : '#0F2A22'} style={{filter: glowF(COL.green, f >= sc && !broken ? pulse(f, sc, 2, 14) : 0)}} />
-              {!broken && [0, 1, 2, 3].map((k) => { const hh = 20 + 30 * Math.abs(Math.sin(f / 9 + k)); return <rect key={k} x={1378 + k * 30} y={736 - hh} width={18} height={hh} rx={3} fill={COL.green} />; })}
-              {broken && <path d={`M 1370 700 L 1390 680 L 1405 722 L 1425 668 L 1440 716 L 1460 676 L 1490 706`} stroke={COL.red} strokeWidth={5} fill="none" strokeLinejoin="round" />}
+              <rect x={1430} y={755} width={20} height={80} fill="#9AA6C2" stroke={NAVY} strokeWidth={4} />
+              <rect x={1405} y={834} width={70} height={14} rx={6} fill="#9AA6C2" stroke={NAVY} strokeWidth={4} />
+              <rect x={1365} y={645} width={150} height={110} rx={12} fill="#3B4766" stroke={NAVY} strokeWidth={5} />
+              <rect x={1374} y={654} width={132} height={92} rx={6} fill={broken ? '#3A1820' : '#0F2A22'} style={{filter: glowF(COL.green, f >= sc && !broken ? pulse(f, sc, 2, 14) : 0)}} />
+              {!broken && [0, 1, 2, 3].map((k) => { const hh = 20 + 30 * Math.abs(Math.sin(f / 9 + k)); return <rect key={k} x={1388 + k * 30} y={736 - hh} width={18} height={hh} rx={3} fill={COL.green} />; })}
+              {broken && <path d={`M 1380 700 L 1400 680 L 1415 722 L 1435 668 L 1450 716 L 1470 676 L 1500 706`} stroke={COL.red} strokeWidth={5} fill="none" strokeLinejoin="round" />}
             </Svg>
           </Grp>
         )}
-        <Chip f={f} a={sc} x={1260} y={470} w={320} en="SCADA" ru="управление заводом" />
+        <Chip f={f} a={sc} x={1400} y={410} w={300} en="SCADA" ru="управление заводом" />
         {/* worms */}
         {f >= st && f < cu && wormT < 1 && (() => { const [x, y] = bq(CAB[0], CAB[1], CAB[2], wormT); return <Ic n="worm" x={x} y={y - 30} s={70} rot={osc(f, 0.5, 8)} />; })()}
-        {f >= snip + 14 && (() => { const t = Math.min(w2, 1); const [x, y] = bq(CAB[0], [720, 850], [800, 828], t); return <Ic n="worm" x={x} y={y - 30} s={70} rot={t >= 1 ? 14 * Math.sin(f / 3) : osc(f, 0.5, 8)} />; })()}
+        {f >= snip + 14 && (() => { const t = Math.min(w2, 1); const [x, y] = bq(CAB[0], [765, 852], [806, 840], t); return <Ic n="worm" x={x} y={y - 30} s={70} rot={t >= 1 ? 14 * Math.sin(f / 3) : osc(f, 0.5, 8)} />; })()}
         {/* scissors */}
         {f >= cu + 4 && f < snip + 30 && (
-          <Pic src={L('big_scissors')} x={840} y={760 + dropY(f, cu + 4, 90, 10)} h={140} rot={f >= snip - 4 && f < snip + 4 ? -12 : 0} op={outF(f, snip + 22, 8)} />
+          <Pic src={L('big_scissors')} x={845} y={765 + dropY(f, cu + 4, 90, 10)} h={140} rot={f >= snip - 4 && f < snip + 4 ? -12 : 0} op={outF(f, snip + 22, 8)} />
         )}
         {/* IoT cameras + Shodan */}
         {[720, 900, 1080].map((x, i) => f >= io + i * 5 && (
@@ -1464,8 +1465,8 @@ const scada: SceneDef = {
             <Pic src={PO('l04_3')} x={480} y={330} h={80} sc={pop(f, sh - 4, 180, 12)} />
           </>
         )}
-        {hitMid && <Lock x={900} y={410} s={30} open={1} sc={pop(f, sh + 13, 200, 12)} />}
-        <Chip f={f} a={sh + 8} x={1350} y={330} w={340} en="Shodan" ru="поиск уязвимых устройств" />
+        {hitMid && <Lock x={900} y={418} s={40} open={1} sc={pop(f, sh + 13, 200, 12)} />}
+        <Chip f={f} a={sh + 8} x={565} y={440} w={330} en="Shodan" ru="поиск уязвимых устройств" />
         <TCs f={f} cards={[
           {a: sc, term: 'SCADA', def: 'Systems that control and monitor industrial processes: manufacturing, energy, factories.', ru: 'компьютерное управление производством', hl: ['control and monitor industrial processes']},
           {a: st, term: 'Stuxnet', def: 'A worm that proved malware can destroy or interrupt industrial systems.', ru: 'червь, который ломал настоящие заводы', hl: ['destroy or interrupt']},
@@ -1500,13 +1501,13 @@ const honeypot: SceneDef = {
   tint: ['#FFF8E2', '#F7E5AD'],
   Stage: ({f}) => {
     const be = C('b32.bear'), ho = C('b32.honey'), ha = C('b33.hack'), lg = C('b33.log'), ne = C('b33.net'), jk = C('s05.joke'), si = C('b34.sink'), nm = C('b34.name');
-    const aOut = prog(f, si, 12);
-    const bearX = f < ne ? lerp(560, 690, prog(f, be, 28)) : lerp(690, 520, prog(f, ne, 16));
+    const aOut = prog(f, si, 8);
+    const bearX = f < ne ? lerp(540, 670, prog(f, be, 28)) : lerp(670, 520, prog(f, ne, 16));
     const tip = f >= be && f < be + 28 ? -Math.abs(Math.sin(((f - be) / 7) * Math.PI)) * 8 : 0;
     const lean = f >= ha && f < ne ? 6 * prog(f, ha, 8) : 0;
     const claw = f >= ha && f < ha + 30 ? shake(f, ha, 30, 4) : 0;
     const shrink = prog(f, ne, 14);
-    const hsH = lerp(240, 170, shrink);
+    const hsH = lerp(270, 170, shrink);
     const rec = f >= lg && Math.floor((f - lg) / 10) % 2 === 0;
     const sweat = f >= jk;
     // phase B
@@ -1539,13 +1540,13 @@ const honeypot: SceneDef = {
           )}
           {/* notepad with ticks */}
           {f >= lg + 4 && (
-            <Grp sc={pop(f, lg + 4, 180, 12)} ox={620} oy={420}>
+            <Grp sc={pop(f, lg + 4, 180, 12)} ox={620} oy={405}>
               <Svg>
-                <rect x={510} y={360} width={220} height={120} rx={12} fill="#fff" stroke={NAVY} strokeWidth={4} />
+                <rect x={510} y={350} width={220} height={110} rx={12} fill="#fff" stroke={NAVY} strokeWidth={4} />
                 {[0, 1, 2, 3].map((k) => (
                   <g key={k} opacity={f >= lg + 10 + k * 6 ? 1 : 0}>
-                    <path d={`M 528 ${384 + k * 24} l 6 6 l 10 -11`} stroke={COL.green} strokeWidth={4} fill="none" strokeLinecap="round" />
-                    <rect x={552} y={380 + k * 24} width={[150, 120, 140, 100][k]} height={8} rx={4} fill="#C2CCDC" />
+                    <path d={`M 528 ${370 + k * 22} l 6 6 l 10 -11`} stroke={COL.green} strokeWidth={4} fill="none" strokeLinecap="round" />
+                    <rect x={552} y={366 + k * 22} width={[150, 120, 140, 100][k]} height={8} rx={4} fill="#C2CCDC" />
                   </g>
                 ))}
               </Svg>
@@ -1569,24 +1570,24 @@ const honeypot: SceneDef = {
           )}
           <Zone f={f} at={ne + 12} x={945} y={705} w={580} h={290} en="Honeynet" ru="сеть приманок" col={COL.yellow} />
           {/* the bear */}
-          {f >= be && <Pic src={L('hacker_bear')} x={bearX} y={850 + tip} h={250} bottom rot={lean + (sweat ? osc(f, 0.8, 2) : 0)} op={fadeIn(f, be, 8)} />}
-          {sweat && <Svg>{[0, 1].map((k) => { const q = (((f - jk) / 24 + k / 2) % 1 + 1) % 1; return <ellipse key={k} cx={bearX + 50 + k * 22} cy={625 + 30 * q} rx={5} ry={8} fill="#8FD3FF" stroke={NAVY} strokeWidth={2} opacity={1 - q} />; })}</Svg>}
-          <BigText f={f} at={jk + 4} x={590} y={556} text="?" size={50} />
+          {f >= be && <Pic src={L('hacker_bear')} x={bearX} y={850 + tip} h={280} bottom rot={lean + (sweat ? osc(f, 0.8, 2) : 0)} op={fadeIn(f, be, 8)} />}
+          {sweat && <Svg>{[0, 1].map((k) => { const q = (((f - jk) / 24 + k / 2) % 1 + 1) % 1; return <ellipse key={k} cx={bearX + 50 + k * 22} cy={600 + 30 * q} rx={5} ry={8} fill="#8FD3FF" stroke={NAVY} strokeWidth={2} opacity={1 - q} />; })}</Svg>}
+          <BigText f={f} at={jk + 4} x={620} y={516} text="?" size={50} />
         </Grp>
         {/* phase B: DNS sinkhole */}
-        {f >= si && (
+        {f >= si + 8 && (
           <>
-            <Pic src={L('drain')} x={1000} y={850} h={200} bottom sc={pop(f, si, 170, 12)} />
+            <Pic src={L('drain')} x={1000} y={850} h={200} bottom sc={pop(f, si + 8, 170, 12)} />
             <Svg>
-              <g transform={`translate(1000 ${850 - 200 * 0.56}) rotate(${(f - si) * 6})`} opacity={0.9}>
+              <g transform={`translate(1000 ${850 - 200 * 0.56}) rotate(${(f - si) * 6})`} opacity={0.9 * fadeIn(f, si + 14, 8)}>
                 {[0, 1, 2].map((k) => <path key={k} d={`M 0 0 m ${-60 + k * 14} 0 a ${60 - k * 14} ${26 - k * 6} 0 1 0 ${120 - k * 28} 0`} stroke="#E8F6FF" strokeWidth={4} fill="none" opacity={0.8} />)}
               </g>
             </Svg>
-            <Win x={620} y={420} w={380} h={160} url="bad-site.com" bar={COL.coral} sc={pop(f, si + 4, 180, 12)}>
+            <Win x={620} y={420} w={380} h={160} url="bad-site.com" bar={COL.coral} sc={pop(f, si + 12, 180, 12)}>
               {f < nm + 30 ? <Ic n="skull" x={190} y={52} s={70} /> : <Svg><path d="M 160 26 L 220 86 M 220 26 L 160 86" stroke="#9AA6C2" strokeWidth={10} strokeLinecap="round" /></Svg>}
             </Win>
-            <Pic src={PO('l02_9')} x={1250} y={420} h={120} sc={pop(f, si + 8, 180, 12)} />
-            <Chip f={f} a={si + 10} x={1250} y={540} w={260} en="DNS" ru="справочник имён" />
+            <Pic src={PO('l02_9')} x={1250} y={420} h={120} sc={pop(f, si + 16, 180, 12)} />
+            <Chip f={f} a={si + 18} x={1250} y={540} w={260} en="DNS" ru="справочник имён" />
             {f >= nm && suck < 1 && (() => {
               let x: number, y: number, s = 1, r = 0;
               if (envT < 1) { x = lerp(812, 1160, envT); y = 420; }
@@ -1662,8 +1663,8 @@ const aaa: SceneDef = {
         <Pic src={L('reception_desk')} x={580} y={850} h={220} bottom sc={pop(f, wh, 170, 12)} />
         <Pic src={K('olga')} x={835} y={850} h={240} bottom sc={pop(f, wh + 4, 170, 12)} style={{filter: glowF(COL.yellow, olGlow)}} />
         <SBub f={f} a={wh + 8} out={dc} x={600} y={520} w={330} h={100} lines={['Who are you? ID!']} ru="кто вы? документ!" tx={556} ty={630} />
-        {f >= dc + 4 && f < bg + 8 && <IdCard x={820} y={522} w={180} h={110} stripe={COL.yellow} photo="#FFD9B8" sc={pop(f, dc + 4, 200, 12)} op={outF(f, bg, 8)} />}
-        {f >= an && f < bg + 8 && <Grp op={outF(f, bg, 8)}><Check f={f} at={an} x={900} y={478} size={50} /></Grp>}
+        {f >= dc + 4 && f < bg + 8 && <IdCard x={830} y={505} w={220} h={134} stripe={COL.yellow} photo="#FFD9B8" sc={pop(f, dc + 4, 200, 12)} op={outF(f, bg, 8)} />}
+        {f >= an && f < bg + 8 && <Grp op={outF(f, bg, 8)}><Check f={f} at={an} x={925} y={452} size={50} /></Grp>}
         {/* badge clips on Olga */}
         {f >= bg + 4 && (
           <svg width={60} height={40} style={{position: 'absolute', left: badgeP[0] - 30, top: badgeP[1] - 20, overflow: 'visible', transform: `rotate(${badgeT < 1 ? 20 * Math.sin(badgeT * 6) : 0}deg)`}}>
@@ -1700,18 +1701,18 @@ const aaa: SceneDef = {
         {/* logbook */}
         {f >= lg && (
           <>
-            <Pic src={PO('l02_9')} x={1240} y={450} h={120} sc={pop(f, lg, 180, 12)} />
+            <Pic src={PO('l02_9')} x={1245} y={460} h={150} sc={pop(f, lg, 180, 12)} />
             <Svg>
               {[0, 1].map((k) => {
                 const p = prog(f, lg + 8 + k * 14, 10);
                 return p > 0 && (
                   <g key={k}>
-                    <rect x={1262} y={428 + k * 20} width={10} height={10} rx={2} fill={k === 0 ? COL.yellow : COL.blue} stroke={NAVY} strokeWidth={2} />
-                    <line x1={1278} y1={433 + k * 20} x2={1278 + 30 * p} y2={433 + k * 20} stroke={NAVY} strokeWidth={3} strokeLinecap="round" />
+                    <rect x={1262} y={432 + k * 24} width={12} height={12} rx={2} fill={k === 0 ? COL.yellow : COL.blue} stroke={NAVY} strokeWidth={2} />
+                    <line x1={1280} y1={438 + k * 24} x2={1280 + 36 * p} y2={438 + k * 24} stroke={NAVY} strokeWidth={3.5} strokeLinecap="round" />
                   </g>
                 );
               })}
-              {traceP > 0 && <path d={`M 1262 433 Q 1060 520 ${lerp(1262, 880, traceP)} ${lerp(433, 640, traceP)}`} stroke={COL.yellow} strokeWidth={5} strokeDasharray="10 8" fill="none" />}
+              {traceP > 0 && <path d={`M 1262 438 Q 1060 520 ${lerp(1262, 880, traceP)} ${lerp(438, 640, traceP)}`} stroke={COL.yellow} strokeWidth={5} strokeDasharray="10 8" fill="none" />}
             </Svg>
           </>
         )}
@@ -1741,7 +1742,7 @@ const aaa: SceneDef = {
     return B({
       pose: ps(f, [[0, 'explain'], [an, 'point'], [az, 'point'], [ac, 'point'], [s6, 'idle'], [no, 'explain'], [aa, 'cheer']]),
       emo: em(f, [[0, 'neutral'], [s6, 'think'], [no, 'happy'], [aa, 'proud']]),
-      gaze: gz(f, [[0, [580, 700]], [an, [820, 522]], [az, [1035, 740]], [ac, [1240, 450]], [s6, STU_EYE()], [no, STU_EYE()], [aa, [960, 450]]]),
+      gaze: gz(f, [[0, [580, 700]], [an, [830, 505]], [az, [1035, 740]], [ac, [1245, 460]], [s6, STU_EYE()], [no, STU_EYE()], [aa, [960, 450]]]),
     });
   },
   stu: (f) => {
@@ -1792,7 +1793,7 @@ const mfa: SceneDef = {
                 return (
                   <g key={i}>
                     {fl > 0.02 && <circle cx={x} cy={y} r={34 + 10 * fl} fill={COL.yellow} opacity={0.35 * fl} />}
-                    <Led x={g.ledX} y={y} r={8} col={st} glow={typeOn && i === 0 && f >= sh + 6 ? 1 : 0} />
+                    <Led x={g.ledX} y={y} r={12} col={st} glow={typeOn && i === 0 && f >= sh + 6 ? 1 : 0} />
                   </g>
                 );
               })}
@@ -1802,6 +1803,7 @@ const mfa: SceneDef = {
         <Pic src={K('hacker')} x={590} y={850 + hop(f, sl + 6, 12, 14)} h={250} bottom sc={pop(f, sl + 6, 170, 12)} rot={f >= sh + 28 ? 5 * Math.sin((f - sh - 28) / 4) * Math.exp(-(f - sh - 28) / 30) : 0} />
         {f >= sl + 10 && noteFall < 1 && <Paper x={590 + 30 * noteFall} y={530 + 280 * noteFall * noteFall + (f < sh ? osc(f, 0.8, 5) : 0)} en="password" ru="пароль" rot={f < sh ? osc(f, 0.8, 6) : 40 * noteFall} sc={pop(f, sl + 10, 200, 12) * (1 - 0.5 * noteFall)} op={1 - noteFall} />}
         {typeOn && f < sh + 10 && <Svg><path d={`M 680 540 Q 850 470 ${g.locks[0][0] - 30} ${g.locks[0][1]}`} stroke={COL.yellow} strokeWidth={5} strokeDasharray="8 8" fill="none" opacity={1 - prog(f, sh + 4, 6)} /></Svg>}
+        <StampX f={f} at={sh + 16} x={TLD.x - 10} y={690} size={90} />
         <BigText f={f} at={tw} x={TLD.x} y={410} text="2+" size={80} />
         {[0, 1, 2].map((i) => (
           <Chip key={i} f={f} a={[kn, hv, ar][i]} x={1320} y={540 + i * 90} w={340} en={['Something you know', 'Something you have', 'Something you are'][i]} ru={['знаешь — пароль', 'имеешь — телефон', 'кто ты — отпечаток'][i]} icon={<FactorIcon k={i} code={i === 1 ? prog(f, hv + 8, 4) : 0} />} size={26} />
@@ -1845,7 +1847,7 @@ const mfa: SceneDef = {
 };
 
 /* =================================================================== 12 CENTRAL: one server instead of many notebooks */
-const DEV: [string, number, number][] = [['router', 520, 600], ['sw', 760, 480], ['router', 1160, 480], ['sw', 1400, 600]];
+const DEV: [string, number, number][] = [['router', 520, 610], ['sw', 760, 480], ['router', 1160, 480], ['sw', 1400, 610]];
 const central: SceneDef = {
   id: 'central',
   tint: ['#F5F1FA', '#E2D6F0'],
@@ -1857,35 +1859,35 @@ const central: SceneDef = {
         <Svg>
           {DEV.map(([, x, y], i) => {
             const p = prog(f, sv + 18 + i * 3, 12);
-            return p > 0 && <line key={i} x1={x} y1={y + 40} x2={lerp(x, 960, p)} y2={lerp(y + 40, 650, p)} stroke={NAVY} strokeWidth={4} strokeDasharray="12 10" opacity={0.5} />;
+            return p > 0 && <line key={i} x1={x} y1={y + 40} x2={lerp(x, 960, p)} y2={lerp(y + 40, 620, p)} stroke={NAVY} strokeWidth={4} strokeDasharray="12 10" opacity={0.5} />;
           })}
-          {f >= ez + 6 && <line x1={960} y1={430} x2={960} y2={430 + 200 * prog(f, ez + 6, 8)} stroke={NAVY} strokeWidth={4} strokeDasharray="12 10" opacity={0.5} />}
+          {f >= ez + 6 && <line x1={960} y1={430} x2={960} y2={430 + 160 * prog(f, ez + 6, 8)} stroke={NAVY} strokeWidth={4} strokeDasharray="12 10" opacity={0.5} />}
         </Svg>
-        {DEV.map(([n, x, y], i) => f >= ea + i * 4 && <Grp key={i} sc={pop(f, ea + i * 4, 180, 12)} ox={x} oy={y}><Ic n={n} x={x} y={y + osc(f, 2.4, 2, i)} s={110} /></Grp>)}
+        {DEV.map(([n, x, y], i) => f >= ea + i * 4 && <Grp key={i} sc={pop(f, ea + i * 4, 180, 12)} ox={x} oy={y}><Ic n={n} x={x} y={y + osc(f, 2.4, 2, i)} s={150} /></Grp>)}
         {/* notebooks: own list in each device, then they fly into the server */}
         {DEV.map(([, x, y], i) => {
           const a = ea + 6 + i * 4;
           if (f < a) return null;
           const fly = prog(f, sv + i * 5, 14);
           if (fly >= 1) return null;
-          const [px, py] = arcPt(fly, x, y - 110, 960, 700, 80);
+          const [px, py] = arcPt(fly, x, y - 118, 960, 700, 80);
           const flip = f >= ea + 20 && f < ea + 34 ? prog(f, ea + 20 + i * 2, 10) : 0;
-          return <NoteBk key={i} x={px} y={py} sc={pop(f, a, 200, 12) * (1 - 0.6 * fly)} rot={fly * 200} flip={flip} />;
+          return <NoteBk key={i} x={px} y={py} w={60} h={76} sc={pop(f, a, 200, 12) * (1 - 0.6 * fly)} rot={fly * 200} flip={flip} />;
         })}
-        {f >= sv + 14 && <Pic src={PO('l13_3')} x={960} y={850} h={220} bottom sc={srvP} style={{filter: glowF(COL.purple, pulse(f, sv + 30, 2, 14))}} />}
+        {f >= sv + 14 && <Pic src={PO('l13_3')} x={960} y={850} h={250} bottom sc={srvP} style={{filter: glowF(COL.purple, pulse(f, sv + 30, 2, 14))}} />}
         {f >= ez && (
           <>
-            <Grp sc={pop(f, ez, 190, 12)} ox={960} oy={380}><Ic n="router" x={960} y={380} s={100} /></Grp>
-            <Check f={f} at={ez + 12} x={1060} y={380} size={50} />
+            <Grp sc={pop(f, ez, 190, 12)} ox={960} oy={375}><Ic n="router" x={960} y={375} s={130} /></Grp>
+            <Check f={f} at={ez + 12} x={1065} y={375} size={50} />
           </>
         )}
         {f >= pr && DEV.map(([, x, y], i) => {
           const q = (((f - pr) / 30 + i * 0.25) % 1 + 1) % 1;
           const tt = q < 0.5 ? q * 2 : 2 - q * 2;
-          return <Packet key={i} x={lerp(x, 960, tt)} y={lerp(y + 40, 650, tt)} s={0.5} />;
+          return <Packet key={i} x={lerp(x, 960, tt)} y={lerp(y + 40, 620, tt)} s={0.6} />;
         })}
-        <Chip f={f} a={pr + 4} x={700} y={725} w={220} en="RADIUS" ru="UDP 1812/1813" />
-        <Chip f={f} a={pr + 10} x={1220} y={725} w={220} en="TACACS+" ru="TCP 49" />
+        <Chip f={f} a={pr + 4} x={690} y={748} w={220} en="RADIUS" ru="UDP 1812/1813" />
+        <Chip f={f} a={pr + 10} x={1230} y={748} w={220} en="TACACS+" ru="TCP 49" />
         <TCs f={f} cards={[
           {a: ea, term: 'Local AAA', def: 'Each device checks users against its own local list — fine for small networks.', ru: 'свой список в каждом устройстве', hl: ['its own local list']},
           {a: sv, term: 'Server-based AAA', def: 'One central AAA server for all devices: more scalable and manageable — preferred. Can use Active Directory or LDAP.', ru: 'один общий сервер — удобнее', hl: ['One central AAA server']},
@@ -2059,7 +2061,7 @@ const rules: SceneDef = {
         <Grp op={vis(f, ru, ti, 10)} sc={(0.88 + 0.12 * pop(f, ru, 170, 12)) * (1 - 0.1 * bOut)} ox={960} oy={560}>
           <Ic n="folder" x={760} y={450} s={130} />
           <Lock x={812} y={492} s={44} open={weekend ? 0 : 1} sc={1 + 0.2 * (weekend ? pulse(f, pa + 35, 1, 10) : 0)} />
-          <Chip f={f} a={ru + 6} x={760} y={565} w={220} en="payroll" ru="зарплаты" />
+          <Chip f={f} a={ru + 6} x={760} y={572} w={220} en="payroll" ru="зарплаты" />
           <Pic src={PO('l02_3')} x={1240} y={450} h={110} rot={bang} />
           <Svg>
             {DAYS.map((d, i) => {
@@ -2163,15 +2165,16 @@ const escalation: SceneDef = {
     const snap = prog(f, fe + 6, 14);
     // the small hacker
     const c0 = la + 22;
+    const segD = Math.max(5, Math.min(12, (pe - 16 - c0) / 3.5));
     let hx = lerp(960, 820, prog(f, lo + 10, 18)), hy = g.fl[0], hop2 = 0, hop2op = 1;
     if (f >= c0) {
       hx = scx;
-      const t = (f - c0) / 12;
+      const t = (f - c0) / segD;
       const k = Math.min(3, Math.floor(t));
       const fr = clamp01(t - k);
       const ys = g.fl;
       hy = k >= 3 ? ys[3] : lerp(ys[k], ys[k + 1], prog(fr, 0, 1));
-      if (f >= c0 + 40) hx = lerp(scx, 940, prog(f, c0 + 40, 14));
+      if (f >= c0 + 3 * segD + 2) hx = lerp(scx, 940, prog(f, c0 + 3 * segD + 2, Math.max(6, segD * 1.2)));
     }
     const passOp = f >= c0 - 6 && f < c0 ? 1 - (f - c0 + 6) / 6 : 1;
     if (f >= fe + 6) { hop2 = (g.fl[0] - g.fl[3]) * snap * snap; hop2op = 1 - prog(f, fe + 14, 8); }
@@ -2211,7 +2214,7 @@ const escalation: SceneDef = {
             {/* the small hacker with Olga's badge */}
             {f >= lo + 6 && hop2op > 0 && (
               <div style={{position: 'absolute', left: 0, top: 0, opacity: (f < c0 ? passOp : fadeIn(f, c0, 6)) * hop2op}}>
-                <Pic src={K('hacker')} x={hx} y={(f >= fe + 6 ? g.fl[3] + hop2 : hy) + (f >= c0 && f < c0 + 36 ? osc(f, 0.4, 2) : 0)} h={80} bottom sc={pop(f, lo + 6, 180, 12)} rot={f >= fe + 6 ? 40 * snap : 0} />
+                <Pic src={K('hacker')} x={hx} y={(f >= fe + 6 ? g.fl[3] + hop2 : hy) + (f >= c0 && f < c0 + 3 * segD ? osc(f, 0.4, 2) : 0)} h={80} bottom sc={pop(f, lo + 6, 180, 12)} rot={f >= fe + 6 ? 40 * snap : 0} />
                 <Svg><rect x={hx - 7} y={(f >= fe + 6 ? g.fl[3] + hop2 : hy) - 44} width={14} height={10} rx={2} fill={COL.yellow} stroke={NAVY} strokeWidth={2} /></Svg>
               </div>
             )}
@@ -2572,7 +2575,7 @@ const recap: SceneDef = {
                 {i === 0 && <><Pic src={L('museum_guard')} x={x - 205} y={y + 110} h={170} bottom /><Pic src={L('fence')} x={x - 120} y={y + 110} h={80} bottom /></>}
                 {i === 1 && <><Pic src={L('glass_bottle')} x={x - 165} y={y - 50} w={150} /><Pic src={L('steel_capsule')} x={x - 165} y={y + 60} w={150} /></>}
                 {i === 2 && <><Ic n="idcard" x={x - 200} y={y - 40} s={90} /><Pic src={PO('l02_9')} x={x - 150} y={y + 60} h={80} /></>}
-                {i === 3 && <Pic src={L('reader_door')} x={x - 160} y={y + 115} h={200} bottom />}
+                {i === 3 && <Pic src={L('reader_door')} x={x - 165} y={y + 110} h={180} bottom />}
                 <div style={{position: 'absolute', left: x - 50, top: y - 80, width: 300, fontFamily: FONT, textAlign: 'left'}}>
                   <div style={{fontSize: 28, fontWeight: 800, color: NAVY, lineHeight: 1.15}}>{texts[i][0]}</div>
                   {texts[i][1] && <div style={{fontSize: 28, fontWeight: 800, color: NAVY, lineHeight: 1.15}}>{texts[i][1]}</div>}
