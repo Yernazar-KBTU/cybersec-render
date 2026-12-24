@@ -659,11 +659,11 @@ const actors: SceneDef = {
             )}
             <Pic src={PO('l14_1')} x={AX[4]} y={AB + rack.dy} h={AH} bottom op={rack.op} />
             {f >= apt + 10 && (
-              <div style={{position: 'absolute', left: 1327, top: 340, width: 160, height: 180, transform: `scale(${pop(f, apt + 10)}) scaleY(${0.3 + 0.7 * flip})`, transformOrigin: '50% 0%'}}>
+              <div style={{position: 'absolute', left: 1332, top: 386, width: 150, height: 140, transform: `scale(${pop(f, apt + 10)}) scaleY(${0.3 + 0.7 * flip})`, transformOrigin: '50% 0%'}}>
                 <div style={{position: 'absolute', inset: 0, background: '#fff', border: `4px solid ${NAVY}`, borderRadius: 14, overflow: 'hidden', boxShadow: '0 6px 0 rgba(33,41,63,0.12)', fontFamily: FONT, textAlign: 'center'}}>
-                  <div style={{height: 44, background: COL.red, borderBottom: `4px solid ${NAVY}`, color: '#fff', fontSize: 26, fontWeight: 900, lineHeight: '42px'}}>months</div>
-                  <div style={{fontSize: 70, fontWeight: 900, color: NAVY, lineHeight: '84px'}}>{calN[ci]}</div>
-                  <div style={{fontSize: 20, fontWeight: 600, color: GR, marginTop: -8}}>месяцев</div>
+                  <div style={{height: 40, background: COL.red, borderBottom: `4px solid ${NAVY}`, color: '#fff', fontSize: 26, fontWeight: 900, lineHeight: '38px'}}>months</div>
+                  <div style={{fontSize: 60, fontWeight: 900, color: NAVY, lineHeight: '64px'}}>{calN[ci]}</div>
+                  <div style={{fontSize: 20, fontWeight: 600, color: GR, marginTop: -6}}>месяцев</div>
                 </div>
               </div>
             )}
@@ -2234,7 +2234,7 @@ const worm: SceneDef = {
     const stepGlow = (i: number) => (f >= ask + 8 * i && f < ask + 8 * i + 14 ? 1 : 0) + (i === 0 && f >= ten ? pulse(f, ten, 3, 20) : 0);
     return (
       <>
-        <Clip s={1.25 - 0.25 * zoomOut} ox={530} oy={330} x2={1150}>
+        <Clip s={1.25 - 0.25 * zoomOut} ox={530} oy={330} x2={1150} border>
           <Svg>
             {ROADS.map(([u, v], k) => {
               const [x1, y1] = HOUSES[u], [x2, y2] = HOUSES[v];
