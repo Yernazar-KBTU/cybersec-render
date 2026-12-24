@@ -10,7 +10,7 @@ import {C, COL, LS, NAVY, at, clamp01, fadeIn, getTL, lerp, osc, pop, prog, scen
 import {Arrow, BigText, Burst, Check, FONT, HL, HText, NoSign, StampX} from '../lib/ui';
 import {Ic, Packet, Pic} from '../lib/kit';
 import {Emo} from '../lib/Char';
-import {B, BOT_EYE, LectureDef, S, STU_EYE, SceneDef} from '../scenes/common';
+import {B, BOT_EYE, BOT_X, LectureDef, S, STU_EYE, SceneDef} from '../scenes/common';
 
 /* ------------------------------------------------------------------ small helpers */
 type P2 = [number, number];
@@ -526,17 +526,20 @@ const kitchen: SceneDef = {
         {/* labels above the room (outside the camera group) */}
         <Chip f={f} a={us + 2} out={st} x={637} y={300} en="User mode" ru="режим пользователя" />
         <Chip f={f} a={km + 4} out={st} x={1255} y={300} en="Kernel mode" ru="режим ядра" />
-        <TC f={f} a={kn} out={km} term="Kernel" def="The core of the operating system: controls the whole computer — input/output, memory, all devices." ru="ядро — главный в компьютере" hl={['core']} />
-        <TC f={f} a={km} out={us} term="Kernel mode" def="OS code with direct, unrestricted access to the hardware and memory." ru="режим ядра: доступно всё" hl={['direct, unrestricted access']} />
+        <TC f={f} a={kn} out={km} term="Kernel" def="The core of the operating system: controls the whole computer." ru="ядро — главный в компьютере: память, устройства, запросы" hl={['core']} />
+        <TC f={f} a={km} out={us} term="Kernel mode" def="Direct, unrestricted access to the hardware and memory." ru="режим ядра: доступно всё" hl={['unrestricted access']} />
         <TC f={f} a={us} out={fl} term="User mode" def="Most programs run here: no direct access to the hardware — they go through the OS." ru="режим пользователя: всё через систему" hl={['no direct access', 'through the OS']} />
         <TC f={f} a={fl} out={hal} term="Crashes" def="A crash in user mode stops only that application; in kernel mode — the whole computer." ru="упала программа — закрылась одна; упал код ядра — встал весь компьютер" hl={['only that application', 'the whole computer']} />
-        <TC f={f} a={hal} term="HAL" def="Hardware Abstraction Layer: software that handles all communication between the hardware and the kernel." ru="переводчик между ядром и устройствами" hl={['all communication between the hardware and the kernel']} />
+        <TC f={f} a={hal} term="HAL · Hardware Abstraction Layer" def="Handles all communication between the hardware and the kernel." ru="переводчик между ядром и устройствами" hl={['all communication']} />
       </>
     );
   },
   bot: (f) => {
     const rest = C('b02.rest'), kn = C('b02.kernel'), km = C('b03.kmode'), us = C('b03.user'), s1 = LS('s01'), no = C('b04.no'), fl = C('b04.fall'), fi = C('b04.fire'), ev = C('b04.evil'), st = C('b05.stoves'), hal = C('b05.hal');
+    // Boti steps 20 px back while the restaurant is open, so his pointing hand never touches its left wall
+    const back = 20 * prog(f, scene('kitchen').startF + 40, 14) * (1 - prog(f, st - 8, 14));
     return B({
+      x: BOT_X - back,
       pose: ps(f, [[0, 'point'], [rest + 20, 'wave'], [kn, 'point'], [km, 'explain'], [us, 'point'], [s1, 'think'], [no, 'explain'], [fl, 'point'], [fi + 4, 'idle'], [ev, 'point'], [st, 'explain'], [hal + 10, 'cheer']]),
       emo: em(f, [[0, 'neutral'], [rest + 20, 'happy'], [kn, 'neutral'], [no, 'worried'], [fi + 4, 'surprised'], [ev, 'worried'], [st, 'neutral'], [hal + 10, 'happy']]),
       gaze: gz(f, [[0, [970, 580]], [kn, [1075, 680]], [km, [1250, 600]], [us, [640, 760]], [s1, STU_EYE()], [no, [920, 470]], [fl, [476, 770]], [fi, [1420, 720]], [ev, [1470, 760]], [st, [1270, 740]], [hal, [810, 700]]]),
@@ -726,7 +729,7 @@ const boot: SceneDef = {
         <Arrow f={f} at={of + 30} x1={1172} y1={612} x2={1278} y2={575} color={COL.green} width={8} head={18} bend={-0.15} />
         <Check f={f} at={sf + 4} x={922} y={580} size={80} />
         {/* term cards */}
-        <TC f={f} a={bi} out={po} term="BIOS" def="Boot code stored in the hardware; it runs first at power-on. Newer PCs use UEFI instead." ru="первая программа при включении; в новых компьютерах — UEFI" hl={['first', 'UEFI']} />
+        <TC f={f} a={bi} out={po} term="BIOS" def="Runs first at power-on. Newer PCs use UEFI." ru="первая программа при включении; в новых компьютерах — UEFI" hl={['first', 'UEFI']} />
         <TC f={f} a={po} out={nt} term="POST" def="Power-On Self-Test: BIOS checks that all devices work, then locates and loads Windows." ru="самопроверка устройств, потом запуск Windows" hl={['Power-On Self-Test', 'locates and loads Windows']} />
         <TC f={f} a={nt} out={of} term="NTFS" def="The most widely used Windows file system." ru="самая распространённая файловая система Windows" hl={['most widely used']} />
         <TC f={f} a={of} term="Shut down properly" def="Cutting the power without telling Windows can damage open files." ru="выключай через меню" hl={['damage open files']} />
@@ -819,7 +822,7 @@ const registry: SceneDef = {
           const t = prog(f, iconA(i), 12);
           if (t >= 1) return null;
           const [x2, y2] = [CAB.x, DRW[d]];
-          return <Ic key={n} n={n} x={lerp(900, x2, t)} y={lerp(y, y2, t) - 40 * Math.sin(Math.PI * t)} s={80} sc={pop(f, wA[i]) * (1 - 0.6 * t)} op={1 - 0.5 * t} />;
+          return <Ic key={n} n={n} x={lerp(900, x2, t)} y={lerp(y, y2, t) - 40 * Math.sin(Math.PI * t)} s={130} sc={pop(f, wA[i]) * (1 - 0.6 * t)} op={1 - 0.5 * t} />;
         })}
         {/* hive -> key -> subkey -> value */}
         <Grp op={chain} sc={1 - 0.1 * (1 - chain)} ox={1100} oy={600}>
@@ -933,7 +936,7 @@ const registry: SceneDef = {
         <TC f={f} a={cb} out={hv} term="Registry" def="A hierarchical database of all information about hardware, applications, users and settings." ru="реестр: картотека всех настроек Windows" hl={['hierarchical database']} />
         <TC f={f} a={hv} out={hk} term="Hive → Key → Subkey" def="The top level is a hive, below it keys, then subkeys; values store the data." ru="ящик → папка → папка в папке → настройка" hl={['hive', 'values']} />
         <TC f={f} a={hk} out={ck} term="HKEY_LOCAL_MACHINE" def="System information, including the services that start with each boot." ru="данные системы и автозапуск" hl={['services that start with each boot']} />
-        <TC f={f} a={ck} term="Startup check" def="Malware can add registry keys to start at boot unseen. Every startup item must be known and safe." ru="каждая запись автозапуска должна быть знакома" hl={['start at boot unseen', 'known and safe']} />
+        <TC f={f} a={ck} term="Startup check" def="Malware hides in startup keys. Every item must be known and safe." ru="каждая запись автозапуска должна быть знакома" hl={['hides in startup keys', 'known and safe']} />
       </>
     );
   },
@@ -1141,14 +1144,14 @@ const keys: SceneDef = {
             </>
           );
         })()}
-        <Chip f={f} a={sm + 2} out={fx} x={700} y={600} en="Same rights" ru="те же права" g={pulse(f, ys, 1, 16)} />
+        <Chip f={f} a={sm + 2} out={fx} x={790} y={600} en="Same rights" ru="те же права" g={pulse(f, ys, 1, 16)} />
         {f >= fx + 2 && <Im src={K('max')} x={MAXK} y={850} h={270} sc={pop(f, fx + 2, 190, 12)} />}
         {/* term cards */}
-        <TC f={f} a={rg} out={sd} term="Administrator" def="Full rights to the whole computer. Use it only to manage the system, not for everyday work." ru="ключ от всех дверей" hl={['only to manage the system']} />
+        <TC f={f} a={rg} out={sd} term="Administrator" def="Full rights to the whole computer." ru="ключ от всех дверей" hl={['Full rights']} />
         <TC f={f} a={sd} out={gu} term="Standard user" def="Everyday work without administrative privileges; admin tasks ask for the administrator password." ru="работать можно, менять систему — нельзя" hl={['without administrative privileges', 'administrator password']} />
         <TC f={f} a={gu} out={ol} term="Guest" def="No password, very limited rights. Do not enable it." ru="пропуск гостя без пароля" hl={['No password', 'not enable']} />
         <TC f={f} a={ol} out={fx} term="Rights are inherited" def="A program run while logged on as Administrator gets administrative privileges — malware too." ru="программа получает права того, кто её запустил" hl={['gets administrative privileges']} />
-        <TC f={f} a={fx} term="Log on as a standard user" def="Malware with admin rights has full access to all files. Work as a standard user." ru="Ольга теперь Standard user" hl={['full access to all files']} />
+        <TC f={f} a={fx} term="Log on as a standard user" def="Admin rights give malware access to all files." ru="Ольга теперь Standard user" hl={['access to all files']} />
       </>
     );
   },
@@ -1294,8 +1297,8 @@ const least: SceneDef = {
           </div>
         )}
         <TC f={f} a={ru} out={gr} term="Principle of least privilege" def="Users get the minimum access required to do their work." ru="каждому — только нужные для работы права" hl={['minimum access']} />
-        <TC f={f} a={gr} out={ng} term="Groups" def="A group has a set of permissions; a user placed into it gets them." ru="права дают группе, а не каждому отдельно" hl={['a user placed into it gets them']} />
-        <TC f={f} a={ng} term="lusrmgr.msc" def="Manages local users and groups. Keep the Guest account disabled." ru="пользователи и группы; Guest — выключен" hl={['local users and groups', 'Guest']} />
+        <TC f={f} a={gr} out={ng} term="Groups" def="A group has permissions; a user placed into it gets them." ru="права дают группе, а не каждому отдельно" hl={['a user placed into it gets them']} />
+        <TC f={f} a={ng} term="lusrmgr.msc" def="Local users and groups. Keep Guest disabled." ru="пользователи и группы; Guest — выключен" hl={['Local users and groups', 'Guest']} />
       </>
     );
   },
