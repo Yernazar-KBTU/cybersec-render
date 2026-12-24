@@ -1564,9 +1564,11 @@ const packages: SceneDef = {
     const fs = pk + 26, fe = Math.max(fs + 50, al - 2);
     const rt = prog(f, fs, fe - fs);
     let rx = 0, ry = 0;
+    const cub = (t: number, a: number, b: number, c: number, d: number) => (1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t * t * c + t ** 3 * d;
+    const rsc = 0.35 + 0.65 * prog(f, fs, 14); // the robot grows as it comes out of the door
     if (f < fe) {
-      rx = (1 - rt) * (1 - rt) * WH.x + 2 * rt * (1 - rt) * 980 + rt * rt * PS.x;
-      ry = (1 - rt) * (1 - rt) * 760 + 2 * rt * (1 - rt) * 230 + rt * rt * 350;
+      rx = cub(rt, 636, 860, 1180, PS.x);
+      ry = cub(rt, 770, 640, 250, 350);
     } else {
       rx = PS.x;
       ry = 350 + osc(f, 1.2, 5) - 90 * prog(f, al + 44, 18);
@@ -1595,8 +1597,8 @@ const packages: SceneDef = {
         {/* the delivery robot with one parcel = the program and all its parts */}
         {robOp > 0 && (
           <Grp op={robOp}>
-            {parcelOn && <Pic src={L('parcel')} x={rx} y={ry + 112} h={96} />}
-            <Pic src={PO('l13_2')} x={rx} y={ry} h={150} rot={f < fe ? 8 * Math.sin(rt * Math.PI) : 0} />
+            {parcelOn && <Pic src={L('parcel')} x={rx} y={ry + 112 * rsc} h={96} sc={rsc} />}
+            <Pic src={PO('l13_2')} x={rx} y={ry} h={150} sc={rsc} rot={f < fe ? 8 * Math.sin(rt * Math.PI) : 0} />
           </Grp>
         )}
         {[0, 1, 2, 3].map((k) => {
