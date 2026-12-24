@@ -581,9 +581,9 @@ const guard: SceneDef = {
             <div style={{position: 'absolute', left: 420, top: 450, width: 450, height: 100, transform: `scale(${pop(f, enc)})`, background: '#fff', border: `4px solid ${NAVY}`, borderRadius: 14, boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Menlo, "DejaVu Sans Mono", monospace', fontSize: 34, fontWeight: 800, color: NAVY, whiteSpace: 'pre'}}>
               {CARDNUM.split('').map((ch, k) => (f >= enc + 14 + k * 0.7 ? <span key={k} style={{color: COL.purple}}>{SCRAM[k]}</span> : <span key={k}>{ch}</span>))}
             </div>
-            <Ic n="lock" x={970} y={500 - 60 * (1 - lockT)} s={140} op={clamp01((f - enc - 4) / 4)} />
-            <Burst f={f} at={enc + 14} x={970} y={500} r={85} color={COL.purple} />
-            <Chip f={f} a={enc + 16} x={1250} y={500} w={300} en="Encryption" ru="шифрование" />
+            <Pc src={L('padlock_brass')} x={1010} y={612 - 90 * (1 - lockT)} h={210} bottom op={clamp01((f - enc - 4) / 4)} />
+            <Burst f={f} at={enc + 14} x={1010} y={500} r={100} color={COL.purple} />
+            <Chip f={f} a={enc + 16} x={1310} y={500} w={300} en="Encryption" ru="шифрование" />
           </Grp>
         )}
         {/* part 2b: the cloakroom */}
@@ -1213,8 +1213,8 @@ const leaks: SceneDef = {
         <No f={f} a={stp + 16} x={820} y={370} s={72} />
         <Chip f={f} a={ve + 6} out={dl} x={1125} y={470} w={340} en="Data loss vector" ru="путь утечки" g={pulse(f, ve + 20, 2, 12)} gc={COL.red} />
         <Chip f={f} a={dl + 12} x={1000} y={470} w={300} en="DLP" ru="защита от утечек" dot={COL.green} />
-        <TC f={f} a={ve} out={dl - 6} term="Data loss vector" def="A path by which data is lost or leaked: email, devices, cloud, USB, paper, weak passwords." hl={['lost or leaked']} ru="путь утечки данных" />
-        <TC f={f} a={dl} term="DLP (Data Loss Prevention)" def="Ensures sensitive data is not lost, misused or seen by unauthorized users." hl={['sensitive data', 'unauthorized users']} ru="бережёт личные, деловые и секретные данные" />
+        <TC f={f} a={ve} out={dl + 24} term="Data loss vector" def="A path by which data is lost or leaked." hl={['lost or leaked']} ru="путь утечки данных" />
+        <TC f={f} a={dl + 30} term="DLP (Data Loss Prevention)" def="Ensures sensitive data is not lost, misused or seen by unauthorized users." hl={['sensitive data', 'unauthorized users']} ru="бережёт личные, деловые и секретные данные" />
       </>
     );
   },
@@ -1336,9 +1336,9 @@ const cube: SceneDef = {
         <Chip f={f} a={f1 + 4} out={f2} x={1280} y={420} w={380} en="Goals" ru="цели: C, I, A" />
         <Chip f={f} a={f2 + 4} out={f3} x={1280} y={420} w={380} en="Data states" ru="состояния данных" />
         <Chip f={f} a={f3 + 4} out={te} x={1280} y={420} w={380} en="Safeguards" ru="чем защищаем" />
-        <Chip f={f} a={te} out={ask} x={1280} y={520} w={360} en="Technology" ru="техника" g={rowG[0] * 0.5} />
-        <Chip f={f} a={ru} out={ask} x={1280} y={600} w={360} en="Policies and practices" ru="правила" g={rowG[1] * 0.5} />
-        <Chip f={f} a={pp} out={ask} x={1280} y={680} w={360} en="People: awareness" ru="люди и обучение" g={rowG[2] * 0.5} />
+        <Chip f={f} a={te} out={tr} x={1280} y={520} w={360} en="Technology" ru="техника" g={rowG[0] * 0.5} />
+        <Chip f={f} a={ru} out={tr} x={1280} y={600} w={360} en="Policies and practices" ru="правила" g={rowG[1] * 0.5} />
+        <Chip f={f} a={pp} out={tr} x={1280} y={680} w={360} en="People: awareness" ru="люди и обучение" g={rowG[2] * 0.5} />
         {/* part 2: people are tricked first */}
         {f >= tr + 4 && <Pc src={K('olga')} x={860} y={850 + (1 - soft(f, tr + 4, 120)) * 70} h={300} bottom op={clamp01((f - tr - 4) / 6)} rot={f >= sap + 10 && f < sap + 30 ? 3 * Math.sin(((f - sap - 10) / 20) * 2 * Math.PI) : 0} />}
         {f >= tr + 10 && hookFall < 1 && (
@@ -1593,7 +1593,7 @@ const docs: SceneDef = {
         <TC f={f} a={sd} out={gd - 6} term="Standard" def="Required technologies and criteria that the organization must follow." hl={['Required', 'must follow']} ru="стандарт: точное обязательное требование" />
         <TC f={f} a={gd} out={pr - 6} term="Guideline" def="Suggestions for doing things better; not usually mandatory (NIST, NSA guides)." hl={['Suggestions', 'not usually mandatory']} ru="рекомендация: совет, не приказ" />
         <TC f={f} a={pr} out={pw - 6} term="Procedure" def="Longer and more detailed: step-by-step instructions with graphics." hl={['step-by-step instructions']} ru="процедура: подробные шаги с картинками" />
-        <TC f={f} a={pw} out={aup - 6} term="Standard: example" def="Passwords: at least 8 characters, changed every 30 days." hl={['8 characters', '30 days']} ru="пример стандарта: пароль не короче 8 символов" />
+        <TC f={f} a={pw} out={aup - 2} term="Standard: example" def="Passwords: at least 8 characters, changed every 30 days." hl={['8 characters', '30 days']} ru="пример стандарта: пароль не короче 8 символов" />
         <TC f={f} a={aup} term="Acceptable use policy (AUP)" def="Defines what users are allowed and not allowed to do on the network." hl={['allowed and not allowed']} ru="что в сети можно, а что нельзя" />
       </>
     );
@@ -1804,7 +1804,7 @@ const assets: SceneDef = {
             <Ok f={f} a={chk + 22} x={1180} y={520} s={60} />
           </Grp>
         )}
-        <TC f={f} a={as} out={life - 6} term="Assets" def="All devices and information owned or managed by the organization; data is the greatest asset." hl={['owned or managed', 'data is the greatest asset']} ru="всё ценное компании; у каждого — хозяин и гриф ценности" />
+        <TC f={f} a={as} out={life - 6} term="Assets" def="All devices and information owned or managed by the organization." hl={['owned or managed']} ru="всё ценное в компании; у каждого — хозяин и уровень важности" />
         <TC f={f} a={life} out={cfg - 6} term="Asset life cycle" def="Procurement → Deployment → Utilization → Maintenance → Disposal." ru="купили, выдали, работает, чинят, списали" />
         <TC f={f} a={cfg} term="Configuration management" def="Identifying, controlling and auditing changes to a system's documented baseline." hl={['controlling and auditing changes', 'baseline']} ru="все настройки записаны, каждое изменение под контролем" />
       </>
@@ -2112,12 +2112,12 @@ const five: SceneDef = {
           const p = arcPt(t, hookX, 450, dest[0], dest[1], 80);
           return <Pc key={k} src={PO('l12_3')} x={p[0]} y={p[1]} h={58} rot={lerp(0, k ? 30 : -30, t) + (t <= 0 ? osc(f, 1.2, 5, k) : 0)} filter={glowF(COL.green, t >= 1 ? 0.6 : 0)} />;
         })}
-        {[-320, -120, 120, 320].map((dx, k) => <Ic key={k} n="user" x={X(S2) + dx} y={748} s={150} op={1} />)}
+        {[-320, -120, 120, 320].map((dx, k) => <Ic key={k} n="user" x={X(S2) + dx} y={736} s={200} op={1} />)}
         <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
-          {[1, 2].map((k) => (kT(k - 1) >= 1 ? <circle key={k} cx={X(S2) + (k === 1 ? -120 : 120)} cy={748} r={84} fill="none" stroke={COL.green} strokeWidth={5} opacity={0.8} /> : null))}
+          {[1, 2].map((k) => (kT(k - 1) >= 1 ? <circle key={k} cx={X(S2) + (k === 1 ? -120 : 120)} cy={736} r={98} fill="none" stroke={COL.green} strokeWidth={5} opacity={0.8} /> : null))}
         </svg>
-        <No f={f} a={lm + 50} x={X(S2) - 320} y={622} s={54} />
-        <No f={f} a={lm + 56} x={X(S2) + 320} y={622} s={54} />
+        <No f={f} a={lm + 50} x={X(S2) - 320} y={604} s={56} />
+        <No f={f} a={lm + 56} x={X(S2) + 320} y={604} s={56} />
         {/* spot 3: diversity */}
         <Pc src={L('padlock_brass')} x={X(S3 - 240)} y={800 - 20 * Math.sin(Math.PI * brass) * (brass < 1 ? 1 : 0)} h={220} bottom filter={glowF(COL.green, brass >= 1 ? 0.6 : 0)} />
         <Pc src={L('padlock_steel')} x={X(S3 + 40) + shake(f, dv + 30, 16, 6)} y={800} h={220} bottom filter={glowF(COL.red, f >= dv + 30 ? 0.55 : 0)} />
@@ -2164,11 +2164,11 @@ const five: SceneDef = {
             <div style={{position: 'absolute', left: FR.x0 - 2, top: FR.y0 - 2, width: FR.x1 - FR.x0 + 4, height: FR.y1 - FR.y0 + 4, border: `5px solid ${NAVY}`, borderRadius: 26, boxSizing: 'border-box', boxShadow: '0 8px 0 rgba(33,41,63,0.10)'}} />
           </div>
         )}
-        <TC f={f} a={sh} out={ly - 6} term="Five ways to build the layers" def="Layering · Limiting · Diversity · Obscurity · Simplicity." ru="пять способов строить слои защиты" />
-        <TC f={f} a={ly} out={lm - 6} term="Layering" def="Multiple defenses work together; each layer harder to pass." hl={['Multiple defenses']} ru="несколько слоёв подряд" />
-        <TC f={f} a={lm} out={dv - 6} term="Limiting" def="Each user gets only the access needed for the job (least privilege)." hl={['only the access needed']} ru="доступ только тем, кому нужно" />
-        <TC f={f} a={dv} out={ob - 6} term="Diversity" def="The layers must be different: other vendors, other methods." hl={['different']} ru="разные замки: один трюк не откроет всё" />
-        <TC f={f} a={ob} out={sm - 6} term="Obscurity" def="Do not reveal the OS, the equipment or details in error messages." hl={['not reveal']} ru="не показывай, какая у тебя система" />
+        <TC f={f} a={sh} out={ly - 2} term="Five ways to build the layers" def="Layering · Limiting · Diversity · Obscurity · Simplicity." ru="пять способов строить слои защиты" />
+        <TC f={f} a={ly} out={lm - 2} term="Layering" def="Multiple defenses work together." hl={['Multiple defenses']} ru="несколько слоёв подряд" />
+        <TC f={f} a={lm} out={dv - 2} term="Limiting" def="Each user gets only the access needed for the job (least privilege)." hl={['only the access needed']} ru="доступ только тем, кому нужно" />
+        <TC f={f} a={dv} out={ob - 2} term="Diversity" def="Layers must differ: other vendors, other methods." hl={['differ']} ru="разные замки" />
+        <TC f={f} a={ob} out={sm - 2} term="Obscurity" def="Do not reveal the OS or equipment." hl={['not reveal']} ru="не показывай, что внутри" />
         <TC f={f} a={sm} term="Simplicity" def="Simple inside, complex outside: complicated rules get bypassed." hl={['Simple inside', 'complicated rules get bypassed']} ru="просто изнутри, сложно снаружи" />
       </>
     );
