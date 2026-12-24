@@ -765,26 +765,28 @@ const order: SceneDef = {
 };
 
 /* =================================================================== 4 DOORS: interface and direction */
-const DLY = [560, 610]; // upper lane = into the router, lower lane = out of it
+const DLY = [548, 622]; // upper lane = into the router, lower lane = out of it
+const DRH = 270; // router height
+const DCL = 640, DOF = 1272; // cable ends at the cloud and at the office
 const doors: SceneDef = {
   id: 'doors',
   tint: ['#EAF6F2', '#CDEBE0'],
   Stage: ({f}) => {
     const pt = C('b16.ports'), nets = C('b16.nets'), hang = C('b17.hang'), inn = C('b17.in'), out = C('b17.out'), one = C('b18.one');
-    const rtW = wOf(L('router'), 200);
-    const rL = 960 - rtW / 2 + 8, rR = 960 + rtW / 2 - 8;
+    const rtW = wOf(L('router'), DRH);
+    const rL = 960 - rtW / 2 + 10, rR = 960 + rtW / 2 - 10;
     const cab = prog(f, pt + 6, 12);
     // clipboard 10: inbound lane, then outbound lane
-    const c10 = f < hang ? null : mv(f, [[hang, 720, 430], [hang, 720, 510, 12], [out, 720, 668, 16, 90]]);
-    const c10y = f >= hang && f < hang + 12 ? 510 + drop(f, hang, 80, 12) : c10 ? c10[1] : 0;
+    const c10 = f < hang ? null : mv(f, [[hang, 720, 420], [hang, 720, 494, 12], [out, 720, 676, 16, 90]]);
+    const c10y = f >= hang && f < hang + 12 ? 494 + drop(f, hang, 80, 12) : c10 ? c10[1] : 0;
     const onIn = f >= hang + 12 && f < out;
     const onOut = f >= out + 16;
     // clipboard 11 bounces off, clipboard 12 goes to another interface
-    const c11 = f >= one && f < one + 40 ? mv(f, [[one, 470, 760], [one, 676, 668, 14, 50], [one + 16, 560, 720, 14, 30]]) : null;
-    const c12 = f >= one + 34 ? mv(f, [[one + 34, 1196, 430], [one + 34, 1196, 510, 12]]) : null;
+    const c11 = f >= one && f < one + 40 ? mv(f, [[one, 470, 770], [one, 660, 680, 14, 50], [one + 16, 560, 740, 14, 30]]) : null;
+    const c12 = f >= one + 34 ? mv(f, [[one + 34, 1188, 420], [one + 34, 1188, 494, 12]]) : null;
     const lanes: [number, number, number, number, boolean][] = [
       // x0, x1, y, emission offset, paused at the clipboard?
-      [600, rL, DLY[0], 0, false], [rL, 600, DLY[1], 5, false], [1316, rR, DLY[0], 9, false], [rR, 1316, DLY[1], 3, false],
+      [DCL, rL, DLY[0], 0, false], [rL, DCL, DLY[1], 5, false], [DOF, rR, DLY[0], 9, false], [rR, DOF, DLY[1], 3, false],
     ];
     const pk: React.ReactNode[] = [];
     lanes.forEach(([x0, x1, y, off], li) => {
@@ -797,7 +799,7 @@ const doors: SceneDef = {
         if (paused && tt > tc) t = tt < tc + 6 ? tc : tt - 6;
         if (t > d) continue;
         const x = lerp(x0, x1, t / d);
-        pk.push(<Pk key={li * 1000 + i} x={x} y={y} s={0.6} op={Math.min(1, t / 4, (d - t) / 4)} c={paused && tt > tc && tt < tc + 6 ? COL.yellow : COL.blue} />);
+        pk.push(<Pk key={li * 1000 + i} x={x} y={y} s={0.8} op={Math.min(1, t / 4, (d - t) / 4)} c={paused && tt > tc && tt < tc + 6 ? COL.yellow : COL.blue} />);
       }
     });
     const flash10 = (() => {
@@ -817,14 +819,14 @@ const doors: SceneDef = {
       <>
         {/* cables: two lanes each */}
         <Svg op={cab > 0 ? 1 : 0}>
-          {[[rL, 600], [rR, 1316]].map(([xa, xb], s) => (
+          {[[rL, DCL], [rR, DOF]].map(([xa, xb], s) => (
             <g key={s}>
               {DLY.map((y, k) => {
                 const xe = lerp(xa, xb, cab);
                 return (
                   <g key={k}>
-                    <line x1={xa} y1={y} x2={xe} y2={y} stroke={NAVY} strokeWidth={14} strokeLinecap="round" />
-                    <line x1={xa} y1={y} x2={xe} y2={y} stroke={k === 0 ? '#7FB7FF' : '#9FE0C8'} strokeWidth={7} strokeLinecap="round" />
+                    <line x1={xa} y1={y} x2={xe} y2={y} stroke={NAVY} strokeWidth={18} strokeLinecap="round" />
+                    <line x1={xa} y1={y} x2={xe} y2={y} stroke={k === 0 ? '#7FB7FF' : '#9FE0C8'} strokeWidth={10} strokeLinecap="round" />
                   </g>
                 );
               })}
@@ -837,19 +839,19 @@ const doors: SceneDef = {
           ))}
           {tips > 0.02 && [rL, rR].flatMap((x) => DLY.map((y) => <circle key={x + '_' + y} cx={x} cy={y} r={10 + 6 * tips} fill={COL.yellow} stroke={NAVY} strokeWidth={3} opacity={0.4 + 0.6 * tips} />))}
         </Svg>
-        <Pic src={L('internet_cloud')} x={500} y={560 + osc(f, 3, 3)} h={150} sc={pop(f, pt + 4)} />
-        <Pic src={L('office_pcs')} x={1420} y={560} h={130} sc={pop(f, pt + 8)} />
-        <Pic src={L('router')} x={960} y={560 + drop(f, pt, 70, 12)} h={200} op={fadeIn(f, pt, 5)} style={{filter: glowF(COL.yellow, tips)}} />
+        <Pic src={L('internet_cloud')} x={520} y={585 + osc(f, 3, 3)} h={190} sc={pop(f, pt + 4)} />
+        <Pic src={L('office_pcs')} x={1400} y={585} h={170} sc={pop(f, pt + 8)} />
+        <Pic src={L('router')} x={960} y={585 + drop(f, pt, 70, 12)} h={DRH} op={fadeIn(f, pt, 5)} style={{filter: glowF(COL.yellow, tips)}} />
         {pk}
-        {c10 && <Clip x={c10[0]} y={c10y} n="10" g={Math.max(flash10, onIn || onOut ? 0 : 0)} op={fadeIn(f, hang, 4)} rot={shake(f, one + 14, 14, 6)} />}
-        {c11 && <Clip x={c11[0]} y={c11[1]} n="11" tint="#FFD9D9" op={outF(f, one + 30, 8)} rot={f > one + 14 ? -18 : 0} />}
+        {c10 && <Clip x={c10[0]} y={c10y} n="10" sc={1.25} g={Math.max(flash10, onIn || onOut ? 0 : 0)} op={fadeIn(f, hang, 4)} rot={shake(f, one + 14, 14, 6)} />}
+        {c11 && <Clip x={c11[0]} y={c11[1]} n="11" sc={1.25} tint="#FFD9D9" op={outF(f, one + 30, 8)} rot={f > one + 14 ? -18 : 0} />}
         {c11 && f >= one + 16 && <Mk x={c11[0]} y={c11[1]} ok={false} sc={pop(f, one + 16)} op={outF(f, one + 30, 8)} />}
-        {c12 && <Clip x={c12[0]} y={c12[1]} n="12" tint="#D8F3DF" op={fadeIn(f, one + 34, 4)} />}
-        {f >= one + 48 && <Mk x={1224} y={476} ok d={34} sc={pop(f, one + 48)} />}
-        <Chip f={f} a={pt + 14} x={960} y={404} en="Interface" ru="разъём" />
-        <Chip f={f} a={inn} x={720} y={404} en="Inbound" ru="на вход" g={onIn ? 0.6 : 0} />
-        <Chip f={f} a={out + 6} x={720} y={760} en="Outbound" ru="на выход" g={onOut ? 0.6 : 0} />
-        <Chip f={f} a={inn + 8} x={1160} y={790} en="ip access-group 10 in" mono size={26} flipAt={out + 8} en2="ip access-group 10 out" />
+        {c12 && <Clip x={c12[0]} y={c12[1]} n="12" sc={1.25} tint="#D8F3DF" op={fadeIn(f, one + 34, 4)} />}
+        {f >= one + 48 && <Mk x={1244} y={444} ok d={36} sc={pop(f, one + 48)} />}
+        <Chip f={f} a={pt + 14} x={960} y={376} en="Interface" ru="разъём" />
+        <Chip f={f} a={inn} x={720} y={380} en="Inbound" ru="на вход" g={onIn ? 0.6 : 0} />
+        <Chip f={f} a={out + 6} x={720} y={792} en="Outbound" ru="на выход" g={onOut ? 0.6 : 0} />
+        <Chip f={f} a={inn + 8} x={1180} y={792} en="ip access-group 10 in" mono size={26} flipAt={out + 8} en2="ip access-group 10 out" />
         <TC f={f} a={pt} out={hang - 4} term="Interface" def="A router connection to one network; ACLs are applied on interfaces." hl={['on interfaces']} ru="разъём роутера, к которому подключена сеть" />
         <TC f={f} a={hang} out={one - 4} term="Inbound vs Outbound" def="Inbound: packets entering the interface, before routing. Outbound: packets leaving it, after routing." hl={['before routing', 'after routing']} ru="на вход — до выбора пути; на выход — после" />
         <TC f={f} a={one} term="One ACL per interface" def="Only one ACL per interface, per protocol, per direction." hl={['one ACL per interface, per protocol, per direction']} ru="один разъём и одно направление — один список" />
@@ -861,7 +863,7 @@ const doors: SceneDef = {
     return B({
       pose: ps(f, [[0, 'explain'], [pt + 14, 'point'], [hang, 'point'], [out, 'explain'], [one, 'think'], [one + 40, 'cheer']]),
       emo: em(f, [[0, 'neutral'], [one, 'think'], [one + 40, 'happy']]),
-      gaze: gz(f, [[0, [960, 560]], [pt + 14, [860, 585]], [hang, [720, 510]], [out, [720, 660]], [one, [700, 640]], [one + 34, [1196, 510]]]),
+      gaze: gz(f, [[0, [960, 585]], [pt + 14, [860, 585]], [hang, [720, 494]], [out, [720, 676]], [one, [700, 680]], [one + 34, [1188, 494]]]),
     });
   },
   stu: (f) => {
@@ -869,7 +871,7 @@ const doors: SceneDef = {
     return S({
       pose: ps(f, [[0, 'idle'], [inn, 'think'], [one + 14, 'shrug'], [one + 48, 'thumb']]),
       emo: em(f, [[0, 'neutral'], [inn, 'think'], [one + 14, 'surprised'], [one + 48, 'happy']]),
-      gaze: gz(f, [[0, [960, 560]], [inn, [720, 520]], [one, [700, 640]], [one + 34, [1196, 510]]]),
+      gaze: gz(f, [[0, [960, 585]], [inn, [720, 494]], [one, [700, 680]], [one + 34, [1188, 494]]]),
       jump: hop(f, one + 16, 12, 16),
     });
   },
@@ -2132,11 +2134,11 @@ const defaults: SceneDef = {
           const lit = f >= sk[i];
           const cur = lit && (i === 4 || f < sk[i + 1]);
           return (
-            <div key={i} style={{position: 'absolute', left: x - 100, top: 475, width: 200, height: 170, transform: `scaleX(${Math.max(0.02, t)})`, background: lit ? '#FFF1B8' : '#fff', border: `4px solid ${NAVY}`, borderRadius: 18, boxSizing: 'border-box', boxShadow: cur ? `0 0 0 7px ${COL.yellow}, 0 6px 0 rgba(33,41,63,0.10)` : '0 6px 0 rgba(33,41,63,0.10)', fontFamily: FONT, textAlign: 'center'}}>
-              <svg width={192} height={70} style={{position: 'absolute', left: 0, top: 4}}><g transform="translate(96 36)">{stepIcon(i)}</g></svg>
-              <div style={{position: 'absolute', left: 0, top: 74, width: 192}}>
-                {STEPS[i].en.map((tx, k) => <div key={k} style={{fontSize: 26, fontWeight: 800, color: NAVY, lineHeight: 1.08, whiteSpace: 'nowrap'}}>{tx}</div>)}
-                <div style={{fontSize: 20, fontWeight: 600, color: GR, lineHeight: 1.25}}>{STEPS[i].ru}</div>
+            <div key={i} style={{position: 'absolute', left: x - 100, top: 425, width: 200, height: 270, transform: `scaleX(${Math.max(0.02, t)})`, background: lit ? '#FFF1B8' : '#fff', border: `4px solid ${NAVY}`, borderRadius: 18, boxSizing: 'border-box', boxShadow: cur ? `0 0 0 7px ${COL.yellow}, 0 6px 0 rgba(33,41,63,0.10)` : '0 6px 0 rgba(33,41,63,0.10)', fontFamily: FONT, textAlign: 'center'}}>
+              <svg width={192} height={120} style={{position: 'absolute', left: 0, top: 6}}><g transform="translate(96 62) scale(1.55)">{stepIcon(i)}</g></svg>
+              <div style={{position: 'absolute', left: 0, top: 134, width: 192}}>
+                {STEPS[i].en.map((tx, k) => <div key={k} style={{fontSize: 28, fontWeight: 800, color: NAVY, lineHeight: 1.1, whiteSpace: 'nowrap'}}>{tx}</div>)}
+                <div style={{fontSize: 21, fontWeight: 600, color: GR, lineHeight: 1.25, marginTop: 2}}>{STEPS[i].ru}</div>
               </div>
               <div style={{position: 'absolute', left: -14, top: -14, width: 40, height: 40, borderRadius: 20, background: COL.yellow, border: `4px solid ${NAVY}`, boxSizing: 'border-box', fontSize: 21, fontWeight: 900, color: NAVY, lineHeight: '32px'}}>{i + 1}</div>
               {lit && !cur && <Mk x={176} y={22} ok d={28} sc={pop(f, i === 4 ? 1e9 : sk[i + 1])} />}
@@ -2149,9 +2151,9 @@ const defaults: SceneDef = {
           </Svg>
         )}
         {f >= steps && (() => {
-          let x = STEPX[0], y = 420;
-          sk.forEach((a, i) => { if (i > 0 && f >= a) { const t = prog(f, a, 10); x = lerp(STEPX[i - 1], STEPX[i], t); y = 420 - 40 * Math.sin(Math.PI * t); } });
-          return <Pic src={L('router')} x={x} y={y} h={60} sc={pop(f, steps)} />;
+          let x = STEPX[0], y = 366;
+          sk.forEach((a, i) => { if (i > 0 && f >= a) { const t = prog(f, a, 10); x = lerp(STEPX[i - 1], STEPX[i], t); y = 366 - 40 * Math.sin(Math.PI * t); } });
+          return <Pic src={L('router')} x={x} y={y} h={76} sc={pop(f, steps)} />;
         })()}
         <TC f={f} a={none} out={self - 4} term="Default rules" def="Same zone: pass. Zone to zone without a policy: drop. Zone ↔ interface with no zone: drop." hl={['pass', 'drop']} ru="без правил: внутри зоны можно, между зонами — нельзя" />
         <TC f={f} a={self} out={yes - 4} term="Self zone" def="The router itself: traffic to or from it passes by default, unless a zone pair with a policy exists." hl={['router itself', 'passes by default']} ru="сам роутер: к нему и от него — можно" />
@@ -2164,7 +2166,7 @@ const defaults: SceneDef = {
     return B({
       pose: ps(f, [[0, 'explain'], [same, 'point'], [diff, 'point'], [noz, 'point'], [self, 'point'], [s11, 'idle'], [yes, 'cheer'], [sk[0], 'explain'], [sk[2], 'point'], [sk[4], 'explain']]),
       emo: em(f, [[0, 'neutral'], [yes, 'happy'], [sk[0], 'neutral']]),
-      gaze: gz(f, [[0, [1100, 560]], [same, [930, 560]], [diff, [1260, 440]], [noz, [1160, 700]], [self, [1160, 560]], [s11, STU_EYE()], [yes, [960, 560]], ...sk.map((a, i) => [a, [STEPX[i], 520]] as [number, P2])]),
+      gaze: gz(f, [[0, [1100, 560]], [same, [930, 560]], [diff, [1260, 440]], [noz, [1160, 700]], [self, [1160, 560]], [s11, STU_EYE()], [yes, [960, 560]], ...sk.map((a, i) => [a, [STEPX[i], 540]] as [number, P2])]),
     });
   },
   stu: (f) => {
@@ -2244,12 +2246,12 @@ const recap: SceneDef = {
             </div>
           );
         })}
-        {f >= nx + 10 && <Pic src={L('padlock_closed')} x={700} y={560 + drop(f, nx + 10, 80, 12)} h={120} op={fadeIn(f, nx + 10, 4)} />}
-        {f >= cl && <Pic src={L('internet_cloud')} x={1150} y={380 + osc(f, 3, 3)} h={200} sc={pop(f, cl) * (1 + 0.08 * pulse(f, cl + 38, 1, 14))} />}
-        {f >= nx + 16 && <Pic src={K('shop')} x={1150} y={820 - 330 * shopUp} h={220 * (1 - 0.6 * shopUp)} bottom sc={pop(f, nx + 16)} op={1 - prog(f, cl + 32, 8)} />}
+        {f >= nx + 10 && <Pic src={L('padlock_closed')} x={700} y={600 + drop(f, nx + 10, 80, 12)} h={190} op={fadeIn(f, nx + 10, 4)} />}
+        {f >= cl && <Pic src={L('internet_cloud')} x={1150} y={400 + osc(f, 3, 3)} h={250} sc={pop(f, cl) * (1 + 0.08 * pulse(f, cl + 38, 1, 14))} />}
+        {f >= nx + 16 && <Pic src={K('shop')} x={1150} y={830 - 380 * shopUp} h={290 * (1 - 0.6 * shopUp)} bottom sc={pop(f, nx + 16)} op={1 - prog(f, cl + 32, 8)} />}
         {f >= cl + 36 && (
           <Svg op={outF(f, cl + 60, 12)}>
-            {[[-80, 0], [0, -30], [80, 0]].map(([dx, dy], i) => <circle key={i} cx={1150 + dx * (1 + prog(f, cl + 36, 20))} cy={420 + dy} r={22 * (1 - prog(f, cl + 36, 24))} fill="#fff" stroke={NAVY} strokeWidth={3} />)}
+            {[[-80, 0], [0, -30], [80, 0]].map(([dx, dy], i) => <circle key={i} cx={1150 + dx * (1 + prog(f, cl + 36, 20))} cy={440 + dy} r={26 * (1 - prog(f, cl + 36, 24))} fill="#fff" stroke={NAVY} strokeWidth={3} />)}
           </Svg>
         )}
       </>
