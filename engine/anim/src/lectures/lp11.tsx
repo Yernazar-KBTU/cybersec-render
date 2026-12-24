@@ -2014,15 +2014,15 @@ const recap: SceneDef = {
             </div>
           );
         })}
-        {f >= nx + 10 && (
+        {f >= nx + 16 && (
           <>
-            <Svg op={fadeIn(f, nx + 14, 8)}>
+            <Svg op={fadeIn(f, nx + 20, 8)}>
               {[0, 1, 2, 3].map((k) => {
                 const ang = (f / 4 + k * 90) * (Math.PI / 180) * 8;
                 return <path key={k} d={`M 860 520 L ${860 + Math.cos(ang) * 150 - Math.sin(ang) * 26} ${520 + Math.sin(ang) * 100 + Math.cos(ang) * 16} L ${860 + Math.cos(ang) * 150 + Math.sin(ang) * 26} ${520 + Math.sin(ang) * 100 - Math.cos(ang) * 16} Z`} fill="#FF6B6B" opacity={0.18} />;
               })}
             </Svg>
-            <Pic src={PO('l12_9')} x={860} y={560} h={160} sc={pop(f, nx + 10)} style={{filter: glowF(COL.red, 0.5 + 0.5 * Math.sin(f / 4) ** 2)}} />
+            <Pic src={PO('l12_9')} x={860} y={560} h={160} sc={pop(f, nx + 16)} style={{filter: glowF(COL.red, 0.5 + 0.5 * Math.sin(f / 4) ** 2)}} />
           </>
         )}
         {f >= lg && (
