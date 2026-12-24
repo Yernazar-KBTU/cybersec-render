@@ -440,7 +440,7 @@ const owner: SceneDef = {
   Stage: ({f}) => {
     const mom = C('b03.mom'), tch = C('b03.teach'), lst = C('b03.list'), own = C('b04.owner'), cus = C('b04.cust'), gs = C('s01.guess'), no = C('b05.no'), olg = C('b05.olga');
     const stIn = lst + 24, stX = Math.min(lst + 60, own - 30), stOut = own - 16;
-    const aOut = prog(f, gs, 12);
+    const aOut = prog(f, gs - 10, 8);
     // list path
     const momW = wOf(L('mom_list'), 330);
     const hand: P2 = [560 - momW / 2 + momW * 0.85, 619];
@@ -726,7 +726,7 @@ const staff: SceneDef = {
   tint: ['#F3F0FF', '#DDD6F7'],
   Stage: ({f}) => {
     const hi = C('b09.hire'), on = C('b09.on'), off = C('b09.off'), aha = C('s03.aha'), yes = C('b10.yes'), cl = C('b10.clean');
-    const s1 = vis(f, hi, on - 2, 10), s2 = vis(f, on, cl - 2, 10), s3 = fadeIn(f, cl, 8);
+    const s1 = vis(f, hi, on - 10, 6), s2 = vis(f, on, cl - 10, 6), s3 = fadeIn(f, cl, 8);
     const mag = f >= hi + 6 ? prog(f, hi + 6, 50, lin) : 0;
     const magX = 780 + Math.sin(mag * Math.PI * 4) * 90, magY = 545 + Math.cos(mag * Math.PI * 4) * 40;
     const dw = wOf(L1('badge_door'), DOOR_H), dl = 1120 - dw / 2, dt = 850 - DOOR_H;
@@ -843,7 +843,7 @@ const books: SceneDef = {
   tint: ['#FDF6E3', '#F2E3B8'],
   Stage: ({f}) => {
     const iso = C('b11.iso'), soa = C('b11.soa'), soc = C('b12.soc'), t1 = C('b12.t1'), t2 = C('b12.t2'), cm = C('b13.cmmc');
-    const pA = vis(f, iso, soc - 2, 10), pB = vis(f, soc, cm - 2, 10), pC = fadeIn(f, cm, 8);
+    const pA = vis(f, iso, soc - 10, 6), pB = vis(f, soc, cm - 10, 6), pC = fadeIn(f, cm, 8);
     const catY = dropY(f, iso + 8, 90, 12);
     const rows = [0, 1, 2, 3, 4].map((i) => ({k: soft(f, soa + 6 + i * 5, 140), tick: i < 3 ? pop(f, soa + 34 + i * 7) : 0, dash: i >= 3 ? prog(f, soa + 34 + i * 7, 8) : 0}));
     const flash = f >= t1 && f < t1 + 6 ? 1 - (f - t1) / 6 : 0;
@@ -1034,7 +1034,6 @@ const risk: SceneDef = {
           </div>
         )}
         {f >= no - 6 && f < rk && <PB src={L('money_bag')} x={1010} by={850} h={290} op={vis(f, no - 6, rk - 12, 8)} sc={pop(f, no - 6, 170, 12)} rot={osc(f, 1.4, 1.2)} />}
-        {f >= no + 6 && f < rk && <BigText f={f} at={no + 36} x={1010} y={500} text="3 / 6" size={72} color={COL.coral} out={rk - 14} />}
         {f >= fr && (
           <Svg op={fadeIn(f, fr, 5)}>
             <rect x={440} y={560 + frameY} width={240} height={290} rx={18} fill="none" stroke={NAVY} strokeWidth={20} />
@@ -1411,7 +1410,7 @@ const ale: SceneDef = {
   tint: ['#F1F8E9', '#D9EDC2'],
   Stage: ({f}) => {
     const cal = C('b21.cal'), aro = C('b21.aro'), mul = C('b22.mul'), al = C('b22.ale'), ask = C('s04.ask'), pump = C('b23.pump');
-    const aOut = prog(f, ask, 12);
+    const aOut = prog(f, ask - 8, 10);
     const dropT = prog(f, cal + 34, 14, (x) => x * x);
     const blue = f >= cal + 48;
     const split = mul + 22;
@@ -1467,7 +1466,7 @@ const ale: SceneDef = {
         {/* part B */}
         {f >= ask && (
           <>
-            <Scale deg={deg} sc={pop(f, ask, 160, 13)}
+            <Scale deg={deg} sc={pop(f, ask + 2, 160, 13)}
               left={
                 <>
                   <Svg>
@@ -1487,7 +1486,7 @@ const ale: SceneDef = {
                     <div style={{position: 'absolute', left: 0, top: pumpY, width: 1920, height: 1080, opacity: fadeIn(f, pump, 4)}}>
                       <PB src={L('water_pump')} x={rpx} by={rpy - 4} h={100} />
                     </div>
-                    {f >= pump + 10 && <div style={{position: 'absolute', left: rpx + 92, top: rpy - 4, width: 236, height: 42, background: '#FFE27A', border: `3px solid ${NAVY}`, borderRadius: 10, boxSizing: 'border-box', fontFamily: FONT, fontWeight: 800, fontSize: 26, color: NAVY, textAlign: 'center', lineHeight: '36px', transform: `scale(${pop(f, pump + 10)})`, whiteSpace: 'nowrap'}}>$5 000 / year</div>}
+                    {f >= pump + 10 && <div style={{position: 'absolute', left: rpx + 106, top: rpy - 4, width: 236, height: 42, background: '#FFE27A', border: `3px solid ${NAVY}`, borderRadius: 10, boxSizing: 'border-box', fontFamily: FONT, fontWeight: 800, fontSize: 26, color: NAVY, textAlign: 'center', lineHeight: '36px', transform: `scale(${pop(f, pump + 10)})`, whiteSpace: 'nowrap'}}>$5 000 / year</div>}
                   </>
                 ) : null
               }
@@ -1587,7 +1586,7 @@ const matrix: SceneDef = {
           );
         })}
         {f >= rep + 8 && f < qual + 40 && (
-          <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, opacity: outF(f, qual + 30, 10)}}>
+          <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, opacity: outF(f, qual + 2, 8)}}>
             <Ic n="coin" x={1320} y={560} s={190} sc={pop(f, rep + 8)} />
             <NoSign f={f} at={rep + 18} x={1320} y={560} size={210} />
           </div>
@@ -1632,7 +1631,7 @@ const respond: SceneDef = {
     const capRu = ['избежать', 'снизить', 'передать', 'принять'];
     const capAlt = ['', '', '= sharing', '= retention'];
     const bagT = prog(f, pay, 18);
-    const [bx, by] = bagT > 0 ? arcPt(bagT, 1196, 518, 1196, 698, 50) : [1196, 518];
+    const [bx, by] = bagT > 0 ? arcPt(bagT, 1186, 518, 1186, 698, 50) : [1186, 518];
     return (
       <>
         <Cam0 f={f} k={[[no, 1.03]]} ox={964} oy={535} d={60}>
@@ -1689,8 +1688,8 @@ const respond: SceneDef = {
             </div>
           )}
           {f >= ins + 10 && <PB src={L('money_bag')} x={bx} by={by + dropY(f, ins + 10, 60, 10) * (bagT > 0 ? 0 : 1)} h={80} op={fadeIn(f, ins + 10, 4)} />}
-          {f >= pay + 16 && <Svg>{Array.from({length: 5}).map((_, k) => <Coin key={k} x={1166 + k * 14} y={704 + ((k * 7) % 12)} r={10} />)}</Svg>}
-          <Burst f={f} at={pay + 16} x={1196} y={690} r={46} color={COL.yellow} />
+          {f >= pay + 16 && <Svg>{Array.from({length: 5}).map((_, k) => <Coin key={k} x={1158 + k * 14} y={704 + ((k * 7) % 12)} r={10} />)}</Svg>}
+          <Burst f={f} at={pay + 16} x={1186} y={690} r={46} color={COL.yellow} />
           {/* panel 4: small pump crossed, coin $500, calendar */}
           {f >= ch && (
             <>
@@ -1920,7 +1919,7 @@ const restore: SceneDef = {
   tint: ['#E0F7FA', '#B2EBF2'],
   Stage: ({f}) => {
     const br = C('b37.broke'), fx = C('b37.fix'), co = C('b37.corr'), av = C('b37.av'), wh = C('b38.wheel'), rc = C('b38.rec'), bu = C('b38.backup'), dg = C('b39.dog'), bk = C('b39.bark'), cp = C('b39.comp');
-    const aOut = prog(f, dg, 12);
+    const aOut = prog(f, dg - 10, 10);
     const gA = bikeGeo(720);
     const lockPos: P2 = [gA.front[0] + 6, gA.front[1] - 26];
     // thief grabs the front wheel at br+16, runs right and fades by x 1200
@@ -2130,7 +2129,7 @@ const pentest: SceneDef = {
   tint: ['#FFF3E0', '#FFE0B2'],
   Stage: ({f}) => {
     const on = C('b43.only'), pn = C('b43.pen'), pm = C('b43.perm'), kk = C('b43.kick'), gl = C('b43.goal'), fr = C('b43.far'), ask = C('s06.ask'), et = C('b44.ethic');
-    const aOut = prog(f, ask, 12);
+    const aOut = prog(f, ask - 10, 8);
     const GH = 290, GS = 290 / 295, gw = wOf(L('goal_net'), GH), gLeft = 1010 - gw / 2, gTop = 850 - GH;
     const tear: P2 = [gLeft + 137 * GS, gTop + 210 * GS];
     const kT = prog(f, kk + 6, 12, lin);
@@ -2265,7 +2264,7 @@ const phases: SceneDef = {
     let wx = STX[0] - 90;
     for (let i = 1; i < 4; i++) wx = lerp(wx, STX[i] - 90, prog(f, p[i], 20));
     const walking = [1, 2, 3].some((i) => f >= p[i] && f < p[i] + 20);
-    const flagY = (i: number) => lerp(592, 350, soft(f, p[i] + 2, 120));
+    const flagY = (i: number) => lerp(592, 290, soft(f, p[i] + 2, 120));
     const balls = [0, 1, 2].map((i) => rd + 8 + i * 12);
     const back = bl + 10;
     const whistle = bl + 25;
@@ -2315,12 +2314,19 @@ const phases: SceneDef = {
           )}
           {f >= p[2] && <TagM f={f} a={p[2] + 10} x={1256} y={712} t="Metasploit" />}
           {f >= p[3] && (
-            <>
-              <div style={{position: 'absolute', left: 1386, top: lerp(690, 630, prog(f, p[3] + 8, 16)), width: 68, height: 62, background: '#fff', border: `3px solid ${NAVY}`, borderRadius: 4, boxSizing: 'border-box'}} />
-              <Ic n="print" x={1420} y={712} s={130} sc={pop(f, p[3] + 4)} />
-            </>
+            <Svg>
+              <g transform={`translate(1420 ${712 + 24 * (1 - prog(f, p[3] + 4, 14))}) scale(${1.3 * pop(f, p[3] + 4)}) translate(-50 -50)`}>
+                <path d="M20 8 H62 L82 28 V92 H20 Z" fill="#fff" stroke={NAVY} strokeWidth={3.6} strokeLinejoin="round" />
+                <path d="M62 8 V28 H82" fill="#DDE3EE" stroke={NAVY} strokeWidth={3.6} strokeLinejoin="round" />
+                <rect x={30} y={36} width={38} height={5} rx={2.5} fill="#B8C4DA" />
+                <rect x={30} y={46} width={28} height={5} rx={2.5} fill="#B8C4DA" />
+                <rect x={30} y={72} width={9} height={14} fill={COL.blue} stroke={NAVY} strokeWidth={2} />
+                <rect x={43} y={64} width={9} height={22} fill={COL.coral} stroke={NAVY} strokeWidth={2} />
+                <rect x={56} y={56} width={9} height={30} fill={COL.green} stroke={NAVY} strokeWidth={2} />
+              </g>
+            </Svg>
           )}
-          {f >= p[0] + 6 && <PB src={L('striker')} x={wx} by={594 + (walking ? -Math.abs(Math.sin(f / 3)) * 6 : 0)} h={170} sc={pop(f, p[0] + 6)} />}
+          {f >= p[0] + 6 && <PB src={L('striker')} x={wx} by={594 + (walking ? -Math.abs(Math.sin(f / 3)) * 6 : 0)} h={160} sc={pop(f, p[0] + 6)} />}
           <Chip f={f} a={p[0] + 6} x={520} y={812} w={280} en="Planning" ru="правила" size={26} />
           <Chip f={f} a={p[1] + 6} x={820} y={812} w={280} en="Discovery" ru="разведка" size={26} />
           <Chip f={f} a={p[2] + 6} x={1120} y={812} w={280} en="Attack" ru="атака" size={26} />
@@ -2410,7 +2416,7 @@ const intel: SceneDef = {
   tint: ['#FBE9E7', '#FFCCBC'],
   Stage: ({f}) => {
     const fl = C('b47.flour'), lt = C('b47.lot'), st = C('b47.stop'), io = C('b48.ioc'), ip = C('b48.ip'), hs = C('b48.hash'), sv = C('b49.svc'), ai = C('b50.ais'), sd = C('b50.std');
-    const aOut = prog(f, io, 12), bOut = prog(f, ai, 12);
+    const aOut = prog(f, io - 8, 8), bOut = prog(f, ai - 10, 8);
     const cardFly = prog(f, lt + 18, 20);
     const [cx, cy] = cardFly > 0 ? arcPt(cardFly, 910, 300, BOOTH_X, 690, 60) : [910, 300];
     const slide = prog(f, st, 26);
@@ -2435,7 +2441,14 @@ const intel: SceneDef = {
     const std = prog(f, sd, 12);
     return (
       <>
-        <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transform: 'scale(1.2)', transformOrigin: '1100px 780px'}}>
+        <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transform: 'scale(1.2)', transformOrigin: '1100px 780px', opacity: 1 - bOut}}>
+        {/* our factory and its gate stay in place for parts A and B */}
+        {f >= fl + 4 && (
+          <>
+            <PB src={K('factory')} x={1370} by={850} h={230} sc={pop(f, fl + 4, 160, 13)} />
+            <Gate f={f} lamp={f < io ? lampA : lampB} bump={f >= bumpA && f < bumpA + 14 ? Math.sin((f - bumpA) * 1.5) * 4 : 0} op={fadeIn(f, fl + 4, 8)} />
+          </>
+        )}
         {/* ---------------- part A: rotten flour */}
         <Grp op={1 - aOut}>
           <Svg op={fadeIn(f, fl, 8)}><ellipse cx={650} cy={528} rx={270} ry={20} fill="#CFE8B8" stroke={NAVY} strokeWidth={4} /></Svg>
@@ -2452,8 +2465,6 @@ const intel: SceneDef = {
               <div style={{position: 'absolute', left: 760, top: 452, width: 110, height: 44, background: '#fff', border: `3px solid ${NAVY}`, borderRadius: 8, boxSizing: 'border-box', fontFamily: FONT, fontWeight: 900, fontSize: 26, color: NAVY, textAlign: 'center', lineHeight: '38px', transform: `rotate(${6 + osc(f, 1.5, 3)}deg) scale(${pop(f, fl + 12)})`, transformOrigin: '0% 0%'}}>LOT 77</div>
             </>
           )}
-          <PB src={K('factory')} x={1400} by={850} h={230} sc={f >= fl ? pop(f, fl + 4, 160, 13) : 0} />
-          {f >= fl + 4 && <Gate f={f} lamp={lampA} bump={f >= bumpA && f < bumpA + 14 ? Math.sin((f - bumpA) * 1.5) * 4 : 0} op={fadeIn(f, fl + 4, 8)} />}
           {f >= st && (
             <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transform: `translate(${shake(f, bumpA, 12, 6)}px, 0)`}}>
               <PB src={L('flour_sack')} x={sackX} by={850} h={110} rot={tipR} op={fadeIn(f, st, 6)} />
@@ -2480,8 +2491,6 @@ const intel: SceneDef = {
             <>
               <Svg><ellipse cx={560} cy={528} rx={250} ry={20} fill="#CFE8B8" stroke={NAVY} strokeWidth={4} opacity={fadeIn(f, io, 8)} /></Svg>
               <PB src={PO('l15_1')} x={520} by={520} h={190} sc={pop(f, io, 160, 13)} />
-              <PB src={K('factory')} x={1400} by={850} h={230} />
-              <Gate f={f} lamp={lampB} />
               {shrink < 1 && (
                 <div style={{position: 'absolute', left: 630, top: 346, width: 380, height: 200, background: '#fff', border: `5px solid ${NAVY}`, borderRadius: 18, boxSizing: 'border-box', fontFamily: FONT, transform: `translate(${(1260 - 820) * shrink}px, ${(360 - 420) * shrink}px) scale(${pop(f, io + 4) * (1 - 0.8 * shrink)})`, opacity: 1 - shrink * shrink, boxShadow: '0 8px 0 rgba(33,41,63,0.10)'}}>
                   <div style={{background: COL.purple, borderBottom: `4px solid ${NAVY}`, textAlign: 'center', padding: '4px 0 5px'}}>
@@ -2603,7 +2612,7 @@ const drp: SceneDef = {
   tint: ['#FDEDEC', '#F5C6C0'],
   Stage: ({f}) => {
     const fi = C('b51.fire'), dr = C('b51.drp'), stp = C('b51.steps'), bc = C('b52.bcp'), sp = C('b52.spare'), rp = C('b52.repair'), bi = C('b53.bia'), cr = C('b53.crit');
-    const aOut = prog(f, bc, 12);
+    const aOut = prog(f, bc - 10, 8);
     const rowAt = [0, 1, 2, 3].map((i) => stp + i * 14);
     const flame = f < rowAt[2] ? 1 : 1 - prog(f, rowAt[2], 16);
     const smokeOp = f < rowAt[2] ? 1 : 1 - prog(f, rowAt[2] + 8, 20);
@@ -2795,7 +2804,7 @@ const rto: SceneDef = {
         <Chip f={f} a={rt + 44} x={1200} y={440} en="RTO · time: 4 hours" ru="время: 4 часа" dot={COL.green} size={26} />
         <Chip f={f} a={rp + 14} x={835} y={815} en="RPO · data: 1 hour" ru="данные: час" dot={COL.purple} size={26} />
         {f >= gs + 6 && (
-          <div style={{position: 'absolute', left: 1260, top: 762, transform: `translate(-50%,-50%) scale(${pop(f, gs + 6)})`, background: '#fff', border: `3px solid ${NAVY}`, borderRadius: 14, padding: '6px 18px 8px', fontFamily: FONT, whiteSpace: 'nowrap', boxShadow: '0 5px 0 rgba(33,41,63,0.10)'}}>
+          <div style={{position: 'absolute', left: 1274, top: 762, transform: `translate(-50%,-50%) scale(${pop(f, gs + 6)})`, background: '#fff', border: `3px solid ${NAVY}`, borderRadius: 14, padding: '6px 18px 8px', fontFamily: FONT, whiteSpace: 'nowrap', boxShadow: '0 5px 0 rgba(33,41,63,0.10)'}}>
             <div style={{fontSize: 26, color: NAVY, lineHeight: 1.12}}><b style={{fontWeight: 900}}>MTTR</b><span style={{fontWeight: 600}}> — average time to repair</span></div>
             <div style={{fontSize: 20, fontWeight: 600, color: GR, lineHeight: 1.15, marginBottom: 4}}>среднее время ремонта</div>
             <div style={{fontSize: 26, color: NAVY, lineHeight: 1.12}}><b style={{fontWeight: 900}}>MTBF</b><span style={{fontWeight: 600}}> — average time between failures</span></div>
