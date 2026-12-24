@@ -575,7 +575,7 @@ const symmetric: SceneDef = {
             {f >= ae && <AesShield x={950} y={440 - 60 * (1 - prog(f, ae, 10)) + hop(f, ae + 10, 10, 12)} sc={pop(f, ae)} shine={prog(f, ae + 16, 14)} />}
           </div>
         )}
-        {f >= ae && f < pre + 10 && <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, opacity: outF(f, pre, 8)}}><Notes f={f} a={ae + 4} x={1320} y={440} w={440} items={[['AES', 'главный шифр · ключ 128–256 бит'], ['DES, 3DES', 'старые — не использовать'], ['Block / Stream cipher', 'шифр блоками / по одному биту']]} /></div>}
+        {f >= ae && f < pre + 10 && <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, opacity: outF(f, pre, 8)}}><Notes f={f} a={ae} x={1320} y={440} w={440} items={[['AES', 'главный шифр · ключ 128–256 бит'], ['DES, 3DES', 'старые — не использовать'], ['Block / Stream cipher', 'шифр блоками / по одному биту']]} /></div>}
         {/* part 3: the key must travel */}
         <Clip y={846}>
           {f >= ask + 10 && <Pic src={K('hacker')} x={C2.hx} y={836 + 220 * (1 - hk) + jump} h={210} bottom />}
@@ -1560,9 +1560,9 @@ const seal: SceneDef = {
         {f >= cm + 40 && f < ma && <BigText f={f} at={cm + 40} x={960} y={300} text="=" size={64} color={COL.green} />}
         {f >= ma && f < tagsOut + 8 && <div style={{opacity: outF(f, tagsOut, 8)}}><Check f={f} at={ma} x={960} y={300} size={60} /></div>}
         <Badge f={f} a={ma + 20} out={hk} x={1150} y={500} d={80} />
-        <Chip f={f} a={ma + 26} out={hk} x={720} y={300} en="Authenticity" ru="кто подписал" w={320} />
-        <Chip f={f} a={ig} out={hk} x={1200} y={300} en="Integrity" ru="счёт цел" w={300} />
-        <Chip f={f} a={nr + 20} out={hk} x={960} y={390} en="Non-repudiation" ru="не отказаться" w={360} />
+        <Chip f={f} a={ma + 26} out={hk} x={720} y={288} en="Authenticity" ru="кто подписал" w={320} />
+        <Chip f={f} a={ig} out={hk} x={1200} y={288} en="Integrity" ru="счёт цел" w={300} />
+        <Chip f={f} a={nr + 20} out={hk} x={960} y={392} en="Non-repudiation" ru="не отказаться" w={360} />
         {dirSmall > 0 && <Pic src={K('director')} x={480} y={850} h={200} bottom op={dirSmall} />}
         {f >= nr + 6 && f < hk + 8 && (
           <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, opacity: outF(f, hk, 8)}}>
