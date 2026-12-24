@@ -412,8 +412,8 @@ const traces: SceneDef = {
         )}
         <Chip f={f} a={sy + 8} x={1265} y={318} en="Syslog server · UDP 514" ru="сервер журналов" out={tcEnd} />
         <TC f={f} a={lg} out={sy - 6} term="Log" def="A record of events on a device: what happened and when." hl={['events', 'what', 'when']} ru="журнал событий устройства" />
-        <TC f={f} a={sy} out={tg - 6} term="Syslog" def="Devices send their log entries to a central server." hl={['central server']} ru="журналы всех устройств — на одном сервере" />
-        <TC f={f} a={tg} out={tcEnd} term="Attacks on logs" def="Hackers block the transfer, tamper with or destroy log data." hl={['block the transfer', 'tamper with', 'destroy']} ru="хакер мешает отправке, стирает и подменяет записи" />
+        <TC f={f} a={sy} out={tg - 6} term="Syslog" def="Devices send log entries to a central server." hl={['central server']} ru="журналы всех устройств — на одном сервере" />
+        <TC f={f} a={tg} out={tcEnd} term="Attacks on logs" def="Hackers block, tamper with, destroy logs." hl={['block', 'tamper with', 'destroy']} ru="хакер мешает отправке, стирает и подменяет записи" />
       </>
     );
   },
@@ -961,9 +961,9 @@ const sources: SceneDef = {
         <Chip f={f} a={rt + 16} x={700} y={800} en="NetFlow" ru="журнал разговоров роутера" out={sv} />
         <Chip f={f} a={px + 20} x={1365} y={700} en="Web proxy" ru="ходит в интернет за сотрудников" />
         <Chip f={f} a={hd + 2} x={1340} y={510} en="Server and HIDS logs" ru="журналы серверов и компьютеров" />
-        <TC f={f} a={rt} out={px - 6} term="NetFlow" def="Statistics on packet flows through a router: who, to whom, how much. No contents." hl={['packet flows', 'No contents']} ru="журнал разговоров роутера, без содержания" />
+        <TC f={f} a={rt} out={px - 6} term="NetFlow" def="Statistics on packet flows through a router." hl={['packet flows']} ru="журнал разговоров роутера, без содержания" />
         <TC f={f} a={px} out={sv - 6} term="Proxy server" def="Makes web and DNS requests on behalf of clients and logs every request." hl={['on behalf of clients', 'logs every request']} ru="посредник: ходит за сотрудников и всё записывает" />
-        <TC f={f} a={sv} term="Server and host logs" def="Servers keep access and error logs; HIDS (OSSEC) sends host logs to a central server." hl={['access and error logs', 'HIDS']} ru="журналы серверов и компьютеров идут в центр" />
+        <TC f={f} a={sv} term="Server and host logs" def="Servers keep access and error logs; HIDS sends host logs to a central server." hl={['access and error logs', 'HIDS']} ru="журналы серверов и компьютеров идут в центр" />
       </>
     );
   },
@@ -1554,11 +1554,11 @@ const van: SceneDef = {
             )}
           </>
         )}
-        <TC f={f} a={tu} out={ex - 6} term="DNS tunneling" def="Malware hides data inside DNS queries: the names are much longer than usual." hl={['hides data inside DNS queries', 'much longer']} ru="данные спрятаны в имени, которое спрашивают у DNS" />
-        <TC f={f} a={ex} out={cn - 6} term="Exfiltration" def="Secretly taking data out of the network in traffic disguised as normal." hl={['taking data out']} ru="тайный вынос данных" />
+        <TC f={f} a={tu} out={ex + 15} term="DNS tunneling" def="Malware hides data inside DNS queries." hl={['hides data inside DNS queries']} ru="данные спрятаны в имени, которое спрашивают у DNS" />
+        <TC f={f} a={ex + 21} out={cn - 6} term="Exfiltration" def="Secretly taking data out of the network." hl={['taking data out']} ru="тайный вынос данных" />
         <TC f={f} a={cn} out={as} term="CnC (Command and Control)" def="The attacker's server that sends commands to malware inside the network." hl={['sends commands']} ru="сервер хакера отдаёт приказы" />
-        <TC f={f} a={ln} out={ic - 6} term="Detecting DNS tunneling" def="Look for DNS queries longer than average: DNS proxy logs show them." hl={['longer than average', 'DNS proxy logs']} ru="слишком длинные имена в журнале DNS proxy" />
-        <TC f={f} a={ic} out={ifr - 6} term="ICMP tunneling" def="Files moved inside crafted ICMP (ping) packets. Email (SMTP) can also carry data out." hl={['ICMP (ping) packets', 'SMTP']} ru="данные спрятаны в ping; уносят и почтой" />
+        <TC f={f} a={ln} out={ic - 6} term="Detecting DNS tunneling" def="Look for DNS queries longer than average in DNS proxy logs." hl={['longer than average', 'DNS proxy logs']} ru="слишком длинные имена в журнале DNS proxy" />
+        <TC f={f} a={ic} out={ifr - 6} term="ICMP tunneling" def="Files hidden in crafted ICMP (ping) packets; email (SMTP) too." hl={['ICMP (ping) packets', 'SMTP']} ru="данные спрятаны в ping; уносят и почтой" />
         <TC f={f} a={ifr} term="iFrame injection" def="A hacked web page gets an invisible iFrame that downloads malware." hl={['invisible iFrame', 'downloads malware']} ru="невидимое окно на странице качает malware" />
       </>
     );
@@ -1966,9 +1966,9 @@ const nat: SceneDef = {
             {f >= ct + 18 && f < ct + 34 && <Burst f={f} at={ct + 18} x={P.s[0]} y={P.s[1]} r={40} color={COL.red} />}
           </>
         )}
-        <TC f={f} a={na} out={pa - 6} term="NAT" def="Network Address Translation: many inside addresses are mapped to one or more public addresses." hl={['inside addresses', 'public addresses']} ru="внутренние адреса прячутся за общим" />
+        <TC f={f} a={na} out={pa - 6} term="NAT" def="Network Address Translation: inside addresses map to one or more public ones." hl={['inside addresses', 'public ones']} ru="внутренние адреса прячутся за общим" />
         <TC f={f} a={pa} out={ct - 6} term="PAT" def="Port Address Translation: inside hosts share one public address; conversations differ by port numbers." hl={['share one public address', 'port numbers']} ru="один общий адрес, разговоры различают по портам" />
-        <TC f={f} a={ct} term="NAT and monitoring" def="NAT hides inside addresses and breaks NetFlow flows at the gateway." hl={['hides inside addresses', 'breaks NetFlow flows']} ru="за роутером не видно, кто из сорока" />
+        <TC f={f} a={ct} term="NAT and monitoring" def="NAT hides inside addresses and breaks NetFlow flows." hl={['hides inside addresses', 'breaks NetFlow flows']} ru="за роутером не видно, кто из сорока" />
       </>
     );
   },
@@ -2122,7 +2122,7 @@ const alarm: SceneDef = {
             {f >= t2 + 4 && f < t2 + 20 && <Burst f={f} at={t2 + 4} x={1450} y={650} r={50} color={COL.green} />}
           </>
         )}
-        <TC f={f} a={sk} out={tp - 6} term="Evaluating alerts" def="Every alert gets one of four classifications: is it true or false?" hl={['four classifications']} ru="настоящая тревога или нет" />
+        <TC f={f} a={sk} out={tp - 6} term="Evaluating alerts" def="Four classifications: true or false, positive or negative." hl={['Four classifications']} ru="настоящая тревога или нет" />
         <TC f={f} a={tp} out={fp - 6} term="True Positive" def="The alert has been verified to be an actual security incident." hl={['actual security incident']} ru="тревога, и атака была" />
         <TC f={f} a={fp} out={tn - 6} term="False Positive" def="The alert does not indicate an actual security incident." hl={['does not indicate']} ru="тревога, а атаки не было — ложная" />
         <TC f={f} a={tn} out={fn - 6} term="True Negative" def="No security incident has occurred; the activity is benign." hl={['No security incident']} ru="тишина, и всё в порядке" />
