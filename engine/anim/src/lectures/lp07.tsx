@@ -687,9 +687,9 @@ const bridge: SceneDef = {
     const vIn = fadeIn(f, br + 12, 8);
     const drive1 = prog(f, Math.max(br + 30, ck - 26), 26);
     const roll = prog(f, fl + 2, 16);
-    let vx = lerp(440, 470, prog(f, br + 12, 12));
+    let vx = lerp(476, 490, prog(f, br + 12, 12));
     vx = lerp(vx, 700, drive1);
-    vx = lerp(vx, 470, roll);
+    vx = lerp(vx, 490, roll);
     const drive2 = prog(f, c2 + 22, 46);
     vx = lerp(vx, 1180, drive2);
     const vy = 640 + (drive1 > 0 && drive1 < 1 ? osc(f, 0.25, 1.5) : 0) + (drive2 > 0 && drive2 < 1 ? osc(f, 0.25, 1.5) : 0);
@@ -710,14 +710,14 @@ const bridge: SceneDef = {
           <Svg>
             {/* river (back) */}
             <g opacity={clamp01(rise(0) * 1.5)} transform={`translate(0 ${(1 - rise(0)) * 60})`}>
-              <rect x={380} y={760} width={1180} height={90} rx={10} fill="#7CC4EF" stroke={NAVY} strokeWidth={4} />
-              <path d={waves(f, 786, 400, 1540, 0)} stroke="#fff" strokeWidth={4} fill="none" opacity={0.8} />
-              <path d={waves(f, 818, 400, 1540, 60, 5, 120)} stroke="#fff" strokeWidth={3} fill="none" opacity={0.55} />
+              <rect x={412} y={760} width={1148} height={90} rx={10} fill="#7CC4EF" stroke={NAVY} strokeWidth={4} />
+              <path d={waves(f, 786, 432, 1540, 0)} stroke="#fff" strokeWidth={4} fill="none" opacity={0.8} />
+              <path d={waves(f, 818, 432, 1540, 60, 5, 120)} stroke="#fff" strokeWidth={3} fill="none" opacity={0.55} />
             </g>
             {/* banks */}
             <g opacity={clamp01(rise(1) * 1.5)} transform={`translate(0 ${(1 - rise(1)) * 60})`}>
-              <path d="M 380 640 L 560 640 L 560 850 L 380 850 Z" fill="#C79A6B" stroke={NAVY} strokeWidth={4} strokeLinejoin="round" />
-              <path d="M 380 640 L 560 640 L 560 656 L 380 656 Z" fill={COL.green} stroke={NAVY} strokeWidth={4} />
+              <path d="M 412 640 L 560 640 L 560 850 L 412 850 Z" fill="#C79A6B" stroke={NAVY} strokeWidth={4} strokeLinejoin="round" />
+              <path d="M 412 640 L 560 640 L 560 656 L 412 656 Z" fill={COL.green} stroke={NAVY} strokeWidth={4} />
               <path d="M 1240 640 L 1560 640 L 1560 850 L 1240 850 Z" fill="#C79A6B" stroke={NAVY} strokeWidth={4} strokeLinejoin="round" />
               <path d="M 1240 640 L 1560 640 L 1560 656 L 1240 656 Z" fill={COL.green} stroke={NAVY} strokeWidth={4} />
             </g>
@@ -1413,7 +1413,7 @@ const cube: SceneDef = {
 };
 
 /* ================================================================== 8 · docs: four papers on the kitchen wall */
-const KX = [540, 820, 1080, 1360];
+const KX = [560, 832, 1088, 1364];
 const PSH = 270, PSW = wOf(L('poster_frame'), PSH);
 const FRH = 300, FRW = wOf(L('fridge'), FRH);
 const ISH = 240, ISW = wOf(L('instr_sheet'), ISH);
@@ -1466,11 +1466,11 @@ const docs: SceneDef = {
     const stepAt = [stp + 14, stp + 30, stp + 46];
     // plate flight: kitchen sign → password standard
     const fly = prog(f, kOut + 2, 18);
-    const plX = lerp(820, 1300, fly), plY = lerp(400, 430, fly) - 60 * Math.sin(Math.PI * fly), plW = lerp(200, 340, fly), plH = lerp(110, 170, fly);
+    const plX = lerp(832, 1300, fly), plY = lerp(400, 430, fly) - 60 * Math.sin(Math.PI * fly), plW = lerp(200, 340, fly), plH = lerp(110, 170, fly);
     const flip = prog(f, kOut + 16, 14);
     const plOut = outF(f, aup, 10);
     const chipW = f >= ys ? 250 : 230;
-    const c2x = f >= ys ? lerp(820, 805, prog(f, ys, 8)) : 820, c3x = f >= ys ? lerp(1080, 1085, prog(f, ys, 8)) : 1080;
+    const c2x = f >= ys ? lerp(832, 822, prog(f, ys, 8)) : 832, c3x = f >= ys ? lerp(1088, 1094, prog(f, ys, 8)) : 1088;
     const pg1o = prog(f, aup, 8), pg2 = prog(f, aup + 8, 10);
     const hiL = prog(f, aup + 20, 14);
     return (
@@ -1478,16 +1478,16 @@ const docs: SceneDef = {
         {/* kitchen */}
         {kit > 0 && (
           <Grp op={kit}>
-            <div style={{position: 'absolute', left: 380, top: 245, width: 1180 * wipe, height: 515, overflow: 'hidden', borderRadius: '18px 18px 0 0'}}>
-              <svg width={1180} height={515} style={{position: 'absolute', left: 0, top: 0}}>
-                <rect x={0} y={0} width={1180} height={515} fill="#FBFCFE" />
+            <div style={{position: 'absolute', left: 415, top: 245, width: 1145 * wipe, height: 515, overflow: 'hidden', borderRadius: '18px 18px 0 0'}}>
+              <svg width={1145} height={515} style={{position: 'absolute', left: 0, top: 0}}>
+                <rect x={0} y={0} width={1145} height={515} fill="#FBFCFE" />
                 {Array.from({length: 20}).map((_, k) => <line key={'v' + k} x1={k * 60} y1={0} x2={k * 60} y2={515} stroke="#D7DEEA" strokeWidth={3} />)}
                 {Array.from({length: 9}).map((_, k) => <line key={'h' + k} x1={0} y1={k * 60} x2={1180} y2={k * 60} stroke="#D7DEEA" strokeWidth={3} />)}
               </svg>
             </div>
             <Svg op={wipe}>
-              <rect x={380} y={760} width={1180} height={90} fill="#D9A46C" stroke={NAVY} strokeWidth={4} />
-              {[0, 1, 2, 3, 4, 5].map((k) => <line key={k} x1={380 + k * 200} y1={762} x2={380 + k * 200 + 40} y2={848} stroke="#B9844E" strokeWidth={3} />)}
+              <rect x={415} y={760} width={1145} height={90} fill="#D9A46C" stroke={NAVY} strokeWidth={4} />
+              {[0, 1, 2, 3, 4, 5].map((k) => <line key={k} x1={415 + k * 200} y1={762} x2={415 + k * 200 + 40} y2={848} stroke="#B9844E" strokeWidth={3} />)}
             </Svg>
             {/* poster (policy) */}
             {f >= po && toDoc <= 0 && (
@@ -1675,14 +1675,14 @@ const assets: SceneDef = {
         {/* part 1: the assets inside one fence, the attack surface */}
         {p1 > 0 && (
           <Grp op={p1}>
-            {f >= own && <Pc src={PO('l13_3')} x={520} y={800 + (1 - up(0)) * 60} h={230} bottom op={clamp01(up(0) * 1.5)} />}
+            {f >= own && <Pc src={PO('l13_3')} x={545} y={800 + (1 - up(0)) * 60} h={230} bottom op={clamp01(up(0) * 1.5)} />}
             {f >= own + 6 && <Pc src={L('laptop_happy')} x={760} y={800 + (1 - up(1)) * 60} h={150} bottom op={clamp01(up(1) * 1.5)} rot={osc(f, 1.5, 2)} />}
             {f >= own + 12 && <Pc src={K('factory')} x={1010} y={800 + (1 - up(2)) * 60} h={220} bottom op={clamp01(up(2) * 1.5)} />}
             {f >= own + 18 && <Pc src={L('chest_cards')} x={1260} y={800 + (1 - up(3)) * 60} h={130} bottom op={clamp01(up(3) * 1.5)} />}
             <Svg>
-              {zone > 0 && <rect x={400} y={540} width={975} height={290} rx={26} fill={COL.blue} fillOpacity={0.06 * zone} stroke={COL.blue} strokeWidth={5} strokeDasharray="18 12" pathLength={1000} strokeDashoffset={0} opacity={zone} style={{clipPath: `inset(0 ${100 - 100 * zone}% 0 0)`}} />}
+              {zone > 0 && <rect x={422} y={540} width={953} height={290} rx={26} fill={COL.blue} fillOpacity={0.06 * zone} stroke={COL.blue} strokeWidth={5} strokeDasharray="18 12" pathLength={1000} strokeDashoffset={0} opacity={zone} style={{clipPath: `inset(0 ${100 - 100 * zone}% 0 0)`}} />}
               {f >= sf &&
-                ([[600, 585], [842, 662], [1094, 598], [1332, 684]] as P2[]).map(([x, y], k) => {
+                ([[625, 585], [842, 662], [1094, 598], [1332, 684]] as P2[]).map(([x, y], k) => {
                   const s = pop(f, sf + k * 5, 200, 11);
                   return (
                     <g key={k} transform={`translate(${x} ${y}) scale(${s})`}>
@@ -2041,7 +2041,7 @@ const artichoke: SceneDef = {
 
 /* ================================================================== 12 · five: the jewellery shop, five ways to build layers */
 const SP = [700, 1800, 2900, 4000, 5100];
-const FR = {x0: 395, x1: 1545, y0: 245, y1: 870};
+const FR = {x0: 415, x1: 1545, y0: 245, y1: 870};
 const DRH = 400, DRW = wOf(L('door_3locks'), DRH);
 const LOCKY = [0.39, 0.61, 0.84].map((y) => 850 - DRH + y * DRH);
 function Pick({x1, y1, x2, y2, op = 1, broken = 0}: {x1: number; y1: number; x2: number; y2: number; op?: number; broken?: number}) {
@@ -2108,16 +2108,16 @@ const five: SceneDef = {
         </div>
         {[0, 1].map((k) => {
           const hookX = X(S2) - 190 + 36 + (k ? 4 : 1) * 60, t = kT(k);
-          const dest: P2 = [X(S2) + (k ? 120 : -120) + 30, 740];
+          const dest: P2 = [X(S2) + (k ? 120 : -120) + 36, 730];
           const p = arcPt(t, hookX, 450, dest[0], dest[1], 80);
           return <Pc key={k} src={PO('l12_3')} x={p[0]} y={p[1]} h={58} rot={lerp(0, k ? 30 : -30, t) + (t <= 0 ? osc(f, 1.2, 5, k) : 0)} filter={glowF(COL.green, t >= 1 ? 0.6 : 0)} />;
         })}
-        {[-320, -120, 120, 320].map((dx, k) => <Ic key={k} n="user" x={X(S2) + dx} y={760} s={100} op={1} />)}
+        {[-320, -120, 120, 320].map((dx, k) => <Ic key={k} n="user" x={X(S2) + dx} y={748} s={150} op={1} />)}
         <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
-          {[1, 2].map((k) => (kT(k - 1) >= 1 ? <circle key={k} cx={X(S2) + (k === 1 ? -120 : 120)} cy={760} r={58} fill="none" stroke={COL.green} strokeWidth={5} opacity={0.8} /> : null))}
+          {[1, 2].map((k) => (kT(k - 1) >= 1 ? <circle key={k} cx={X(S2) + (k === 1 ? -120 : 120)} cy={748} r={84} fill="none" stroke={COL.green} strokeWidth={5} opacity={0.8} /> : null))}
         </svg>
-        <No f={f} a={lm + 50} x={X(S2) - 320} y={670} s={50} />
-        <No f={f} a={lm + 56} x={X(S2) + 320} y={670} s={50} />
+        <No f={f} a={lm + 50} x={X(S2) - 320} y={622} s={54} />
+        <No f={f} a={lm + 56} x={X(S2) + 320} y={622} s={54} />
         {/* spot 3: diversity */}
         <Pc src={L('padlock_brass')} x={X(S3 - 240)} y={800 - 20 * Math.sin(Math.PI * brass) * (brass < 1 ? 1 : 0)} h={220} bottom filter={glowF(COL.green, brass >= 1 ? 0.6 : 0)} />
         <Pc src={L('padlock_steel')} x={X(S3 + 40) + shake(f, dv + 30, 16, 6)} y={800} h={220} bottom filter={glowF(COL.red, f >= dv + 30 ? 0.55 : 0)} />
