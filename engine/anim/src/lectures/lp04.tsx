@@ -738,7 +738,10 @@ const boot: SceneDef = {
   },
   bot: (f) => {
     const pi = C('b06.pilot'), bi = C('b06.bios'), po = C('b06.post'), ld = C('b06.load'), nt = C('b07.ntfs'), of = C('b07.off'), sf = C('b07.safe');
+    const bs = scene('boot');
+    const back = 28 * prog(f, bs.startF + 6, 12) * (1 - prog(f, bs.endF - 22, 12));
     return B({
+      x: BOT_X - back,
       pose: ps(f, [[0, 'explain'], [pi, 'point'], [bi, 'point'], [po, 'explain'], [ld + 20, 'cheer'], [nt, 'point'], [of, 'explain'], [sf, 'idle']]),
       emo: em(f, [[0, 'neutral'], [ld + 20, 'happy'], [nt, 'neutral'], [of, 'worried'], [sf, 'happy']]),
       gaze: gz(f, [[0, PLANE], [bi, BIOSC], [po, POSTC], [ld, MON3], [nt, DISK], [of, SOCK], [of + 22, MENU], [sf, DISK]]),
@@ -1161,7 +1164,10 @@ const keys: SceneDef = {
   },
   bot: (f) => {
     const rg = C('b12.ring'), all = C('b12.all'), sd = C('b12.std'), gu = C('b12.guest'), ol = C('b13.olga'), cp = C('b13.copy'), s3 = LS('s03'), ys = C('b14.yes'), fx = C('b14.fix');
+    const ks = scene('keys');
+    const back = 28 * prog(f, ks.startF + 6, 12) * (1 - prog(f, ks.endF - 22, 12));
     return B({
+      x: BOT_X - back,
       pose: ps(f, [[0, 'explain'], [rg + 6, 'point'], [all + 10, 'idle'], [sd, 'point'], [gu, 'explain'], [ol, 'point'], [cp, 'think'], [s3, 'idle'], [ys, 'cheer'], [fx + 4, 'point']]),
       emo: em(f, [[0, 'neutral'], [all + 10, 'surprised'], [sd, 'neutral'], [cp, 'worried'], [ys, 'happy'], [fx + 4, 'proud']]),
       gaze: gz(f, [[0, [500, 355]], [all + 6, [1220, 740]], [sd, [500, 525]], [gu, [500, 715]], [ol, [480, 700]], [cp, [1000, 760]], [s3, STU_EYE()], [ys, [1220, 740]], [fx + 4, [680, 700]]]),
@@ -1522,7 +1528,7 @@ const ports: SceneDef = {
 };
 
 /* =================================================================== 8 TASKS: Task Manager (what runs), Resource Monitor (details), Event Viewer (what happened and when) */
-const TMW = {x: 850, y: 545, w: 640, h: 420};
+const TMW = {x: 850, y: 560, w: 640, h: 460};
 const TROWS: [string, string, number, number][] = [['mail', 'Mail', 0.25, 0.3], ['doc', 'Editor', 0.15, 0.22], ['update', 'Update', 0.35, 0.18], ['bug', '????.exe', 0.97, 0.95]];
 const MAXT = 1330;
 const BOOK: P2 = [860, 520];
@@ -1552,7 +1558,7 @@ const tasks: SceneDef = {
     const ang = flip < 0.5 ? flip * 180 : (1 - flip) * 180;
     const isRM = flip >= 0.5;
     const curA = sp + 4;
-    const cur: P2[] = [[1262, 700], [900, 669], [1072, 713]];
+    const cur: P2[] = [[1262, 700], [900, 664], [1072, 747]];
     const cT = (f - curA) / 30;
     const click = curA + 32;
     const killed = f >= click + 4;
@@ -1584,7 +1590,7 @@ const tasks: SceneDef = {
                     const blink = bad && !killed && f >= tm + 20 ? 0.5 + 0.5 * Math.sin(f * 0.35) : 0;
                     const g = prog(f, a, 10);
                     return (
-                      <div key={i} style={{position: 'absolute', left: 16, top: 136 + i * 56, width: 600, height: 50, borderRadius: 10, background: bad ? `rgba(242,84,91,${0.12 + 0.18 * blink + (sel ? 0.2 : 0)})` : i % 2 ? '#F7F9FC' : '#fff', border: sel ? `3px solid ${COL.red}` : '3px solid transparent', boxSizing: 'border-box', opacity: bad && killed ? 1 - fall : 1, transform: bad && killed ? `translateY(${70 * fall * fall}px) rotate(${8 * fall}deg)` : undefined}}>
+                      <div key={i} style={{position: 'absolute', left: 16, top: 136 + i * 56, width: 600, height: 50, borderRadius: 10, background: bad ? `rgba(242,84,91,${0.12 + 0.18 * blink + (sel ? 0.2 : 0)})` : i % 2 ? '#F7F9FC' : '#fff', border: sel ? `3px solid ${COL.red}` : '3px solid transparent', boxSizing: 'border-box', opacity: bad && killed ? 1 - fall : 1, transform: bad && killed ? `translateY(${26 * fall * fall}px) rotate(${6 * fall}deg)` : undefined}}>
                         <div style={{position: 'absolute', left: 64, top: 7, fontSize: 26, fontWeight: 800, color: bad ? COL.red : NAVY, fontFamily: bad ? 'Menlo, "DejaVu Sans Mono", monospace' : FONT}}>{name}</div>
                         <div style={{position: 'absolute', left: 330, top: 16, width: 110, height: 16, borderRadius: 8, background: '#E3E8F1'}}><div style={{width: `${c * g * 100}%`, height: '100%', borderRadius: 8, background: bad ? COL.red : COL.blue}} /></div>
                         <div style={{position: 'absolute', left: 460, top: 16, width: 110, height: 16, borderRadius: 8, background: '#E3E8F1'}}><div style={{width: `${m * g * 100}%`, height: '100%', borderRadius: 8, background: bad ? COL.red : COL.purple}} /></div>
@@ -1595,9 +1601,9 @@ const tasks: SceneDef = {
                 </>
               )}
               {isRM && (
-                <svg width={630} height={370} style={{position: 'absolute', left: 0, top: 50}}>
+                <svg width={630} height={400} style={{position: 'absolute', left: 0, top: 50}}>
                   {['CPU', 'Memory', 'Disk', 'Network'].map((n, i) => {
-                    const y0 = 18 + i * 86;
+                    const y0 = 18 + i * 96;
                     const col = [COL.blue, COL.purple, COL.teal, COL.coral][i];
                     return (
                       <g key={n}>
@@ -1620,7 +1626,7 @@ const tasks: SceneDef = {
               </Svg>
             );
           })()}
-          <Burst f={f} at={click} x={1078} y={TMW.y + TMW.h / 2 - 38} r={46} color={COL.green} n={8} />
+          <Burst f={f} at={click} x={1072} y={TMW.y + TMW.h / 2 - 44} r={46} color={COL.green} n={8} />
         </Grp>
         {/* ---------- Event Viewer: the logbook */}
         {f >= ev + 4 && <Im src={L('logbook')} x={BOOK[0]} y={BOOK[1]} h={330} mid sc={pop(f, ev + 4, 190, 11)} />}
@@ -1717,6 +1723,7 @@ const tools: SceneDef = {
   tint: ['#E9F7F5', '#CBEAE4'],
   Stage: ({f}) => {
     const fo = C('b22.forty'), pw = C('b22.ps'), cl = C('b22.cli'), wm = C('b23.wmi'), sm = C('b23.smb'), up = C('b24.upd'), tm = C('b24.time');
+    const g0 = Math.min(fo, scene('tools').startF + 3), pwPop = Math.min(pw, fo + 20);
     const g2 = prog(f, wm, 14) * (1 - prog(f, up, 14));
     const gsc = lerp(1, GS2, g2), gc: P2 = [lerp(GRIDC[0], GRID2[0], g2), lerp(GRIDC[1], GRID2[1], g2)];
     const winOut = prog(f, wm, 10);
@@ -1731,11 +1738,11 @@ const tools: SceneDef = {
       <>
         {veil > 0 && <AbsoluteFill style={{background: NAVY, opacity: veil}} />}
         {/* the grid of forty computers */}
-        {f >= fo && (
+        {f >= g0 && (
           <Svg>
             <g transform={`translate(${gc[0]} ${gc[1]}) scale(${gsc}) translate(${-GRIDC[0]} ${-GRIDC[1]})`}>
               {Array.from({length: 40}, (_, i) => {
-                const a = fo + Math.floor(i / 1.5);
+                const a = g0 + Math.floor(i / 1.5);
                 if (f < a) return null;
                 const [x, y] = gridPos(i);
                 const greenA = pw + 22 + i;
@@ -1753,9 +1760,9 @@ const tools: SceneDef = {
             </g>
           </Svg>
         )}
-        <BigText f={f} at={fo + 10} out={pw} x={1240} y={345} text="40" size={90} color={COL.teal} />
+        <BigText f={f} at={fo + 4} out={pw} x={1240} y={345} text="40" size={90} color={COL.teal} />
         {/* PowerShell vs the plain command line */}
-        <Console x={PSW.x} y={PSW.y} w={PSW.w} h={PSW.h} title="PowerShell" bg="#173A7A" sc={f >= pw ? pop(f, pw, 180, 12) * (1 - 0.3 * winOut) : 0} op={1 - winOut}>
+        <Console x={PSW.x} y={PSW.y} w={PSW.w} h={PSW.h} title="PowerShell" bg="#173A7A" sc={f >= pwPop ? pop(f, pwPop, 180, 12) * (1 - 0.3 * winOut) : 0} op={1 - winOut}>
           <div style={{fontFamily: 'Menlo, "DejaVu Sans Mono", monospace', fontSize: 26, fontWeight: 700, color: '#E8EEFF'}}>{'PS C:\\>'}</div>
           {[0, 1, 2].map((k) => <div key={k} style={{marginTop: 12, height: 14, width: `${[78, 60, 70][k] * ps3(k)}%`, borderRadius: 6, background: ['#9FD4FF', '#FFE08A', '#B8F0C0'][k]}} />)}
         </Console>
