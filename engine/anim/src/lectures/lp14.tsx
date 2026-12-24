@@ -481,7 +481,7 @@ const forensics: SceneDef = {
   tint: ['#F1F8EE', '#D8ECD0'],
   Stage: ({f}) => {
     const s0 = S0('forensics');
-    const df = C('b07.df'), term = Math.max(C('b07.term'), s0 + 66), col = Math.max(C('b08.col'), term + 20), ex = C('b08.exam'), an = C('b09.an');
+    const df = C('b07.df'), term = Math.max(C('b07.df') + 20, s0 + 66), col = Math.max(C('b08.col'), term + 20), ex = C('b08.exam'), an = C('b09.an');
     const who = C('b09.who'), whe = C('b09.where'), whn = C('b09.when'), rep = C('b09.rep');
     const active = f >= rep ? 3 : f >= an ? 2 : f >= ex ? 1 : f >= col ? 0 : -1;
     const chase = rep + 44;
@@ -590,8 +590,8 @@ const forensics: SceneDef = {
         <P src={K('director')} x={1405} y={500 + hop(f, rep + 22, 10, 9) + hop(f, rep + 36, 10, 9)} h={250} bottom sc={pop(f, df + 33)} />
         {/* the token on top while it flies */}
         {f >= term && f < col && tokEl}
-        <TC f={f} a={term} out={col - 8} term="Digital forensics" def="Recovery and investigation of information found on digital devices related to crime." hl={['digital devices']} ru="расследование по следам в компьютерах" />
-        <TC f={f} a={col} term="Forensic process · NIST SP 800-86" def="Collection → Examination → Analysis → Reporting" ru="собрать → найти важное → сделать выводы → отчитаться" />
+        <TC f={f} a={term} out={col + 16} term="Digital forensics" def="Recovery and investigation of information found on digital devices related to crime." hl={['digital devices']} ru="расследование по следам в компьютерах" />
+        <TC f={f} a={col + 24} term="Forensic process · NIST SP 800-86" def="Collection → Examination → Analysis → Reporting" ru="собрать → найти важное → сделать выводы → отчитаться" />
       </>
     );
   },
@@ -707,8 +707,8 @@ const custody: SceneDef = {
             <BigText f={f} at={ask + 6} x={1312} y={342} text="?!" size={60} color={COL.red} rot={osc(f, 0.35, 7)} />
           </div>
         )}
-        <TC f={f} a={coc} out={cp - 8} term="Chain of custody" def="Documented collection, handling and secure storage of evidence." hl={['collection, handling and secure storage']} ru="записано, кто, когда и где держал улику" />
-        <TC f={f} a={cp} term="Work on a copy" def="Analyze only copies; keep the original evidence untouched." hl={['copies', 'untouched']} ru="изучают копию, оригинал не трогают" />
+        <TC f={f} a={coc} out={cp + 40} term="Chain of custody" def="Documented collection, handling and secure storage of evidence." hl={['collection, handling and secure storage']} ru="записано, кто, когда и где держал улику" />
+        <TC f={f} a={cp + 48} term="Work on a copy" def="Analyze only copies; keep the original evidence untouched." hl={['copies', 'untouched']} ru="изучают копию, оригинал не трогают" />
       </>
     );
   },
