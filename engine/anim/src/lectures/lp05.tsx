@@ -1424,9 +1424,8 @@ const harden: SceneDef = {
     const lockT = prog(f, ss + 12, 26);
     const old2 = f >= od + 2 && f < od + 34;
     const o2t = prog(f, od + 2, 14);
-    const back = f >= od + 16 ? prog(f, od + 16, 14) : 0;
-    const o2x = lerp(1060, 1100, o2t) - 32 * back;
-    const o2y = lerp(262, 436, o2t) - 136 * back;
+    const o2x = 1070; // the old password stays in free space: left of the calendar, above the server
+    const o2y = lerp(268, 324, o2t);
     const evs = [0, 1, 2, 3];
     const bookA = lg + 8;
     return (
