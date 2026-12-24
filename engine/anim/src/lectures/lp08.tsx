@@ -390,7 +390,7 @@ const link: SceneDef = {
 
 /* =================================================================== 2 CONTROLS: the museum and its three kinds of protection */
 /** museum: fence, mantrap, guard and vase case stand on y 850 (x = centre) */
-const MU = {fence: 520, fenceH: 170, mant: 800, mantH: 300, guard: 1040, guardH: 300, vase: 1290, vaseH: 360};
+const MU = {fence: 552, fenceH: 170, mant: 812, mantH: 300, guard: 1044, guardH: 300, vase: 1290, vaseH: 360};
 /** mantrap doors as shares of the picture box: [x0, x1, y0, y1] */
 const MANT_L = [0.14, 0.34, 0.42, 0.91], MANT_R = [0.66, 0.86, 0.42, 0.91], MANT_LAMP = [0.5, 0.077], MANT_BAR = [[0.237, 0.348], [0.768, 0.348]];
 const vH0 = (i: number) => [60, 110, 160][i];
@@ -1288,8 +1288,8 @@ const vlan: SceneDef = {
     const redX = redT < 0 ? -1 : redT < 16 ? lerp(DESK_X[2] - 20, 846, redT / 16) : lerp(846, DESK_X[2] - 40, prog(f, sf + 20, 12));
     return (
       <>
-        <ClipBox x0={400} y0={320} x1={1540} y1={852}>
-          <Cam0 f={f} k={[[ask, 1]]} s0={1.15} ox={900} oy={720} d={24}>
+        <ClipBox x0={418} y0={320} x1={1540} y1={852}>
+          <Cam0 f={f} k={[[ask, 1]]} s0={1.15} ox={432} oy={720} d={24}>
             <Svg op={outline > 0 ? 1 : 0}>
               {/* group tints */}
               {tint > 0 && [0, 1].map((fl) => [0, 1, 2].map((i) => <rect key={fl + '_' + i} x={[420, 629, 839][i]} y={fl ? 590 : 340} width={[205, 206, 206][i]} height={fl ? 258 : 235} fill={GRP_COL[i]} opacity={0.14 * tint} />))}
@@ -1522,10 +1522,10 @@ const honeypot: SceneDef = {
             <>
               <Svg op={fadeIn(f, ho + 6, 10)}>
                 {Array.from({length: 11}).map((_, r) => (
-                  <rect key={r} x={1255 + (r % 2 ? 0 : 4)} y={560 + r * 26.4} width={31} height={22} rx={3} fill="#C9765A" stroke={NAVY} strokeWidth={3} />
+                  <rect key={r} x={1277 + (r % 2 ? 0 : 4)} y={560 + r * 26.4} width={31} height={22} rx={3} fill="#C9765A" stroke={NAVY} strokeWidth={3} />
                 ))}
               </Svg>
-              <Pic src={PO('l14_1')} x={1430} y={850} h={200} bottom op={fadeIn(f, ho + 8, 10)} style={{filter: 'grayscale(0.5)'}} />
+              <Pic src={PO('l14_1')} x={1446} y={850} h={200} bottom op={fadeIn(f, ho + 8, 10)} style={{filter: 'grayscale(0.5)'}} />
             </>
           )}
           {/* camera on a ceiling arm */}
@@ -1556,21 +1556,21 @@ const honeypot: SceneDef = {
           {/* honey servers */}
           {f >= ho && (
             <>
-              {f >= ne + 6 && [790 - 30, 1130].map((x, k) => <Pic key={k} src={L('honey_server')} x={x} y={850} h={170} bottom sc={pop(f, ne + 6 + k * 5, 180, 12)} />)}
-              <Pic src={L('honey_server')} x={945 + claw} y={850} h={hsH} bottom sc={pop(f, ho, 170, 12)} />
+              {f >= ne + 6 && [782, 1152].map((x, k) => <Pic key={k} src={L('honey_server')} x={x} y={850} h={170} bottom sc={pop(f, ne + 6 + k * 5, 180, 12)} />)}
+              <Pic src={L('honey_server')} x={967 + claw} y={850} h={hsH} bottom sc={pop(f, ho, 170, 12)} />
               <Svg>
                 {[0, 1, 2].map((k) => {
                   const q = (((f - ho) / 34 + k / 3) % 1 + 1) % 1;
-                  const x = 945 + [-70, 10, 80][k] * (hsH / 240);
+                  const x = 967 + [-70, 10, 80][k] * (hsH / 240);
                   const y0 = 850 - hsH * 0.78;
                   return <ellipse key={k} cx={x} cy={y0 + 60 * q} rx={6} ry={9} fill="#FFC940" stroke={NAVY} strokeWidth={2.5} opacity={1 - q} />;
                 })}
               </Svg>
-              {f >= ha && f < ha + 30 && <Svg>{[0, 1, 2].map((k) => <Spark key={k} x={850 + k * 18} y={700 - k * 30} r={10 * pulse(f, ha + k * 6, 1, 12)} />)}</Svg>}
+              {f >= ha && f < ha + 30 && <Svg>{[0, 1, 2].map((k) => <Spark key={k} x={872 + k * 18} y={700 - k * 30} r={10 * pulse(f, ha + k * 6, 1, 12)} />)}</Svg>}
             </>
           )}
-          <Zone f={f} at={ne + 12} x={945} y={705} w={580} h={290} col={COL.yellow} />
-          <Chip f={f} a={ne + 14} x={790} y={566} w={210} en="Honeynet" ru="сеть приманок" bg="#FFF1B8" />
+          <Zone f={f} at={ne + 12} x={967} y={705} w={580} h={290} col={COL.yellow} />
+          <Chip f={f} a={ne + 14} x={812} y={566} w={210} en="Honeynet" ru="сеть приманок" bg="#FFF1B8" />
           {/* the bear */}
           {f >= be && <Pic src={L('hacker_bear')} x={bearX} y={850 + tip} h={280} bottom rot={lean + (sweat ? osc(f, 0.8, 2) : 0)} op={fadeIn(f, be, 8)} />}
           {sweat && <Svg>{[0, 1].map((k) => { const q = (((f - jk) / 24 + k / 2) % 1 + 1) % 1; return <ellipse key={k} cx={bearX + 50 + k * 22} cy={600 + 30 * q} rx={5} ry={8} fill="#8FD3FF" stroke={NAVY} strokeWidth={2} opacity={1 - q} />; })}</Svg>}
@@ -2293,7 +2293,7 @@ const escalation: SceneDef = {
 };
 
 /* =================================================================== 16 ZERO TRUST: a reader on every door */
-const ZT = {cp: 488, doors: [784, 1111, 1438], spots: [628, 948, 1275], dh: 210, wh: 160};
+const ZT = {cp: 504, doors: [784, 1111, 1438], spots: [640, 948, 1275], dh: 210, wh: 160};
 const zerotrust: SceneDef = {
   id: 'zerotrust',
   tint: ['#EEF6F1', '#D2E7DA'],
@@ -2342,7 +2342,7 @@ const zerotrust: SceneDef = {
         <Svg>
           <rect x={385} y={520} width={1170} height={330} rx={18} fill="#E2F1E8" stroke="rgba(33,41,63,0.12)" strokeWidth={4} opacity={fadeIn(f, ol, 10)} />
         </Svg>
-        {f >= ol && <Pic src={PO('l14_3')} x={ZT.cp} y={850} h={128} bottom sc={pop(f, ol, 170, 12)} style={{filter: glowF(COL.green, f >= fr && f < zt ? 0.5 + 0.3 * Math.sin(f / 5) : 0)}} />}
+        {f >= ol && <Pic src={PO('l14_3')} x={ZT.cp} y={850} h={120} bottom sc={pop(f, ol, 170, 12)} style={{filter: glowF(COL.green, f >= fr && f < zt ? 0.5 + 0.3 * Math.sin(f / 5) : 0)}} />}
         {f >= ol + 4 && doors.map((g, i) => <Pic key={i} src={L('reader_door')} x={ZT.doors[i]} y={850} h={ZT.dh} bottom sc={pop(f, ol + 4 + i * 4, 170, 12)} />)}
         {doors.map((g, i) => <DoorOpen key={'o' + i} g={g} open={openOf(i)} />)}
         {f >= ol + 4 && (
@@ -2553,7 +2553,7 @@ const recap: SceneDef = {
   tint: ['#EEF1FB', '#D9DFF5'],
   Stage: ({f}) => {
     const r = [C('b63.r1'), C('b63.r2'), C('b63.r3'), C('b63.r4')], got = C('s12.got'), nx = C('b64.next'), acl = C('b64.acl');
-    const out = prog(f, nx, 16);
+    const out = prog(f, nx, 10);
     const cur = r.reduce((k, a, i) => (f >= a ? i : k), -1);
     const texts: [string, string, string][] = [
       ['Physical · Logical ·', 'Administrative', 'потрогать · компьютер · правила'],
@@ -2593,10 +2593,10 @@ const recap: SceneDef = {
         {f >= nx && (
           <>
             <Svg>
-              <line x1={1100} y1={300} x2={1100} y2={300 + 540 * prog(f, nx + 6, 16)} stroke={NAVY} strokeWidth={6} strokeDasharray="18 14" opacity={0.55} />
+              <line x1={1100} y1={300} x2={1100} y2={300 + 540 * prog(f, nx + 10, 16)} stroke={NAVY} strokeWidth={6} strokeDasharray="18 14" opacity={0.55} />
             </Svg>
-            <Pic src={PO('l02_2')} x={700} y={840} h={330} bottom sc={pop(f, nx + 4, 170, 12)} />
-            <Grp sc={pop(f, nx + 10, 180, 12)} ox={1100} oy={560}><Ic n="router" x={1100} y={560} s={240} /></Grp>
+            <Pic src={PO('l02_2')} x={700} y={840} h={330} bottom sc={pop(f, nx + 10, 170, 12)} />
+            <Grp sc={pop(f, nx + 14, 180, 12)} ox={1100} oy={560}><Ic n="router" x={1100} y={560} s={240} /></Grp>
             {f >= acl && [0, 1, 2, 3].map((k) => {
               const a = acl + k * 8;
               if (f < a) return null;
