@@ -477,13 +477,18 @@ const clocks: SceneDef = {
     const [ax, ay] = arcPt(aP, R_WATCH[0], R_WATCH[1] - 20, 960, 385, 90);
     // card B (server)
     const bP = prog(f, sv, 16);
-    const [bx0, by0] = arcPt(bP, S_WATCH[0], S_WATCH[1] - 20, 715, 385, 90);
-    const oP = prog(f, ord, 22);
-    const [bx1, by1] = arcPt(oP, 715, 385, 1205, 385, 46);
+    const [bx0, by0] = qPt(bP, [S_WATCH[0], S_WATCH[1] - 20], [640, 680], [715, 385]);
+    // after the sync the card ducks under its neighbour (shrinks, slides below it, grows back at its new hook)
+    const u = prog(f, ord, 26);
+    const sm3 = (k: number) => k * k * (3 - 2 * k);
+    const k1 = sm3(clamp01(u / 0.2)), k2 = sm3(clamp01((u - 0.2) / 0.6)), k3 = sm3(clamp01((u - 0.8) / 0.2));
+    const bx1 = lerp(715, 1205, k2), by1 = 385 + 115 * k1 - 115 * k3;
+    const duck = 1 - 0.45 * k1 + 0.45 * k3;
+    const flipK = clamp01((u - 0.3) / 0.4);
     const bx = f < ord ? bx0 : bx1, by = f < ord ? by0 : by1;
-    const bsx = f >= ord && f < ord + 22 ? Math.max(0.05, Math.abs(Math.cos(Math.PI * oP))) : 1;
+    const bsx = f >= ord && f < ord + 26 ? Math.max(0.05, Math.abs(Math.cos(Math.PI * flipK))) : 1;
     const flick = f >= atk + 8 && Math.floor((f - atk) / 4) % 2 === 0;
-    const bTime = f < ord + 11 ? '08:50' : f >= atk + 8 && f < atk + 60 ? (flick ? '08:50' : '09:10') : '09:10';
+    const bTime = f < ord + 13 ? '08:50' : f >= atk + 8 && f < atk + 60 ? (flick ? '08:50' : '09:10') : '09:10';
     const bShake = f >= atk + 8 && f < atk + 60 ? Math.sin(f * 2.6) * 6 : 0;
     // watches
     const wBig = soft(f, wa, 150) * (1 - prog(f, sync + 46, 12));
@@ -497,7 +502,7 @@ const clocks: SceneDef = {
     const arcR = qPath([960, 556], [800, 470], [R_WATCH[0], R_WATCH[1] - 34]);
     const arcS = qPath([960, 556], [1120, 470], [S_WATCH[0], S_WATCH[1] - 34]);
     // order arrow
-    const oa = prog(f, ord + 22, 12);
+    const oa = prog(f, ord + 26, 12);
     const bad = f >= atk + 14;
     const hkOp = vis(f, atk);
     const redArr = prog(f, atk + 6, 10);
@@ -508,7 +513,7 @@ const clocks: SceneDef = {
             <rect x={430} y={282} width={14} height={40} rx={4} fill="#A87B52" stroke={NAVY} strokeWidth={3.5} />
             <rect x={1476} y={282} width={14} height={40} rx={4} fill="#A87B52" stroke={NAVY} strokeWidth={3.5} opacity={rope >= 1 ? 1 : 0} />
             <path d={`M 444 300 Q 962 ${300 + trem} ${444 + 1032 * rope} 300`} stroke={NAVY} strokeWidth={8} fill="none" strokeLinecap="round" />
-            <path d={`M 444 300 Q 962 ${300 + trem} ${444 + 1032 * rope} 300`} stroke={pulse(f, ord + 30, 1, 20) > 0.05 ? COL.green : '#D9B27C'} strokeWidth={4} fill="none" strokeLinecap="round" />
+            <path d={`M 444 300 Q 962 ${300 + trem} ${444 + 1032 * rope} 300`} stroke={pulse(f, ord + 34, 1, 20) > 0.05 ? COL.green : '#D9B27C'} strokeWidth={4} fill="none" strokeLinecap="round" />
             {[715, 960, 1205].map((tx, i) => (rope > (tx - 444) / 1032 ? <line key={i} x1={tx} y1={290} x2={tx} y2={310} stroke={NAVY} strokeWidth={4} /> : null))}
           </Svg>
         )}
@@ -531,7 +536,7 @@ const clocks: SceneDef = {
           {f >= wit + 10 && <Face x={R_WATCH[0]} y={R_WATCH[1] + 70 * (1 - rise(0))} r={15} min={540} sc={wsc * (1 + 0.12 * pulse(f, wa + 4, 1, 16))} g={okG} />}
           {f >= wit + 18 && <Face x={S_WATCH[0]} y={S_WATCH[1] + 70 * (1 - rise(1))} r={15} min={sMin} sc={wsc * (1 + 0.12 * pulse(f, wa + 18, 1, 16))} g={Math.max(okG, f >= atk + 12 && f < atk + 34 ? 0.8 : 0)} gc={f >= atk ? COL.red : COL.green} />}
           {f >= r && <line x1={960} y1={300} x2={ax} y2={ay - 55} stroke={NAVY} strokeWidth={3} opacity={aP >= 1 ? 1 : 0} />}
-          {f >= sv && <line x1={bx} y1={300} x2={bx} y2={by - 55} stroke={NAVY} strokeWidth={3} opacity={(f < ord && bP >= 1) || (f >= ord + 22 && f < atk + 1e9) ? 1 : 0} />}
+          {f >= sv && <line x1={bx} y1={300} x2={bx} y2={by - 55} stroke={NAVY} strokeWidth={3} opacity={(f < ord && bP >= 1) || (f >= ord + 26 && f < atk + 1e9) ? 1 : 0} />}
           {oa > 0 && (
             <g opacity={1}>
               <path d={qPath([985, 452], [1082, 505], [1180, 452], oa)} fill="none" stroke={bad ? COL.red : COL.green} strokeWidth={7} strokeLinecap="round" strokeDasharray={bad ? '14 12' : undefined} />
@@ -541,7 +546,7 @@ const clocks: SceneDef = {
           {redArr > 0 && f < atk + 50 && <path d={qPath([1100, 742], [1080, 640], [1020, 690], redArr)} fill="none" stroke={COL.red} strokeWidth={6} strokeLinecap="round" strokeDasharray="12 9" opacity={outF(f, atk + 42)} />}
         </Svg>
         {f >= r && <Stmt x={ax} y={ay + (aP >= 1 ? trem * 0.6 : 0)} time="09:00" out={false} sc={Math.min(1, 0.35 + aP * 1.3)} rot={aP >= 1 ? osc(f, 2.2, 1.5) : 0} />}
-        {f >= sv && <Stmt x={bx + bShake} y={by + (bP >= 1 ? trem : 0)} time={bTime} out sc={Math.min(1, 0.35 + bP * 1.3)} sx={bsx} rot={bP >= 1 ? osc(f, 2.0, 1.5, 1) : 0} warn={f >= atk + 8 ? 1 : f < ord && f >= sv + 14 ? 0.15 : 0} />}
+        {f >= sv && <Stmt x={bx + bShake} y={by + (bP >= 1 ? trem : 0)} time={bTime} out sc={Math.min(1, 0.35 + bP * 1.3) * (f >= ord ? duck : 1)} sx={bsx} rot={bP >= 1 ? osc(f, 2.0, 1.5, 1) : 0} warn={f >= atk + 8 ? 1 : f < ord && f >= sv + 14 ? 0.15 : 0} />}
         <BigText f={f} at={sv + 18} x={790} y={520} text="?!" size={80} color={COL.red} out={ntp} rot={f >= la && f < la + 40 ? Math.sin((f - la) / 3) * 10 : osc(f, 1, 4)} />
         {f >= atk && <Pic src={K('hacker')} x={1150} y={850} h={210} bottom flip op={hkOp} />}
         <TC f={f} a={t0} out={ntp - 6} term="Timestamps" def="Log messages are timestamped, so events on many devices can be put in order." hl={['timestamped', 'in order']} ru="у каждой записи — метка времени" />
@@ -1379,7 +1384,7 @@ const van: SceneDef = {
   Stage: ({f}) => {
     const vn = C('b25.van'), lf = C('b25.loaf'), dn = C('b26.dns'), ol = C('b26.olga'), nm = C('b26.name'), tu = C('b27.tunnel'), ex = C('b27.exf'), cn = C('b28.cnc'), as = C('s05.ask'), ln = C('b29.len'), ic = C('b29.icmp'), ifr = C('b30.iframe'), dl = C('b30.dl');
     const p1 = outF(f, dn, 10);
-    const p2 = f < dn ? 0 : Math.min(fadeIn(f, dn, 8), outF(f, ifr, 10));
+    const p2 = f < dn ? 0 : Math.min(fadeIn(f, dn + 10, 8), outF(f, ifr, 10));
     // part 1: the bread van
     const vx = lerp(1150, 560, prog(f, vn + 4, 40));
     const vb = f >= vn + 4 && f < vn + 44 ? -Math.abs(Math.sin((f - vn) / 3)) * 2 : 0;
@@ -1739,8 +1744,8 @@ const tor: SceneDef = {
             {f >= dk + 12 && <Ic n="car" x={920} y={412} s={66} sc={pop(f, dk + 12)} />}
             {f >= dk + 16 && <Ic n="book" x={1120} y={412} s={62} sc={pop(f, dk + 16)} />}
             {[520, 720, 920, 1120].map((x, i) => (sx > x ? <Check key={i} f={f} at={dk + 10 + Math.round(((x - 450) / 750) * 40)} x={x + 66} y={350} size={40} /> : null))}
-            {f >= dk + 10 && f < dk + 86 && <Ic n="search" x={sx + 22 * prog(f, dk + 52, 10) + shake(f, dk + 62, 14, 7)} y={548 + 92 * prog(f, dk + 52, 10)} s={130} rot={-12 + osc(f, 0.8, 5)} op={outF(f, dk + 76, 8)} />}
-            {f >= dk + 62 && f < dk + 88 && <StampX f={f} at={dk + 62} x={1215} y={640} size={90} out={dk + 78} />}
+            {f >= dk + 10 && f < dk + 86 && <Ic n="search" x={sx + shake(f, dk + 62, 14, 7)} y={548 + 92 * prog(f, dk + 52, 10)} s={130} rot={-12 + osc(f, 0.8, 5)} op={outF(f, dk + 76, 8)} />}
+            {f >= dk + 62 && f < dk + 88 && <StampX f={f} at={dk + 62} x={1198} y={640} size={90} out={dk + 78} />}
             {f >= dk + 6 && <Pic src={L('dark_door')} x={1420} y={850} h={280} bottom sc={pop(f, dk + 6)} style={{filter: doorG > 0 ? glowF(COL.purple, doorG) : 'brightness(0.6) saturate(0.7)'}} />}
             {f >= hd + 4 && (
               <>
@@ -1803,9 +1808,9 @@ const nat: SceneDef = {
     const write = prog(f, nt, 14);
     // part 3: NAT
     const e1 = prog(f, na, 16), e2 = prog(f, na + 30, 18);
-    const ePos: P2 = f < na + 30 ? qPt(e1, [700, 455], [860, 470], [980, 540]) : qPt(e2, [980, 540], [1080, 470], [1170, 455]);
+    const ePos: P2 = f < na + 30 ? qPt(e1, [700, 455], [860, 470], [980, 540]) : qPt(e2, [980, 540], [1080, 500], [1170, 472]);
     const eIn = prog(f, gs + 4, 16);
-    const ePos2: P2 = f < gs + 4 ? ePos : qPt(eIn, [1170, 455], [1260, 420], [1400, 420]);
+    const ePos2: P2 = f < gs + 4 ? ePos : qPt(eIn, [1170, 472], [1260, 440], [1400, 430]);
     const flipF = f >= na + 18 && f < na + 26 ? Math.abs(Math.cos(((f - na - 18) / 8) * Math.PI)) : 1;
     const newFrom = f >= na + 22;
     const flipP = f >= pa + 6 && f < pa + 14 ? Math.abs(Math.cos(((f - pa - 6) / 8) * Math.PI)) : 1;
